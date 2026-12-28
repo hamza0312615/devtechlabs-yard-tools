@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topsoil Calculator — Raised Beds, Bags & Cubic Yards</title>
+<meta name="description" content="Calculate topsoil for raised beds or any area: cubic feet, cubic yards, 1 cu ft and 40 lb bags, bags-vs-bulk cost at your prices, and a printable shopping list.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/topsoil-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Topsoil Calculator — Raised Beds, Bags & Cubic Yards">
+<meta property="og:description" content="Calculate topsoil for raised beds or any area: cubic feet, cubic yards, 1 cu ft and 40 lb bags, bags-vs-bulk cost at your prices, and a printable shopping list.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/topsoil-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Topsoil Calculator — Raised Beds, Bags & Cubic Yards">
+<meta name="twitter:description" content="Calculate topsoil for raised beds or any area: cubic feet, cubic yards, 1 cu ft and 40 lb bags, bags-vs-bulk cost at your prices, and a printable shopping list.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Topsoil Calculator", "description": "Calculate topsoil volume for raised beds and areas, with bags-vs-bulk comparison.", "url": "https://yard.devtechlabs.xyz/topsoil-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "DevTech Labs"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much topsoil do I need for a 4 \u00d7 8 ft raised bed?", "acceptedAnswer": {"@type": "Answer", "text": "At 12 inches deep: 4 \u00d7 8 \u00d7 1 = 32 cubic feet, which is 1.19 cubic yards. That's 32 one-cubic-foot bags, or about 43 standard 40 lb bags. At 8 inches deep it's 21.3 cu ft (0.79 cubic yards)."}}, {"@type": "Question", "name": "How many 40 lb bags of topsoil are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "A 40 lb bag of topsoil typically holds about 0.75 cubic feet (check the label \u2014 it varies by brand and moisture). A cubic yard is 27 cu ft, so roughly 36 bags of 40 lb topsoil make a cubic yard."}}, {"@type": "Question", "name": "How deep should topsoil be in a raised bed?", "acceptedAnswer": {"@type": "Answer", "text": "Most vegetables are happy with 8\u201312 inches of soil; deeper-rooted crops like carrots and tomatoes appreciate 12 inches or more. Many gardeners fill the bottom of a tall bed with cheaper fill or organic matter and top with quality topsoil/compost mix."}}, {"@type": "Question", "name": "Why add a settling allowance for topsoil?", "acceptedAnswer": {"@type": "Answer", "text": "Loose soil compacts and settles after the first few waterings \u2014 often by 5\u201315% of its depth. Adding about 10% up front means the bed stays full instead of sinking below the rim in the first month."}}, {"@type": "Question", "name": "Is bulk topsoil cheaper than bags?", "acceptedAnswer": {"@type": "Answer", "text": "For a cubic yard or more, usually yes, even with delivery. For one small bed, bags are cleaner and often cheaper in total. Enter your local prices above to compare honestly."}}, {"@type": "Question", "name": "Topsoil vs garden soil vs potting mix \u2014 which do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Topsoil is screened field soil, good for filling beds and levelling lawns, often mixed with compost for planting. Bagged \u201cgarden soil\u201d is similar but amended. Potting mix is a lighter, soil-less blend for containers. For raised beds, a topsoil-and-compost blend is the common choice."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Topsoil Calculator", "item": "https://yard.devtechlabs.xyz/topsoil-calculator/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#b96f35"/><path d="M24 38V22M24 22c0-7-5-11-12-11 0 8 4 12 12 11zm0 0c0-7 5-11 12-11 0 8-4 12-12 11z" stroke="#fff7e8" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Topsoil calculator</p>
+<h1>Topsoil calculator for raised beds &amp; gardens</h1>
+<p class="lede">How much soil to fill your raised beds — in cubic feet, cubic yards and bags — with a settling allowance so the bed is still full after the first watering.</p>
+<section class="calc" aria-label="Topsoil calculator">
+<h2>Calculate your topsoil</h2>
+<fieldset><legend>Project type</legend><div class="seg">
+<label><input type="radio" name="mode" value="bed" checked><span>Raised beds</span></label>
+<label><input type="radio" name="mode" value="area"><span>Area (lawn / garden)</span></label>
+</div></fieldset>
+<div class="fields" id="bed-fields">
+<div class="field"><label for="bed-length">Bed length (feet)</label><input id="bed-length" type="number" inputmode="decimal" min="0" step="0.5" value="8"></div>
+<div class="field"><label for="bed-width">Bed width (feet)</label><input id="bed-width" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
+<div class="field"><label for="bed-depth">Soil depth (inches)<span class="hint">Inside depth you want to fill</span></label><input id="bed-depth" type="number" inputmode="decimal" min="0" step="1" value="12"></div>
+<div class="field"><label for="beds">Number of beds</label><input id="beds" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+</div>
+<div class="fields" id="area-fields" hidden>
+<div class="field"><label for="area">Area (sq ft)</label><input id="area" type="number" inputmode="decimal" min="0" step="1" value="200"></div>
+<div class="field"><label for="area-depth">Topsoil depth (inches)<span class="hint">2–4 in to top-dress a lawn</span></label><input id="area-depth" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+</div>
+<div class="fields" style="margin-top:16px">
+<div class="field"><label for="settle">Settling allowance (%)<span class="hint">~10% is typical for fresh soil</span></label><input id="settle" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+</div>
+<div style="margin-top:18px"><fieldset><legend>Compare bags vs bulk (your local prices)</legend>
+<div class="fields">
+<div class="field"><label for="bag-price">Price per bag ($)<span class="hint">From your store's shelf label</span></label><input id="bag-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 4.50"></div>
+<div class="field"><label for="bulk-price">Bulk price per cubic yard ($)<span class="hint">From your local supplier</span></label><input id="bulk-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 45"></div>
+<div class="field"><label for="delivery">Bulk delivery fee ($)<span class="hint">Optional — many suppliers charge one</span></label><input id="delivery" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
+</div><p class="small">We never invent prices. Leave these blank and the calculator still gives you quantities.</p></fieldset></div>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">You need</p>
+<p class="big" id="r-cuft">—</p>
+<p id="r-cuft-sub" style="margin:.2em 0"></p>
+<div class="result-grid">
+<div class="stat"><b id="r-cuyd">—</b><span>If buying bulk</span></div>
+<div class="stat"><b id="r-bags1">—</b><span>1 cu ft bags</span></div>
+<div class="stat"><b id="r-bags40">—</b><span>40 lb bags (~0.75 cu ft each)</span></div>
+<div class="stat"><b id="r-perbed">—</b><span>Per bed (before settling)</span></div>
+</div>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you head to the store.</p>
+<pre id="shopping-list" aria-live="polite"></pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this topsoil calculator</h2>
+<ol class="steps">
+<li><strong>Raised beds:</strong> enter the inside length, width and the depth you want to fill, plus how many identical beds you have.</li>
+<li><strong>Lawn or garden area:</strong> switch to area mode, enter square feet and depth (2–4 inches to top-dress or level).</li>
+<li><strong>Add settling.</strong> Fresh soil sinks after watering; about 10% extra keeps beds full.</li>
+<li><strong>Compare bags vs bulk</strong> at your local prices, delivery fee included.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Per bed (cu ft) = length × width × (depth in inches ÷ 12)<br>Total = per bed × number of beds × (1 + settling %)<br>Cubic yards = cu ft ÷ 27 &nbsp;·&nbsp; 40 lb bags ≈ cu ft ÷ 0.75</div>
+<h2>Worked examples</h2>
+<h3>Example 1 — one 8 × 4 ft raised bed, 12 inches deep</h3>
+<p>Volume = 8 × 4 × 1 = <strong>32 cu ft = 1.19 cubic yards</strong>. That's 32 one-cubic-foot bags or about 43 bags of 40 lb topsoil. With 10% for settling: 35.2 cu ft — order 1.25–1.5 cubic yards bulk, depending on your supplier's increments.</p>
+<h3>Example 2 — three 6 × 3 ft beds, 10 inches deep</h3>
+<p>Per bed: 6 × 3 × (10 ÷ 12) = 15 cu ft. Three beds: <strong>45 cu ft = 1.67 cubic yards</strong>, or 45 one-cubic-foot bags. At this size bulk delivery usually wins — compare with your prices above.</p>
+<h3>Example 3 — top-dressing 200 sq ft of lawn, 3 inches</h3>
+<p>Volume = 200 × (3 ÷ 12) = <strong>50 cu ft = 1.85 cubic yards</strong>. That's 50 one-cubic-foot bags — most people order bulk for a lawn job this size.</p>
+<h2>Raised-bed soil table</h2>
+<p>Cubic feet (and cubic yards) per bed, generated from the calculator's formula, before any settling allowance:</p>
+<div class="tablewrap"><table><thead><tr><th>Bed size</th><th class="num">6 in deep</th><th class="num">8 in deep</th><th class="num">10 in deep</th><th class="num">12 in deep</th></tr></thead><tbody><tr><td>4 × 4 ft bed</td><td class="num">8.0 cu ft (0.30 yd)</td><td class="num">10.7 cu ft (0.40 yd)</td><td class="num">13.3 cu ft (0.49 yd)</td><td class="num">16.0 cu ft (0.59 yd)</td></tr><tr><td>4 × 8 ft bed</td><td class="num">16.0 cu ft (0.59 yd)</td><td class="num">21.3 cu ft (0.79 yd)</td><td class="num">26.7 cu ft (0.99 yd)</td><td class="num">32.0 cu ft (1.19 yd)</td></tr><tr><td>3 × 6 ft bed</td><td class="num">9.0 cu ft (0.33 yd)</td><td class="num">12.0 cu ft (0.44 yd)</td><td class="num">15.0 cu ft (0.56 yd)</td><td class="num">18.0 cu ft (0.67 yd)</td></tr><tr><td>4 × 12 ft bed</td><td class="num">24.0 cu ft (0.89 yd)</td><td class="num">32.0 cu ft (1.19 yd)</td><td class="num">40.0 cu ft (1.48 yd)</td><td class="num">48.0 cu ft (1.78 yd)</td></tr><tr><td>2 × 8 ft bed</td><td class="num">8.0 cu ft (0.30 yd)</td><td class="num">10.7 cu ft (0.40 yd)</td><td class="num">13.3 cu ft (0.49 yd)</td><td class="num">16.0 cu ft (0.59 yd)</td></tr></tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Measuring the outside of the bed.</strong> Thick timber walls eat volume — use inside dimensions.</li>
+<li><strong>Forgetting settling.</strong> A bed filled exactly to the rim will sit noticeably below it within weeks.</li>
+<li><strong>Trusting “40 lb” as a volume.</strong> Weight varies with moisture; the printed cubic-feet figure (often ~0.75 cu ft) is what matters.</li>
+<li><strong>Buying pure topsoil for hungry vegetables.</strong> Most raised beds do better with a topsoil-and-compost blend — ask your supplier what they recommend for planting.</li>
+<li><strong>Ignoring delivery minimums.</strong> Some suppliers won't deliver under 2–3 cubic yards; bags may be the practical option for one bed.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How much topsoil do I need for a 4 × 8 ft raised bed?</summary><p>At 12 inches deep: 4 × 8 × 1 = 32 cubic feet, which is 1.19 cubic yards. That's 32 one-cubic-foot bags, or about 43 standard 40 lb bags. At 8 inches deep it's 21.3 cu ft (0.79 cubic yards).</p></details>
+<details><summary>How many 40 lb bags of topsoil are in a cubic yard?</summary><p>A 40 lb bag of topsoil typically holds about 0.75 cubic feet (check the label — it varies by brand and moisture). A cubic yard is 27 cu ft, so roughly 36 bags of 40 lb topsoil make a cubic yard.</p></details>
+<details><summary>How deep should topsoil be in a raised bed?</summary><p>Most vegetables are happy with 8–12 inches of soil; deeper-rooted crops like carrots and tomatoes appreciate 12 inches or more. Many gardeners fill the bottom of a tall bed with cheaper fill or organic matter and top with quality topsoil/compost mix.</p></details>
+<details><summary>Why add a settling allowance for topsoil?</summary><p>Loose soil compacts and settles after the first few waterings — often by 5–15% of its depth. Adding about 10% up front means the bed stays full instead of sinking below the rim in the first month.</p></details>
+<details><summary>Is bulk topsoil cheaper than bags?</summary><p>For a cubic yard or more, usually yes, even with delivery. For one small bed, bags are cleaner and often cheaper in total. Enter your local prices above to compare honestly.</p></details>
+<details><summary>Topsoil vs garden soil vs potting mix — which do I need?</summary><p>Topsoil is screened field soil, good for filling beds and levelling lawns, often mixed with compost for planting. Bagged “garden soil” is similar but amended. Potting mix is a lighter, soil-less blend for containers. For raised beds, a topsoil-and-compost blend is the common choice.</p></details>
+<h2>Sources &amp; notes</h2>
+<p>Bag volume for 40 lb topsoil (~0.75 cu ft) is the typical figure printed on US retail bags; it varies by brand and moisture, so check your bag's label. Bed-depth guidance reflects common raised-bed gardening practice (8–12 inches for most vegetables). Quantities are estimates — confirm with your supplier.</p>
+<p>Finishing the bed edges with mulch? Use the <a href="/mulch-calculator/">mulch calculator</a>. Laying a gravel path between beds? The <a href="/gravel-calculator/">gravel calculator</a> has you covered.</p>
+<p class="updated">Last updated 28 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/topsoil.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel and topsoil — bags vs bulk, with a shopping list you can copy or print in the store aisle.</p><p class="small">Built by DevTech Labs (Muhammad Hamza).</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 28 December 2026.</p>
+</div></footer>
+</body>
+</html>

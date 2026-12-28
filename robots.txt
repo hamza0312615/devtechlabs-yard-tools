@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yard.devtechlabs.xyz/sitemap.xml

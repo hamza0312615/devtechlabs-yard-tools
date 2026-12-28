@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mulch Calculator — How Many Bags of Mulch Do I Need?</title>
+<meta name="description" content="Enter your bed size and depth to get bags of mulch and cubic yards, compare bags vs bulk at your local prices, and copy a shopping list. Rectangle and circle beds.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/mulch-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Mulch Calculator — How Many Bags of Mulch Do I Need?">
+<meta property="og:description" content="Enter your bed size and depth to get bags of mulch and cubic yards, compare bags vs bulk at your local prices, and copy a shopping list. Rectangle and circle beds.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/mulch-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mulch Calculator — How Many Bags of Mulch Do I Need?">
+<meta name="twitter:description" content="Enter your bed size and depth to get bags of mulch and cubic yards, compare bags vs bulk at your local prices, and copy a shopping list. Rectangle and circle beds.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mulch Calculator", "description": "Calculate bags of mulch and cubic yards for rectangle or circle beds, with bags-vs-bulk cost comparison.", "url": "https://yard.devtechlabs.xyz/mulch-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "DevTech Labs"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of mulch do I need for a 10 \u00d7 10 bed?", "acceptedAnswer": {"@type": "Answer", "text": "At 3 inches deep: 10 \u00d7 10 ft = 100 sq ft, times 0.25 ft depth = 25 cubic feet. In standard 2 cu ft bags that's 12.5, so buy 13 bags. Add 10% for waste and you'd buy 14."}}, {"@type": "Question", "name": "How much area does one bag of mulch cover?", "acceptedAnswer": {"@type": "Answer", "text": "A 2 cu ft bag covers 12 sq ft at 2 inches deep, 8 sq ft at 3 inches, or 6 sq ft at 4 inches. A 3 cu ft bag covers half as much again: 18, 12 and 9 sq ft at those depths."}}, {"@type": "Question", "name": "How many bags of mulch are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "A cubic yard is 27 cubic feet, so it equals 13.5 bags of 2 cu ft mulch (buy 14 bags to match it) or 9 bags of 3 cu ft mulch."}}, {"@type": "Question", "name": "How deep should mulch be?", "acceptedAnswer": {"@type": "Answer", "text": "2\u20134 inches for most beds and around trees, with about 3 inches a good default. Thinner than 2 inches lets weeds through and dries out fast; deeper than 4 inches can suffocate roots and keep water from reaching the soil. Keep mulch a few inches away from trunks and stems \u2014 no \u201cmulch volcanoes\u201d."}}, {"@type": "Question", "name": "Should I buy mulch in bags or bulk?", "acceptedAnswer": {"@type": "Answer", "text": "For roughly a cubic yard or more, bulk is usually cheaper per cubic foot even after delivery; for a few bags' worth, bags win on convenience and total cost. Enter your store's bag price and your supplier's per-yard price above and the calculator compares them including the delivery fee."}}, {"@type": "Question", "name": "What size mulch bag should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "2 cu ft is the most common size in US stores; 1.5 and 3 cu ft bags also exist. The calculator defaults to 2 cu ft \u2014 check the label on the bag you're buying and change it if needed."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Mulch Calculator", "item": "https://yard.devtechlabs.xyz/mulch-calculator/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#b96f35"/><path d="M24 38V22M24 22c0-7-5-11-12-11 0 8 4 12 12 11zm0 0c0-7 5-11 12-11 0 8-4 12-12 11z" stroke="#fff7e8" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Mulch calculator</p>
+<h1>Mulch calculator: how many bags do you need?</h1>
+<p class="lede">Measure your bed, choose a depth, and get the bag count and bulk cubic yards instantly — then compare the cost at your own local prices and take the shopping list to the store.</p>
+<section class="calc" aria-label="Mulch calculator">
+<h2>Calculate your mulch</h2>
+<fieldset><legend>Units</legend><div class="seg">
+<label><input type="radio" name="units" value="imperial" checked><span>Feet &amp; inches</span></label>
+<label><input type="radio" name="units" value="metric"><span>Metres &amp; cm</span></label>
+</div></fieldset>
+<fieldset><legend>Bed shape</legend><div class="seg">
+<label><input type="radio" name="shape" value="rectangle" checked><span>Rectangle</span></label>
+<label><input type="radio" name="shape" value="circle"><span>Circle (around a tree)</span></label>
+</div></fieldset>
+<div class="fields" id="rect-fields">
+<div class="field"><label for="length">Length (<span data-unit-len>feet</span>)</label><input id="length" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+<div class="field"><label for="width">Width (<span data-unit-len>feet</span>)</label><input id="width" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+</div>
+<div class="fields" id="circle-fields" hidden>
+<div class="field"><label for="diameter">Diameter (<span data-unit-len>feet</span>)<span class="hint">Straight across the circle, through the trunk</span></label><input id="diameter" type="number" inputmode="decimal" min="0" step="0.5" value="6"></div>
+</div>
+<div class="fields" style="margin-top:16px">
+<div class="field"><label for="depth">Mulch depth (<span data-unit-depth>inches</span>)<span class="hint">3 in suits most beds</span></label><input id="depth" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+<div class="field"><label for="bag-size">Bag size (cu ft)<span class="hint">Check the bag label — 2 is standard</span></label><input id="bag-size" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
+<div class="field"><label for="waste">Extra for waste (%)<span class="hint">5–10% covers spills &amp; uneven beds</span></label><input id="waste" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+</div>
+<div style="margin-top:18px"><fieldset><legend>Compare bags vs bulk (your local prices)</legend>
+<div class="fields">
+<div class="field"><label for="bag-price">Price per bag ($)<span class="hint">From your store's shelf label</span></label><input id="bag-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 4.50"></div>
+<div class="field"><label for="bulk-price">Bulk price per cubic yard ($)<span class="hint">From your local supplier</span></label><input id="bulk-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 45"></div>
+<div class="field"><label for="delivery">Bulk delivery fee ($)<span class="hint">Optional — many suppliers charge one</span></label><input id="delivery" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
+</div><p class="small">We never invent prices. Leave these blank and the calculator still gives you quantities.</p></fieldset></div>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">You need</p>
+<p class="big" id="r-bags">13 bags</p>
+<p id="r-bags-sub" style="margin:.2em 0"></p>
+<div class="result-grid">
+<div class="stat"><b id="r-cuft">—</b><span>Total volume</span></div>
+<div class="stat"><b id="r-cuyd">—</b><span>If buying bulk</span></div>
+<div class="stat"><b id="r-area">—</b><span>Bed area</span></div>
+</div>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you head to the store.</p>
+<pre id="shopping-list" aria-live="polite"></pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this mulch calculator</h2>
+<ol class="steps">
+<li><strong>Measure the bed.</strong> Length × width in feet for a rectangle. For a tree ring or round bed, measure straight across (the diameter) and choose “Circle”.</li>
+<li><strong>Pick a depth.</strong> 2 inches to refresh existing mulch, 3 inches for a typical bed, 4 inches for strong weed suppression on a new bed.</li>
+<li><strong>Check your bag size.</strong> Most US mulch bags are 2 cubic feet; some are 1.5 or 3. The size is printed on the bag.</li>
+<li><strong>Add a little extra.</strong> 5–10% waste allowance covers uneven ground and spills — cheaper than a second trip.</li>
+<li><strong>Compare bags vs bulk</strong> with your store's bag price and a local supplier's per-cubic-yard price, delivery fee included.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Area = length × width &nbsp;(circle: π × (diameter ÷ 2)²)<br>Volume (cu ft) = area × (depth in inches ÷ 12) × (1 + waste %)<br>Bags = volume ÷ bag size, rounded up &nbsp;·&nbsp; Cubic yards = volume ÷ 27</div>
+<h2>Worked examples</h2>
+<h3>Example 1 — 10 × 10 ft flower bed, 3 inches deep</h3>
+<p>Area = 100 sq ft. Volume = 100 × (3 ÷ 12) = <strong>25 cu ft = 0.93 cubic yards</strong>. In 2 cu ft bags: 25 ÷ 2 = 12.5, so <strong>13 bags</strong>. With 10% extra for waste: 27.5 cu ft, so 14 bags — or just order 1 cubic yard bulk.</p>
+<h3>Example 2 — 20 × 4 ft border along a fence, 2 inches to refresh</h3>
+<p>Area = 80 sq ft. Volume = 80 × (2 ÷ 12) = 13.3 cu ft = 0.49 cubic yards. Bags: 13.3 ÷ 2 = 6.7, so <strong>7 bags</strong>. At this size bags almost always beat bulk once a delivery fee is added.</p>
+<h3>Example 3 — 6 ft circle around a tree, 3 inches deep</h3>
+<p>Area = π × 3² = 28.3 sq ft. Volume = 28.3 × 0.25 = 7.1 cu ft. Bags: 7.1 ÷ 2 = 3.5, so <strong>4 bags</strong>. Remember to pull mulch back a few inches from the trunk itself.</p>
+<h2>Mulch coverage table</h2>
+<p>Generated from the same formula the calculator uses — handy for a quick sanity check in the aisle:</p>
+<div class="tablewrap"><table><thead><tr><th>Depth</th><th class="num">One 2 cu ft bag covers</th><th class="num">One 3 cu ft bag covers</th><th class="num">One cubic yard covers</th><th class="num">For 100 sq ft you need</th></tr></thead><tbody><tr><td>1 in</td><td class="num">24 sq ft</td><td class="num">36 sq ft</td><td class="num">324 sq ft</td><td class="num">8.3 cu ft (5 bags)</td></tr><tr><td>2 in</td><td class="num">12 sq ft</td><td class="num">18 sq ft</td><td class="num">162 sq ft</td><td class="num">16.7 cu ft (9 bags)</td></tr><tr><td>3 in</td><td class="num">8 sq ft</td><td class="num">12 sq ft</td><td class="num">108 sq ft</td><td class="num">25.0 cu ft (13 bags)</td></tr><tr><td>4 in</td><td class="num">6 sq ft</td><td class="num">9 sq ft</td><td class="num">81 sq ft</td><td class="num">33.3 cu ft (17 bags)</td></tr><tr><td>5 in</td><td class="num">5 sq ft</td><td class="num">7 sq ft</td><td class="num">65 sq ft</td><td class="num">41.7 cu ft (21 bags)</td></tr><tr><td>6 in</td><td class="num">4 sq ft</td><td class="num">6 sq ft</td><td class="num">54 sq ft</td><td class="num">50.0 cu ft (25 bags)</td></tr></tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Guessing the area.</strong> Beds are usually bigger than they look. A quick tape-measure pass beats returning for two more bags.</li>
+<li><strong>Forgetting existing mulch.</strong> Refreshing a bed that already has 1–2 inches? You only need the top-up depth, not the full 3 inches.</li>
+<li><strong>Mulch volcanoes.</strong> Piling mulch against a tree trunk invites rot and pests. Keep a flat ring, a few inches clear of the bark.</li>
+<li><strong>Assuming every bag is 2 cu ft.</strong> Sale bags are sometimes 1.5 cu ft. The per-bag price only makes sense against the printed volume.</li>
+<li><strong>Comparing bulk without delivery.</strong> A cheap per-yard price plus a delivery fee can cost more than bags on a small job.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How many bags of mulch do I need for a 10 × 10 bed?</summary><p>At 3 inches deep: 10 × 10 ft = 100 sq ft, times 0.25 ft depth = 25 cubic feet. In standard 2 cu ft bags that's 12.5, so buy 13 bags. Add 10% for waste and you'd buy 14.</p></details>
+<details><summary>How much area does one bag of mulch cover?</summary><p>A 2 cu ft bag covers 12 sq ft at 2 inches deep, 8 sq ft at 3 inches, or 6 sq ft at 4 inches. A 3 cu ft bag covers half as much again: 18, 12 and 9 sq ft at those depths.</p></details>
+<details><summary>How many bags of mulch are in a cubic yard?</summary><p>A cubic yard is 27 cubic feet, so it equals 13.5 bags of 2 cu ft mulch (buy 14 bags to match it) or 9 bags of 3 cu ft mulch.</p></details>
+<details><summary>How deep should mulch be?</summary><p>2–4 inches for most beds and around trees, with about 3 inches a good default. Thinner than 2 inches lets weeds through and dries out fast; deeper than 4 inches can suffocate roots and keep water from reaching the soil. Keep mulch a few inches away from trunks and stems — no “mulch volcanoes”.</p></details>
+<details><summary>Should I buy mulch in bags or bulk?</summary><p>For roughly a cubic yard or more, bulk is usually cheaper per cubic foot even after delivery; for a few bags' worth, bags win on convenience and total cost. Enter your store's bag price and your supplier's per-yard price above and the calculator compares them including the delivery fee.</p></details>
+<details><summary>What size mulch bag should I choose?</summary><p>2 cu ft is the most common size in US stores; 1.5 and 3 cu ft bags also exist. The calculator defaults to 2 cu ft — check the label on the bag you're buying and change it if needed.</p></details>
+<h2>Sources &amp; notes</h2>
+<p>Depth guidance (2–4 inches, keep clear of trunks) follows university extension mulching guidance, including the University of Minnesota Extension and Iowa State University Extension mulching guides. Bag sizes reflect common US retail labelling; always check the bag you are buying. Quantities are estimates — confirm with your supplier before ordering.</p>
+<p>Planning a bigger project? Try the <a href="/gravel-calculator/">gravel calculator</a> for paths and driveways, or the <a href="/topsoil-calculator/">topsoil calculator</a> for raised beds.</p>
+<p class="updated">Last updated 28 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/mulch.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel and topsoil — bags vs bulk, with a shopping list you can copy or print in the store aisle.</p><p class="small">Built by DevTech Labs (Muhammad Hamza).</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 28 December 2026.</p>
+</div></footer>
+</body>
+</html>

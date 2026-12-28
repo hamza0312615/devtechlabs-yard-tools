@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel Calculator — Tons & Cubic Yards for Paths and Driveways</title>
+<meta name="description" content="Work out tons and cubic yards of gravel by type and depth, with compaction allowance, bags-vs-bulk cost comparison at your prices, and a printable shopping list.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/gravel-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Gravel Calculator — Tons & Cubic Yards for Paths and Driveways">
+<meta property="og:description" content="Work out tons and cubic yards of gravel by type and depth, with compaction allowance, bags-vs-bulk cost comparison at your prices, and a printable shopping list.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/gravel-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gravel Calculator — Tons & Cubic Yards for Paths and Driveways">
+<meta name="twitter:description" content="Work out tons and cubic yards of gravel by type and depth, with compaction allowance, bags-vs-bulk cost comparison at your prices, and a printable shopping list.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gravel Calculator", "description": "Calculate tons and cubic yards of gravel by type, with bags-vs-bulk comparison.", "url": "https://yard.devtechlabs.xyz/gravel-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "DevTech Labs"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tons of gravel do I need for a 10 \u00d7 20 ft driveway area?", "acceptedAnswer": {"@type": "Answer", "text": "At 4 inches deep: 200 sq ft \u00d7 (4 \u00f7 12) = 66.7 cu ft = 2.47 cubic yards. At a typical 1.4 tons per cubic yard for crushed stone, that's about 3.5 tons. Add a compaction allowance if you'll be tamping it down."}}, {"@type": "Question", "name": "How many cubic yards are in a ton of gravel?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the gravel. At typical densities of 1.3\u20131.5 tons per cubic yard, one ton is roughly 0.67\u20130.77 cubic yards. The calculator converts using the typical density for the gravel type you select \u2014 your supplier's actual figure may differ slightly."}}, {"@type": "Question", "name": "How deep should gravel be?", "acceptedAnswer": {"@type": "Answer", "text": "Garden paths: 2\u20133 inches over landscape fabric or a compacted base. Patios: typically a 4-inch compacted base. Driveways: commonly 4\u20136 inches of base gravel plus 2\u20133 inches of top stone. These are planning estimates, not structural advice \u2014 for load-bearing work, follow local guidance or ask a professional."}}, {"@type": "Question", "name": "Why does the calculator add a compaction allowance?", "acceptedAnswer": {"@type": "Answer", "text": "Loose gravel settles and compacts, especially crushed stone that is tamped or driven on. Ordering 5\u201310% extra means the finished depth matches the depth you planned, instead of ending up thin."}}, {"@type": "Question", "name": "How many 0.5 cu ft bags of gravel make a ton?", "acceptedAnswer": {"@type": "Answer", "text": "At 1.4 tons per cubic yard, one ton is about 19.3 cubic feet, so roughly 39 standard 0.5 cu ft bags. That's why bulk delivery usually wins for anything beyond a small patch \u2014 compare with your local prices above."}}, {"@type": "Question", "name": "Is gravel sold by the ton or the cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "Both, depending on the supplier and region. Bagged gravel is sold by volume (usually 0.5 cu ft). Bulk suppliers often price by the ton because their trucks weigh the load. This calculator gives you both numbers so you can order either way."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Gravel Calculator", "item": "https://yard.devtechlabs.xyz/gravel-calculator/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#b96f35"/><path d="M24 38V22M24 22c0-7-5-11-12-11 0 8 4 12 12 11zm0 0c0-7 5-11 12-11 0 8-4 12-12 11z" stroke="#fff7e8" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Gravel calculator</p>
+<h1>Gravel calculator: tons &amp; cubic yards</h1>
+<p class="lede">Gravel is sold by the ton, the cubic yard and the bag — this converts between all three for your exact area and depth, using typical densities for each gravel type.</p>
+<section class="calc" aria-label="Gravel calculator">
+<h2>Calculate your gravel</h2>
+<fieldset><legend>How do you know the area?</legend><div class="seg">
+<label><input type="radio" name="mode" value="dims" checked><span>Length × width</span></label>
+<label><input type="radio" name="mode" value="area"><span>I know the sq ft</span></label>
+</div></fieldset>
+<div class="fields" id="dims-fields">
+<div class="field"><label for="length">Length (feet)</label><input id="length" type="number" inputmode="decimal" min="0" step="0.5" value="20"></div>
+<div class="field"><label for="width">Width (feet)</label><input id="width" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+</div>
+<div class="fields" id="area-fields" hidden>
+<div class="field"><label for="area">Area (sq ft)</label><input id="area" type="number" inputmode="decimal" min="0" step="1" value="200"></div>
+</div>
+<div class="fields" style="margin-top:16px">
+<div class="field"><label for="depth">Depth (inches)<span class="hint">Path 2–3 in · driveway base 4–6 in</span></label><input id="depth" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
+<div class="field"><label for="gravel-type">Gravel type<span class="hint">Typical density — confirm with supplier</span></label>
+<select id="gravel-type">
+<option value="1.35">Pea gravel (typical 1.35 t/cu yd)</option>
+<option value="1.40" selected>Crushed stone ¾ in (typical 1.40 t/cu yd)</option>
+<option value="1.35">Crushed limestone (typical 1.35 t/cu yd)</option>
+<option value="1.35">River rock (typical 1.35 t/cu yd)</option>
+<option value="1.50">Decomposed granite (typical 1.50 t/cu yd)</option>
+<option value="1.45">Gravel &amp; sand base mix (typical 1.45 t/cu yd)</option>
+</select></div>
+<div class="field"><label for="compaction">Compaction allowance (%)<span class="hint">5–10% if tamping / driving on it</span></label><input id="compaction" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+</div>
+<div style="margin-top:18px"><fieldset><legend>Compare bags vs bulk (your local prices)</legend>
+<div class="fields">
+<div class="field"><label for="bag-price">Price per bag ($)<span class="hint">From your store's shelf label</span></label><input id="bag-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 4.50"></div>
+<div class="field"><label for="bulk-price">Bulk price per ton ($)<span class="hint">From your local supplier</span></label><input id="bulk-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 45"></div>
+<div class="field"><label for="delivery">Bulk delivery fee ($)<span class="hint">Optional — many suppliers charge one</span></label><input id="delivery" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
+</div><p class="small">We never invent prices. Leave these blank and the calculator still gives you quantities.</p></fieldset></div>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">You need</p>
+<p class="big" id="r-tons">—</p>
+<p id="r-tons-sub" style="margin:.2em 0"></p>
+<div class="result-grid">
+<div class="stat"><b id="r-cuyd">—</b><span>Cubic yards</span></div>
+<div class="stat"><b id="r-cuft">—</b><span>Cubic feet</span></div>
+<div class="stat"><b id="r-bags">—</b><span>0.5 cu ft bags instead</span></div>
+</div>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you head to the store.</p>
+<pre id="shopping-list" aria-live="polite"></pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this gravel calculator</h2>
+<ol class="steps">
+<li><strong>Measure the area</strong> in feet (length × width), or enter square feet directly if you already know it. For an L-shape, split it into rectangles and add the areas.</li>
+<li><strong>Choose a depth.</strong> 2–3 inches for a path, around 4 inches for a patio base, 4–6 inches for a driveway base layer.</li>
+<li><strong>Pick your gravel type.</strong> Denser stone weighs more per cubic yard, so tonnage changes with type even at the same volume.</li>
+<li><strong>Add compaction.</strong> If you'll tamp it or drive on it, 5–10% extra keeps the finished depth honest.</li>
+<li><strong>Compare bags vs bulk</strong> with your local prices — bagged gravel gets expensive fast beyond a small patch.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Volume (cu ft) = area (sq ft) × (depth in inches ÷ 12) × (1 + compaction %)<br>Cubic yards = cu ft ÷ 27<br>Tons = cubic yards × density (typical tons per cubic yard for your gravel type)</div>
+<h2>Worked examples</h2>
+<h3>Example 1 — 20 × 10 ft parking pad, 4 inches of crushed stone</h3>
+<p>Area = 200 sq ft. Volume = 200 × (4 ÷ 12) = 66.7 cu ft = 2.47 cubic yards. At a typical 1.40 t/cu yd: 2.47 × 1.40 = <strong>3.46 tons</strong>. In 0.5 cu ft bags that would be 134 bags — a clear case for bulk delivery.</p>
+<h3>Example 2 — 30 × 3 ft garden path, 2 inches of pea gravel</h3>
+<p>Area = 90 sq ft. Volume = 90 × (2 ÷ 12) = 15 cu ft = 0.56 cubic yards. At 1.35 t/cu yd: <strong>0.75 tons</strong>, or 30 bags of 0.5 cu ft. Small enough that bags may win once delivery is priced in — check with your prices above.</p>
+<h3>Example 3 — 12 × 12 ft patio base, 4 inches, 10% compaction</h3>
+<p>Area = 144 sq ft. Volume = 144 × (4 ÷ 12) × 1.10 = 52.8 cu ft = 1.96 cubic yards. Crushed stone at 1.40 t/cu yd: <strong>2.74 tons</strong> — order 2.75–3 tons depending on your supplier's minimum increments.</p>
+<h2>Gravel density &amp; coverage table</h2>
+<p>Tons needed per 100 sq ft, generated from the calculator's formula using typical densities. Real density varies by quarry, stone size and moisture — treat these as planning estimates and confirm with your supplier:</p>
+<div class="tablewrap"><table><thead><tr><th>Gravel type</th><th class="num">Typical density</th><th class="num">100 sq ft @ 2 in</th><th class="num">@ 3 in</th><th class="num">@ 4 in</th><th class="num">@ 6 in</th></tr></thead><tbody><tr><td>Pea gravel</td><td class="num">1.35 t/cu yd</td><td class="num">0.83 t</td><td class="num">1.25 t</td><td class="num">1.67 t</td><td class="num">2.50 t</td></tr><tr><td>Crushed stone (¾ in)</td><td class="num">1.40 t/cu yd</td><td class="num">0.86 t</td><td class="num">1.30 t</td><td class="num">1.73 t</td><td class="num">2.59 t</td></tr><tr><td>Crushed limestone</td><td class="num">1.35 t/cu yd</td><td class="num">0.83 t</td><td class="num">1.25 t</td><td class="num">1.67 t</td><td class="num">2.50 t</td></tr><tr><td>River rock</td><td class="num">1.35 t/cu yd</td><td class="num">0.83 t</td><td class="num">1.25 t</td><td class="num">1.67 t</td><td class="num">2.50 t</td></tr><tr><td>Decomposed granite</td><td class="num">1.50 t/cu yd</td><td class="num">0.93 t</td><td class="num">1.39 t</td><td class="num">1.85 t</td><td class="num">2.78 t</td></tr><tr><td>Gravel & sand mix (base)</td><td class="num">1.45 t/cu yd</td><td class="num">0.90 t</td><td class="num">1.34 t</td><td class="num">1.79 t</td><td class="num">2.69 t</td></tr></tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Ordering by volume when the supplier sells by weight</strong> (or the reverse) without converting — that's exactly the mix-up this page prevents.</li>
+<li><strong>Skipping the compaction allowance</strong> on a driveway or patio base, then ending up an inch thin after tamping.</li>
+<li><strong>Forgetting the delivery fee and minimum order</strong> when comparing bulk against bags on a small job.</li>
+<li><strong>Too-thin paths.</strong> Under 2 inches, gravel migrates and soil shows through; edging helps keep it in place.</li>
+<li><strong>Assuming all gravel weighs the same.</strong> Decomposed granite can be ~10% heavier per yard than pea gravel.</li>
+</ul>
+<div class="note"><strong>Estimates only.</strong> This calculator helps you plan quantities. It is not structural or load-bearing advice — for driveways and bases that carry vehicles, follow local guidance and your supplier's recommendations.</div>
+<h2>Frequently asked questions</h2>
+<details><summary>How many tons of gravel do I need for a 10 × 20 ft driveway area?</summary><p>At 4 inches deep: 200 sq ft × (4 ÷ 12) = 66.7 cu ft = 2.47 cubic yards. At a typical 1.4 tons per cubic yard for crushed stone, that's about 3.5 tons. Add a compaction allowance if you'll be tamping it down.</p></details>
+<details><summary>How many cubic yards are in a ton of gravel?</summary><p>It depends on the gravel. At typical densities of 1.3–1.5 tons per cubic yard, one ton is roughly 0.67–0.77 cubic yards. The calculator converts using the typical density for the gravel type you select — your supplier's actual figure may differ slightly.</p></details>
+<details><summary>How deep should gravel be?</summary><p>Garden paths: 2–3 inches over landscape fabric or a compacted base. Patios: typically a 4-inch compacted base. Driveways: commonly 4–6 inches of base gravel plus 2–3 inches of top stone. These are planning estimates, not structural advice — for load-bearing work, follow local guidance or ask a professional.</p></details>
+<details><summary>Why does the calculator add a compaction allowance?</summary><p>Loose gravel settles and compacts, especially crushed stone that is tamped or driven on. Ordering 5–10% extra means the finished depth matches the depth you planned, instead of ending up thin.</p></details>
+<details><summary>How many 0.5 cu ft bags of gravel make a ton?</summary><p>At 1.4 tons per cubic yard, one ton is about 19.3 cubic feet, so roughly 39 standard 0.5 cu ft bags. That's why bulk delivery usually wins for anything beyond a small patch — compare with your local prices above.</p></details>
+<details><summary>Is gravel sold by the ton or the cubic yard?</summary><p>Both, depending on the supplier and region. Bagged gravel is sold by volume (usually 0.5 cu ft). Bulk suppliers often price by the ton because their trucks weigh the load. This calculator gives you both numbers so you can order either way.</p></details>
+<h2>Sources &amp; notes</h2>
+<p>Density figures are typical mid-range values of the kind published in aggregate supplier and quarry material guides (commonly 1.3–1.5 tons per cubic yard for gravel products); actual density depends on rock type, gradation and moisture, so confirm tonnage with your supplier. Depth ranges reflect common landscaping practice for paths, patios and driveway bases.</p>
+<p>Also see the <a href="/mulch-calculator/">mulch calculator</a> and <a href="/topsoil-calculator/">topsoil calculator</a>.</p>
+<p class="updated">Last updated 28 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/gravel.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel and topsoil — bags vs bulk, with a shopping list you can copy or print in the store aisle.</p><p class="small">Built by DevTech Labs (Muhammad Hamza).</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 28 December 2026.</p>
+</div></footer>
+</body>
+</html>
