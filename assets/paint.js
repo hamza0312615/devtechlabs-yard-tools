@@ -11,15 +11,15 @@
       totalGallons: pints / 8
     };
   }
-  function buyMetric(litres) {
-    var halfUnits = litres > 0 ? Math.ceil(litres * 2 - 1e-9) : 0;
+  function buyMetric(liters) {
+    var halfUnits = liters > 0 ? Math.ceil(liters * 2 - 1e-9) : 0;
     var sizes = [5, 2.5, 1, 0.5], tins = [], left = halfUnits;
     sizes.forEach(function (size) {
       var units = size * 2, count = Math.floor(left / units);
       if (count > 0) tins.push({ count: count, size: size });
       left -= count * units;
     });
-    return { tins: tins, totalLitres: halfUnits / 2 };
+    return { tins: tins, totalLiters: halfUnits / 2 };
   }
   function computePaint(o) {
     var grossSqFt = o.mode === "area"
@@ -120,10 +120,10 @@
     document.getElementById("room-fields").hidden = mode !== "room";
     document.getElementById("area-fields").hidden = mode !== "area";
     document.getElementById("primer-fields").hidden = !primerOn;
-    document.querySelectorAll("[data-unit-len]").forEach(function (el) { el.textContent = metric ? "metres" : "feet"; });
+    document.querySelectorAll("[data-unit-len]").forEach(function (el) { el.textContent = metric ? "meters" : "feet"; });
     document.querySelectorAll("[data-area-unit]").forEach(function (el) { el.textContent = metric ? "m²" : "sq ft"; });
-    document.querySelectorAll("[data-cov-unit]").forEach(function (el) { el.textContent = metric ? "m² per litre" : "sq ft per gallon"; });
-    document.querySelectorAll("[data-price-unit]").forEach(function (el) { el.textContent = metric ? "litre" : "gallon"; });
+    document.querySelectorAll("[data-cov-unit]").forEach(function (el) { el.textContent = metric ? "m² per liter" : "sq ft per gallon"; });
+    document.querySelectorAll("[data-price-unit]").forEach(function (el) { el.textContent = metric ? "liter" : "gallon"; });
 
     var lenF = metric ? FT_PER_M : 1;
     var r = computePaint({
@@ -149,7 +149,7 @@
     var primerBuyMetric = buyMetric(r.primerGallons * L_PER_GAL);
     var buyLine = metric ? buyTextMetric(metricBuy) : buyTextImperial(r.buy);
     var primerLine = metric ? buyTextMetric(primerBuyMetric) : buyTextImperial(r.primerBuy);
-    var boughtDisp = metric ? metricBuy.totalLitres : r.buy.totalGallons;
+    var boughtDisp = metric ? metricBuy.totalLiters : r.buy.totalGallons;
     var leftover = Math.max(0, boughtDisp - totalDisp);
     var leftoverText = metric
       ? Y.fmt(leftover * 1000, 0) + " ml"
@@ -182,10 +182,10 @@
     if (price > 0 && r.totalGallons > 0) {
       verdict.innerHTML = "Estimated paint cost at your price: <strong>" + currency +
         Y.fmt(cost, 2) + "</strong> (" + Y.fmt(boughtDisp, metric ? 1 : 2) + " " + volUnit + " bought × " +
-        currency + Y.fmt(price, 2) + " per " + (metric ? "litre" : "gallon") + "). " +
+        currency + Y.fmt(price, 2) + " per " + (metric ? "liter" : "gallon") + "). " +
         "Small tins usually cost more per " + volUnit + ", and primer, rollers and tape are not included.";
     } else {
-      verdict.textContent = "Add your local price per " + (metric ? "litre" : "gallon") +
+      verdict.textContent = "Add your local price per " + (metric ? "liter" : "gallon") +
         " above for a cost estimate — we never invent prices for you.";
     }
 
@@ -212,7 +212,7 @@
     if (price > 0 && r.totalGallons > 0) {
       lines.push("Estimated paint cost at your price: " + currency + Y.fmt(cost, 2) + " (primer and supplies not included)");
     }
-    lines.push("Tip: buy all tins from the same batch/tint, and keep the leftover labelled for touch-ups.");
+    lines.push("Tip: buy all tins from the same batch/tint, and keep the leftover labeled for touch-ups.");
     document.getElementById("shopping-list").textContent = lines.join("\n");
   }
 

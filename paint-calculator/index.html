@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paint Calculator — How Much Paint Do I Need?</title>
-<meta name="description" content="Enter room size, doors, windows and coats to get paint in gallons and quarts or litres, plus primer, a your-price cost estimate and printable shopping list.">
+<meta name="description" content="Enter room size, doors, windows and coats to get paint in gallons and quarts or liters, plus primer, a your-price cost estimate and printable shopping list.">
 <link rel="canonical" href="https://yard.devtechlabs.xyz/paint-calculator/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yard Calculators by DevTech Labs">
 <meta property="og:title" content="Paint Calculator — How Much Paint Do I Need?">
-<meta property="og:description" content="Enter room size, doors, windows and coats to get paint in gallons and quarts or litres, plus primer, a your-price cost estimate and printable shopping list.">
+<meta property="og:description" content="Enter room size, doors, windows and coats to get paint in gallons and quarts or liters, plus primer, a your-price cost estimate and printable shopping list.">
 <meta property="og:url" content="https://yard.devtechlabs.xyz/paint-calculator/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Paint Calculator — How Much Paint Do I Need?">
-<meta name="twitter:description" content="Enter room size, doors, windows and coats to get paint in gallons and quarts or litres, plus primer, a your-price cost estimate and printable shopping list.">
+<meta name="twitter:description" content="Enter room size, doors, windows and coats to get paint in gallons and quarts or liters, plus primer, a your-price cost estimate and printable shopping list.">
 <link rel="stylesheet" href="/assets/styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Paint Calculator", "item": "https://yard.devtechlabs.xyz/paint-calculator/"}]}</script>
 </head>
@@ -27,13 +27,13 @@
 <main><div class="wrap">
 <p class="crumbs"><a href="/">Home</a> › Paint calculator</p>
 <h1>Paint calculator: how much paint do you need?</h1>
-<div class="tip"><p><strong>Quick answer:</strong> a 12 × 10 ft bedroom with 8 ft walls, 1 door and 2 windows needs about 1.64 gallons for 2 coats at typical 375 sq ft per gallon coverage — buy 1 gallon plus 3 quarts. Enter your room below for your exact gallons, quarts or litres, primer included.</p></div>
-<p class="lede">Measure the room, tell us the doors, windows and coats, and get the exact gallons and quarts — or litres — to buy, primer included if you need it. Then copy the shopping list and take it to the store.</p>
+<div class="tip"><p><strong>Quick answer:</strong> a 12 × 10 ft bedroom with 8 ft walls, 1 door and 2 windows needs about 1.64 gallons for 2 coats at typical 375 sq ft per gallon coverage — buy 1 gallon plus 3 quarts. Enter your room below for your exact gallons, quarts or liters, primer included.</p></div>
+<p class="lede">Measure the room, tell us the doors, windows and coats, and get the exact gallons and quarts — or liters — to buy, primer included if you need it. Then copy the shopping list and take it to the store.</p>
 <section class="calc" aria-label="Paint calculator">
 <h2>Calculate your paint</h2>
 <fieldset><legend>Units</legend><div class="seg">
 <label><input type="radio" name="units" value="imperial" checked><span>Feet &amp; gallons</span></label>
-<label><input type="radio" name="units" value="metric"><span>Metres &amp; litres</span></label>
+<label><input type="radio" name="units" value="metric"><span>Meters &amp; liters</span></label>
 </div></fieldset>
 <fieldset><legend>What are you painting?</legend><div class="seg">
 <label><input type="radio" name="mode" value="room" checked><span>A whole room</span></label>
@@ -65,7 +65,7 @@
 <label><input type="radio" name="coats" value="1"><span>1 coat</span></label>
 <label><input type="radio" name="coats" value="2" checked><span>2 coats</span></label>
 <label><input type="radio" name="coats" value="3"><span>3 coats</span></label>
-</div><p class="small" style="margin:.6em 0 0">Two coats is the normal plan. One can work for a same-colour refresh; three for a dark-to-light colour change or a bold colour over white.</p></fieldset>
+</div><p class="small" style="margin:.6em 0 0">Two coats is the normal plan. One can work for a same-color refresh; three for a dark-to-light color change or a bold color over white.</p></fieldset>
 <div class="fields">
 <div class="field"><label for="coverage-preset">Surface type<span class="hint">Sets a typical coverage rate — override it with the figure on your tin</span></label>
 <select id="coverage-preset">
@@ -76,9 +76,9 @@
 <option value="custom">Custom — from my tin</option>
 </select></div>
 <div class="field"><label for="coverage">Coverage (<span data-cov-unit>sq ft per gallon</span>)<span class="hint">Typical: 350–400 sq ft/gal, or 10–12 m²/L, per coat on smooth walls</span></label><input id="coverage" type="number" inputmode="decimal" min="0" step="5" value="375"></div>
-<div class="field"><label for="extra">Extra for touch-ups (%)<span class="hint">Optional — 5–10% leaves a labelled reserve</span></label><input id="extra" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+<div class="field"><label for="extra">Extra for touch-ups (%)<span class="hint">Optional — 5–10% leaves a labeled reserve</span></label><input id="extra" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
 </div>
-<label class="check"><input id="primer" type="checkbox"><span>Add primer (1 coat)<span class="hint">New drywall, stains, glossy surfaces, or a big colour change</span></span></label>
+<label class="check"><input id="primer" type="checkbox"><span>Add primer (1 coat)<span class="hint">New drywall, stains, glossy surfaces, or a big color change</span></span></label>
 <div id="primer-fields" hidden>
 <div class="fields">
 <div class="field"><label for="primer-coverage">Primer coverage (<span data-cov-unit>sq ft per gallon</span>)<span class="hint">Typical ≈ 300 sq ft/gal or 8 m²/L — check the tin</span></label><input id="primer-coverage" type="number" inputmode="decimal" min="0" step="5" value="300"></div>
@@ -110,30 +110,30 @@
 Coats: 2 · Coverage assumed: 375 sq ft/gal per coat (typical — check your tin)
 Paint needed: 0.82 gal per coat, 1.64 gal total
 Buy: 1 gallon + 3 quarts
-Tip: buy all tins from the same batch/tint, and keep the leftover labelled for touch-ups.</pre>
+Tip: buy all tins from the same batch/tint, and keep the leftover labeled for touch-ups.</pre>
 <div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
 </section>
 <h2>How to use this paint calculator</h2>
 <ol class="steps">
-<li><strong>Measure the room.</strong> Length, width and wall height in feet or metres. Painting one wall or an odd shape? Measure each wall (width × height), add them up, and use “Wall area I already know”.</li>
+<li><strong>Measure the room.</strong> Length, width and wall height in feet or meters. Painting one wall or an odd shape? Measure each wall (width × height), add them up, and use “Wall area I already know”.</li>
 <li><strong>Count doors and windows.</strong> A standard door is about 20 sq ft (1.8 m²) and a typical window about 12 sq ft (1.4 m²) that you won't paint. The sizes are editable if yours are bigger — patio doors especially.</li>
-<li><strong>Choose coats honestly.</strong> Plan on two. Budget a third if you're going from a dark colour to a light one, or putting a saturated colour over white.</li>
+<li><strong>Choose coats honestly.</strong> Plan on two. Budget a third if you're going from a dark color to a light one, or putting a saturated color over white.</li>
 <li><strong>Check the coverage on your tin.</strong> The presets are typical manufacturer figures (see the table below). If your paint states a different rate, type it in — that one number drives the whole answer.</li>
-<li><strong>Add primer and your price if relevant,</strong> then copy the shopping list. The result is already rounded up to tins you can actually buy: gallons, quarts and pints, or 5 / 2.5 / 1 / 0.5 litre tins.</li>
+<li><strong>Add primer and your price if relevant,</strong> then copy the shopping list. The result is already rounded up to tins you can actually buy: gallons, quarts and pints, or 5 / 2.5 / 1 / 0.5 liter tins.</li>
 </ol>
 <h2>The formula</h2>
 <div class="formula">Wall area = 2 × (length + width) × height &nbsp;(+ length × width if painting the ceiling)<br>Paintable area = wall area − (doors × door size) − (windows × window size)<br>Paint per coat = paintable area ÷ coverage rate<br>Total paint = paint per coat × coats × (1 + extra %)</div>
-<p>Coverage rate means how much area one gallon (or litre) covers in a single coat. It is the one figure that varies by product and surface, which is why the calculator shows the assumption next to your result and lets you override it.</p>
+<p>Coverage rate means how much area one gallon (or liter) covers in a single coat. It is the one figure that varies by product and surface, which is why the calculator shows the assumption next to your result and lets you override it.</p>
 <h2>Worked examples</h2>
 <h3>Example 1 — 12 × 10 ft bedroom, 8 ft walls, 1 door, 2 windows, 2 coats</h3>
 <p>Wall area = 2 × (12 + 10) × 8 = 352 sq ft. Subtract one door (3 × 6.7 ft ≈ 20 sq ft) and two windows (3 × 4 ft = 12 sq ft each): 352 − 20 − 24 = <strong>308 sq ft to paint</strong>. At a typical 375 sq ft per gallon per coat, that's 308 ÷ 375 = 0.82 gallons per coat, or <strong>1.64 gallons for two coats</strong>. Rounded up to tins you can buy: <strong>1 gallon + 3 quarts</strong>, leaving roughly 14 fl oz for touch-ups. This is the calculator's default — try it above. Adding primer at a typical 300 sq ft/gal would need 308 ÷ 300 ≈ 1.03 gallons, so buy 1 gallon + 1 pint of primer.</p>
 <h3>Example 2 — 5 × 4 m living room, 2.5 m walls, 1 door, 2 windows, 2 coats</h3>
-<p>Wall area = 2 × (5 + 4) × 2.5 = 45 m². Subtract the door (0.9 × 2 m = 1.8 m²) and two windows (1.2 × 1.2 m ≈ 1.44 m² each): 45 − 1.8 − 2.9 = <strong>40.3 m² to paint</strong>. At a typical planning rate of 11 m² per litre per coat, that's 40.3 ÷ 11 = 3.7 litres per coat, or <strong>7.3 litres for two coats</strong>. Buy a <strong>5 L tin + a 2.5 L tin</strong> (7.5 L total). Switch the calculator to “Metres &amp; litres” and enter these numbers to see it.</p>
+<p>Wall area = 2 × (5 + 4) × 2.5 = 45 m². Subtract the door (0.9 × 2 m = 1.8 m²) and two windows (1.2 × 1.2 m ≈ 1.44 m² each): 45 − 1.8 − 2.9 = <strong>40.3 m² to paint</strong>. At a typical planning rate of 11 m² per liter per coat, that's 40.3 ÷ 11 = 3.7 liters per coat, or <strong>7.3 liters for two coats</strong>. Buy a <strong>5 L tin + a 2.5 L tin</strong> (7.5 L total). Switch the calculator to “Meters &amp; liters” and enter these numbers to see it.</p>
 <h3>Example 3 — one 14 × 8 ft accent wall with a door, 2 coats</h3>
 <p>Wall area = 14 × 8 = 112 sq ft, minus the door (≈20 sq ft) = <strong>92 sq ft</strong>. At 350 sq ft per gallon, one coat takes 92 ÷ 350 = 0.26 gallons, so two coats need <strong>0.53 gallons</strong>. Buy <strong>2 quarts + 1 pint</strong> — or a single gallon if you want a generous touch-up reserve, since small tins usually cost more per ounce.</p>
 <h2>Typical coverage rates by surface</h2>
-<p>These are <strong>typical planning ranges</strong>, not promises. US manufacturers' technical data sheets commonly state 250–400 sq ft per gallon for interior paint depending on application method and surface porosity (Behr's sheets, for example), with several premium lines stating 350–400. UK matt emulsions publish up to about 13–14 m² per litre on smooth walls (Dulux, for example); planning at 10–12 m²/L leaves a sensible margin for real walls, rollers and cutting-in. Rough, porous or textured surfaces always drink more paint. The figure printed on your tin beats any table — including this one.</p>
-<div class="tablewrap"><table><thead><tr><th>Surface (per coat)</th><th class="num">Typical coverage (sq ft / gallon)</th><th class="num">Typical coverage (m² / litre)</th><th>Calculator preset</th></tr></thead><tbody>
+<p>These are <strong>typical planning ranges</strong>, not promises. US manufacturers' technical data sheets commonly state 250–400 sq ft per gallon for interior paint depending on application method and surface porosity (Behr's sheets, for example), with several premium lines stating 350–400. UK matt emulsions publish up to about 13–14 m² per liter on smooth walls (Dulux, for example); planning at 10–12 m²/L leaves a sensible margin for real walls, rollers and cutting-in. Rough, porous or textured surfaces always drink more paint. The figure printed on your tin beats any table — including this one.</p>
+<div class="tablewrap"><table><thead><tr><th>Surface (per coat)</th><th class="num">Typical coverage (sq ft / gallon)</th><th class="num">Typical coverage (m² / liter)</th><th>Calculator preset</th></tr></thead><tbody>
 <tr><td>Smooth, previously painted interior walls</td><td class="num">350–400</td><td class="num">10–12</td><td>375 sq ft/gal · 11 m²/L</td></tr>
 <tr><td>Smooth ceilings</td><td class="num">350–400</td><td class="num">10–12</td><td>Use the smooth preset</td></tr>
 <tr><td>Textured walls (orange-peel, knockdown, heavy stipple)</td><td class="num">250–350</td><td class="num">7–9</td><td>300 sq ft/gal · 8 m²/L</td></tr>
@@ -141,28 +141,28 @@ Tip: buy all tins from the same batch/tint, and keep the leftover labelled for t
 <tr><td>Exterior siding and trim (previously painted)</td><td class="num">250–350</td><td class="num">7–9</td><td>Textured preset is a fair start</td></tr>
 <tr><td>Rough masonry, brick, stucco, concrete block</td><td class="num">150–250</td><td class="num">4–6.5</td><td>200 sq ft/gal · 5 m²/L</td></tr>
 </tbody></table></div>
-<p class="small">Ranges labelled “typical” throughout: they summarise the spread of figures on major manufacturers' data sheets and tin labels, deliberately planned below the best-case “up to” number. Your surface, roller nap, and how thickly you apply paint move the real figure.</p>
+<p class="small">Ranges labeled “typical” throughout: they summarise the spread of figures on major manufacturers' data sheets and tin labels, deliberately planned below the best-case “up to” number. Your surface, roller nap, and how thickly you apply paint move the real figure.</p>
 <h2>Common mistakes</h2>
 <ul class="tight">
 <li><strong>Forgetting the second coat.</strong> The classic shortfall: one gallon “covers the room” once, and the job needs two passes. This calculator multiplies by coats before rounding to tins, so the shopping list is for the finished job.</li>
 <li><strong>Using smooth-wall coverage on textured walls.</strong> Texture can swallow a quarter to a third more paint. Pick the textured preset — or add 10% extra — rather than running dry mid-wall.</li>
-<li><strong>Dark-to-light colour changes.</strong> White or pale paint over navy, red or dark green often needs a third coat (or a tinted primer first). Budget for it up front; a half-covered wall shows every lap mark.</li>
+<li><strong>Dark-to-light color changes.</strong> White or pale paint over navy, red or dark green often needs a third coat (or a tinted primer first). Budget for it up front; a half-covered wall shows every lap mark.</li>
 <li><strong>Skipping primer where it matters.</strong> New drywall, patched filler, water stains, glossy old paint and bare wood all need primer or the topcoat soaks in unevenly and can peel. “Paint and primer in one” still isn't a stain blocker.</li>
-<li><strong>Buying the exact amount with nothing spare.</strong> Tins are rounded up here, which leaves a little — but if the exact need lands just under a whole gallon, add the extra-% field so future touch-ups match. Keep leftovers labelled with room and date.</li>
-<li><strong>Mixing batches.</strong> Two tins of the “same” colour from different batches can dry a shade apart. Buy everything in one trip, check batch numbers, and box (mix) tins together for big walls.</li>
+<li><strong>Buying the exact amount with nothing spare.</strong> Tins are rounded up here, which leaves a little — but if the exact need lands just under a whole gallon, add the extra-% field so future touch-ups match. Keep leftovers labeled with room and date.</li>
+<li><strong>Mixing batches.</strong> Two tins of the “same” color from different batches can dry a shade apart. Buy everything in one trip, check batch numbers, and box (mix) tins together for big walls.</li>
 <li><strong>Painting over dirt, grease or damp.</strong> No coverage rate fixes poor prep: wash kitchen walls, sand glossy surfaces, and fix the leak before painting over a stain.</li>
 </ul>
 <h2>Frequently asked questions</h2>
 <details><summary>How much paint do I need for a 12 × 12 room?</summary><p>With 8 ft walls, one door and two windows: wall area is 2 × (12 + 12) × 8 = 384 sq ft, minus about 44 sq ft of openings = roughly 340 sq ft to paint. At a typical 375 sq ft per gallon, two coats need 340 ÷ 375 × 2 ≈ 1.8 gallons. Buy 1 gallon + 3 quarts + 1 pint, or simply 2 gallons and keep the spare for touch-ups.</p></details>
-<details><summary>How much area does one gallon of paint cover?</summary><p>Typically 350–400 sq ft per coat on smooth, previously painted interior walls — manufacturers' data sheets often state a wider 250–400 range depending on surface porosity and application. In metric terms, plan on roughly 10–12 m² per litre per coat on smooth walls, even though some tins publish “up to” 13–14. Textured, rough or unprimed surfaces cover noticeably less.</p></details>
-<details><summary>Do I really need two coats?</summary><p>Usually, yes: two thinner coats hide better, level out roller marks and give the colour on the swatch. One coat can be enough for a same-colour refresh with good paint over a sound surface. Going dark-to-light, painting a bold colour, or covering patches usually means three coats or a primer plus two.</p></details>
-<details><summary>When do I need primer?</summary><p>On new drywall or plaster, bare wood, water or smoke stains, glossy surfaces you're repainting, and big colour changes. Primer seals porous surfaces so the topcoat covers evenly — which often saves a whole topcoat. On clean, sound, previously painted walls in a similar colour, you can usually skip it.</p></details>
+<details><summary>How much area does one gallon of paint cover?</summary><p>Typically 350–400 sq ft per coat on smooth, previously painted interior walls — manufacturers' data sheets often state a wider 250–400 range depending on surface porosity and application. In metric terms, plan on roughly 10–12 m² per liter per coat on smooth walls, even though some tins publish “up to” 13–14. Textured, rough or unprimed surfaces cover noticeably less.</p></details>
+<details><summary>Do I really need two coats?</summary><p>Usually, yes: two thinner coats hide better, level out roller marks and give the color on the swatch. One coat can be enough for a same-color refresh with good paint over a sound surface. Going dark-to-light, painting a bold color, or covering patches usually means three coats or a primer plus two.</p></details>
+<details><summary>When do I need primer?</summary><p>On new drywall or plaster, bare wood, water or smoke stains, glossy surfaces you're repainting, and big color changes. Primer seals porous surfaces so the topcoat covers evenly — which often saves a whole topcoat. On clean, sound, previously painted walls in a similar color, you can usually skip it.</p></details>
 <details><summary>Should I subtract doors and windows?</summary><p>Yes — a standard door is about 20 sq ft and a typical window about 12 sq ft, which adds up across a room. The calculator subtracts them using editable standard sizes. If your windows are small, leaving them in simply builds in a small safety margin instead.</p></details>
-<details><summary>How much extra paint should I buy for touch-ups?</summary><p>Rounding up to whole tins already leaves a little. If you want a deliberate reserve, add 5–10% in the extra field. Store the leftover sealed, labelled with the room, colour and date, and stir it well before use — touch-ups from the same batch blend invisibly.</p></details>
+<details><summary>How much extra paint should I buy for touch-ups?</summary><p>Rounding up to whole tins already leaves a little. If you want a deliberate reserve, add 5–10% in the extra field. Store the leftover sealed, labeled with the room, color and date, and stir it well before use — touch-ups from the same batch blend invisibly.</p></details>
 <h2>Sources, safety &amp; disclaimer</h2>
-<p>Coverage ranges are typical figures drawn from major paint manufacturers' published data — US interior paint data sheets (Behr, Sherwin-Williams and Benjamin Moore lines) stating roughly 250–400 sq ft per gallon depending on porosity and application, with premium lines at 350–400; and UK matt emulsion labels (Dulux) publishing up to about 13–14 m² per litre, planned here at a more cautious 10–12. Standard door and window sizes are common residential dimensions; measure yours for large openings. This calculator gives an <strong>estimate for planning</strong> — actual usage depends on surface, product, tools and technique, so confirm coverage on your tin and consider a test patch. Follow the paint label for ventilation and disposal, and take care in older homes: paint applied before 1978 (US) may contain lead, so don't dry-sand it — get local guidance first.</p>
+<p>Coverage ranges are typical figures drawn from major paint manufacturers' published data — US interior paint data sheets (Behr, Sherwin-Williams and Benjamin Moore lines) stating roughly 250–400 sq ft per gallon depending on porosity and application, with premium lines at 350–400; and UK matt emulsion labels (Dulux) publishing up to about 13–14 m² per liter, planned here at a more cautious 10–12. Standard door and window sizes are common residential dimensions; measure yours for large openings. This calculator gives an <strong>estimate for planning</strong> — actual usage depends on surface, product, tools and technique, so confirm coverage on your tin and consider a test patch. Follow the paint label for ventilation and disposal, and take care in older homes: paint applied before 1978 (US) may contain lead, so don't dry-sand it — get local guidance first.</p>
 <h2>Related calculators</h2>
-<p>Painting the fence, shed or garden room next? Plan the rest of the project with the same honest maths and copyable shopping list:</p>
+<p>Painting the fence, shed or garden room next? Plan the rest of the project with the same honest math and copyable shopping list:</p>
 <div class="grid">
 <a class="card" href="/mulch-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-10 24-10 32 0-4 4-10 6-16 6S12 38 8 34z" fill="#b96f35"/><path d="M24 28V14M24 14c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
 <h3>Mulch calculator</h3><p>How many bags of mulch for the beds under those freshly painted walls?</p><p class="go">Calculate mulch →</p></a>
@@ -180,7 +180,7 @@ Tip: buy all tins from the same batch/tint, and keep the leftover labelled for t
 <div class="footgrid">
 <div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel, topsoil and paint — quantities, your-price cost estimates, and a shopping list you can copy or print in the store aisle.</p><p class="small">Built by DevTech Labs (Muhammad Hamza).</p></div>
 <div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li><li><a href="/paint-calculator/">Paint calculator</a></li></ul></div>
-<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
 </div>
 <p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 28 December 2026.</p>
 </div></footer>
