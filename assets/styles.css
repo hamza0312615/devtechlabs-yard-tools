@@ -60,3 +60,9 @@ footer h3{color:#fff;margin-top:0}footer ul{list-style:none;padding:0;margin:0}f
 @media(max-width:640px){body{font-size:16px}.calc{padding:20px 16px}.hero{padding:44px 0 40px}.nav{gap:6px}.nav nav a{padding:8px 9px;font-size:.9rem}main{padding:30px 0 48px}.btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{header.site,footer.site,.hero,.btnrow,.no-print,details,nav{display:none!important}body{background:#fff;font-size:14pt}main{padding:0}.calc{box-shadow:none;border:0;padding:0}.shop{border:2px solid #333}.results{background:#fff}}
+[hidden]{display:none!important}
+.fields.compact{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.seg.compact label{min-width:80px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;padding:16px;border:2px solid #e3dccb;border-radius:14px;background:#fff;cursor:pointer;font-weight:700;color:var(--green)}
+.check input[type=checkbox]{width:24px;height:24px;min-height:0;flex:0 0 auto;margin:2px 0 0;accent-color:var(--green2);cursor:pointer}
+.check .hint{font-weight:400;color:var(--muted);font-size:.88rem;display:block}
