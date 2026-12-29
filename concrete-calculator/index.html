@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Calculator — How Many Bags Do I Need?</title>
+<meta name="description" content="Enter slab or post-hole size to get exact bags and bags to buy with waste allowance, cubic yards for ready-mix, total weight and a shopping list.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/concrete-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Concrete Calculator — How Many Bags Do I Need?">
+<meta property="og:description" content="Exact bags and bags to buy with waste allowance, cubic yards, total weight and a copyable shopping list. Slab and post-hole modes, imperial and metric.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/concrete-calculator/">
+<meta property="og:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Concrete Calculator — How Many Bags Do I Need?">
+<meta name="twitter:description" content="Exact bags vs bags to buy, cubic yards, weight and shopping list — no signup, prices only if you enter them.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Concrete Calculator", "item": "https://yard.devtechlabs.xyz/concrete-calculator/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#b96f35"/><path d="M24 38V22M24 22c0-7-5-11-12-11 0 8 4 12 12 11zm0 0c0-7 5-11 12-11 0 8-4 12-12 11z" stroke="#fff7e8" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/paint-calculator/">Paint</a><a href="/concrete-calculator/" aria-current="page">Concrete</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Concrete calculator</p>
+<h1>Concrete calculator: how many bags do you need?</h1>
+<div class="tip"><p><strong>Quick answer:</strong> a 10 × 10 ft slab poured 4 inches thick holds 33.3 cubic feet (1.23 cubic yards). At the typical yield of 0.60 cu ft per 80 lb bag that is <strong>56 bags exactly</strong> — and you should <strong>buy 62</strong>, because the extra 10% covers spillage, an uneven base and forms that bow. Most calculators show only one of those numbers; this one shows both, so you can see what the allowance is doing.</p></div>
+<p class="lede">Size a slab, patio, walkway or a run of fence-post holes, then get the exact bag count, the count to actually buy, the ready-mix equivalent in cubic yards, and the total weight you will be lifting — plus a shopping list for the store.</p>
+<section class="calc" aria-label="Concrete calculator">
+<h2>Calculate your concrete</h2>
+<fieldset><legend>Units</legend><div class="seg">
+<label><input type="radio" name="units" value="imperial" checked><span>Feet &amp; lb bags</span></label>
+<label><input type="radio" name="units" value="metric"><span>Meters &amp; kg bags</span></label>
+</div></fieldset>
+<fieldset><legend>What are you pouring?</legend><div class="seg">
+<label><input type="radio" name="shape" value="slab" checked><span>A slab / pad</span></label>
+<label><input type="radio" name="shape" value="round"><span>Post holes / round tubes</span></label>
+</div></fieldset>
+<div id="slab-fields">
+<div class="fields compact">
+<div class="field"><label for="length">Length (<span data-unit-len>feet</span>)</label><input id="length" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+<div class="field"><label for="width">Width (<span data-unit-len>feet</span>)</label><input id="width" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+<div class="field"><label for="thickness">Thickness (<span data-unit-thick>inches</span>)<span class="hint">4 in / 10 cm is standard for patios and walkways; 6 in for driveways</span></label><input id="thickness" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
+</div>
+</div>
+<div id="round-fields" hidden>
+<div class="fields compact">
+<div class="field"><label for="diameter">Hole diameter (<span data-unit-dia>inches</span>)<span class="hint">Measure the hole, not the post — a 4×4 post usually sits in a 10–12 in hole</span></label><input id="diameter" type="number" inputmode="decimal" min="0" step="1" value="12"></div>
+<div class="field"><label for="depth">Depth (<span data-unit-dia>inches</span>)<span class="hint">Below the frost line where required — check local rules</span></label><input id="depth" type="number" inputmode="decimal" min="0" step="1" value="24"></div>
+<div class="field"><label for="count">Number of holes</label><input id="count" type="number" inputmode="numeric" min="1" step="1" value="6"></div>
+</div>
+</div>
+<div class="fields">
+<div class="field"><label for="bag-size">Bag size<span class="hint">Bigger bags mean fewer to open and lift</span></label>
+<select id="bag-size" data-units="imperial">
+<option value="80 lb" selected>80 lb bags</option>
+<option value="60 lb">60 lb bags</option>
+<option value="40 lb">40 lb bags</option>
+</select></div>
+<div class="field"><label for="waste">Waste allowance (%)<span class="hint">10% is the usual planning figure; set 0 to see the exact count only</span></label><input id="waste" type="number" inputmode="decimal" min="0" step="1" value="10"></div>
+</div>
+<fieldset style="margin-top:18px"><legend>Cost estimate (your local price, optional)</legend>
+<div class="fields compact">
+<div class="field"><label for="price">Price per bag<span class="hint">From your store's shelf label</span></label><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to skip"></div>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option></select></div>
+</div><p class="small">We never invent prices. Leave this blank and the calculator still gives you quantities.</p></fieldset>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">Buy</p>
+<p class="big" id="r-buy">Buy 62 × 80 lb bags</p>
+<p id="r-buy-sub" style="margin:.2em 0">Exact need is 56 bags with no allowance; 62 includes 10% for waste, spillage and uneven ground.</p>
+<div class="result-grid">
+<div class="stat"><b id="r-volume">33.3 cu ft (1.23 cu yd)</b><span>Concrete volume</span></div>
+<div class="stat"><b id="r-exact">56 bags</b><span>Exact bags (no waste)</span></div>
+<div class="stat"><b id="r-readymix">1.50 cu yd</b><span>Ready-mix to order</span></div>
+<div class="stat"><b id="r-weight">4,960 lb</b><span>Total weight to transport</span></div>
+</div>
+<p id="r-assump" class="small"></p>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you head to the store.</p>
+<pre id="shopping-list" aria-live="polite">CONCRETE SHOPPING LIST — yard.devtechlabs.xyz
+10 × 10 ft slab, 4 in thick = 33.3 cu ft (1.23 cu yd) of concrete
+Bags: buy 62 × 80 lb (exact need 56, includes 10% waste allowance)
+Total weight to transport: 4,960 lb
+Ready-mix equivalent: order 1.50 cu yd
+Tip: unopened bags can usually be returned — keep the receipt, and check the yield printed on the bag.</pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this concrete calculator</h2>
+<ol class="steps">
+<li><strong>Measure the pour.</strong> For a slab: length, width and thickness. Four inches (10 cm) suits patios, walkways and shed bases; driveways and anything vehicles cross usually need 6 inches and reinforcement — check local code. For fence posts, switch to post-hole mode and measure the hole you will actually dig, not the post.</li>
+<li><strong>Pick your bag size.</strong> An 80 lb bag yields about 0.60 cubic feet of mixed concrete, a 60 lb bag about 0.45, a 40 lb bag about 0.30. Bigger bags are fewer lifts but each lift is heavier — the total weight is shown so you can plan trips or a delivery.</li>
+<li><strong>Keep the waste allowance honest.</strong> The exact count assumes a perfectly flat base and zero spillage. Real pours are not like that, which is why 10% extra is the standard planning figure. Both numbers are shown: exact, and what to buy.</li>
+<li><strong>Compare ready-mix past about a cubic yard.</strong> The calculator shows the cubic-yard equivalent rounded up to the next quarter yard. Once you are near or past 1 cu yd, a truck is often cheaper than dozens of bags — and saves mixing them.</li>
+<li><strong>Add your bag price if you want a cost,</strong> then copy the shopping list. Unopened bags can usually be returned, so buying the allowance is low-risk if you keep the receipt and keep bags dry.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Slab volume (cu ft) = length (ft) × width (ft) × thickness (inches ÷ 12)<br>Round hole volume (cu ft) = π × (diameter ÷ 2)² × depth — all in feet, × number of holes<br>Bags = volume × (1 + waste %) ÷ yield per bag, rounded up &nbsp;·&nbsp; Cubic yards = cu ft ÷ 27</div>
+<p>The number that confuses people is <strong>yield</strong>: the weight on the bag is the dry mix, not the volume it makes. An 80 lb bag does not make 80 lb of anything you can measure in feet — it makes about 0.60 cubic feet of placed concrete, which covers 1.8 sq ft at 4 inches thick. Dividing your volume by that yield is the whole calculation.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — 10 × 10 ft patio slab, 4 inches thick, 80 lb bags</h3>
+<p>Volume = 10 × 10 × (4 ÷ 12) = <strong>33.3 cu ft</strong>, which is 33.3 ÷ 27 = <strong>1.23 cu yd</strong>. Exact bags = 33.3 ÷ 0.60 = 55.6, so <strong>56 bags</strong>. With 10% for waste: 33.3 × 1.10 ÷ 0.60 = 61.1, so <strong>buy 62 bags</strong>. That is 62 × 80 = <strong>4,960 lb</strong> to transport — plan on a delivery or several trips, and seriously compare a 1.5 cu yd ready-mix order. This is the calculator's default; try it above.</p>
+<h3>Example 2 — 8 × 6 ft shed base, 4 inches thick</h3>
+<p>Volume = 8 × 6 × (4 ÷ 12) = <strong>16 cu ft</strong> (0.59 cu yd). Exact bags = 16 ÷ 0.60 = 26.7, so <strong>27 × 80 lb bags</strong>; with 10% allowance, <strong>buy 30</strong>. At well under a cubic yard, bags are the practical choice here — no truck minimums, no rush against a delivery slot.</p>
+<h3>Example 3 — six fence-post holes, 12 in diameter, 24 in deep</h3>
+<p>One hole: radius 0.5 ft, so volume = π × 0.5² × 2 = 1.57 cu ft. Six holes = <strong>9.4 cu ft</strong>. Exact bags = 9.4 ÷ 0.60 = 15.7, so <strong>16 × 80 lb bags</strong>; with 10% allowance, <strong>buy 18</strong>. Switch the calculator to post-hole mode to check it. Note the post itself displaces some concrete, which is one reason the allowance and the exact count end up close on post jobs.</p>
+<h2>Bag yields: what each size actually makes</h2>
+<p>These are the typical yields printed by the major manufacturers (QUIKRETE Concrete Mix and Sakrete High-Strength data sheets). Yields vary slightly by brand and product, so the figure on your bag wins over any table — including this one. Metric yields scale from the same figures by bag weight and are approximate.</p>
+<div class="tablewrap"><table><thead><tr><th>Bag size</th><th class="num">Yield per bag</th><th class="num">Bags per cubic yard (27 cu ft)</th><th class="num">Covers at 4 in thick</th></tr></thead><tbody>
+<tr><td>80 lb</td><td class="num">≈ 0.60 cu ft</td><td class="num">45</td><td class="num">1.8 sq ft</td></tr>
+<tr><td>60 lb</td><td class="num">≈ 0.45 cu ft</td><td class="num">60</td><td class="num">1.35 sq ft</td></tr>
+<tr><td>40 lb</td><td class="num">≈ 0.30 cu ft</td><td class="num">90</td><td class="num">0.9 sq ft</td></tr>
+<tr><td>30 kg (metric, approx.)</td><td class="num">≈ 0.014 m³</td><td class="num">≈ 71 per m³</td><td class="num">≈ 0.14 m² at 10 cm</td></tr>
+<tr><td>25 kg (metric, approx.)</td><td class="num">≈ 0.0117 m³</td><td class="num">≈ 85 per m³</td><td class="num">≈ 0.12 m² at 10 cm</td></tr>
+<tr><td>20 kg (metric, approx.)</td><td class="num">≈ 0.0094 m³</td><td class="num">≈ 106 per m³</td><td class="num">≈ 0.09 m² at 10 cm</td></tr>
+</tbody></table></div>
+<h2>Bag chart for common slab sizes (4 inches thick)</h2>
+<p>Generated from the same formula as the calculator. “Buy” columns include the 10% waste allowance; the exact column does not. If your slab is 6 inches thick, multiply the volume by 1.5 — or just enter it above.</p>
+<div class="tablewrap"><table><thead><tr><th>Slab size</th><th class="num">Volume</th><th class="num">Exact 80 lb bags</th><th class="num">Buy 80 lb</th><th class="num">Buy 60 lb</th><th class="num">Buy 40 lb</th></tr></thead><tbody>
+<tr><td>4 × 4 ft</td><td class="num">5.3 cu ft · 0.20 cu yd</td><td class="num">9</td><td class="num">10</td><td class="num">14</td><td class="num">20</td></tr>
+<tr><td>6 × 6 ft</td><td class="num">12.0 cu ft · 0.44 cu yd</td><td class="num">20</td><td class="num">23</td><td class="num">30</td><td class="num">45</td></tr>
+<tr><td>8 × 6 ft</td><td class="num">16.0 cu ft · 0.59 cu yd</td><td class="num">27</td><td class="num">30</td><td class="num">40</td><td class="num">59</td></tr>
+<tr><td>8 × 8 ft</td><td class="num">21.3 cu ft · 0.79 cu yd</td><td class="num">36</td><td class="num">40</td><td class="num">53</td><td class="num">79</td></tr>
+<tr><td>10 × 8 ft</td><td class="num">26.7 cu ft · 0.99 cu yd</td><td class="num">45</td><td class="num">49</td><td class="num">66</td><td class="num">98</td></tr>
+<tr><td>10 × 10 ft</td><td class="num">33.3 cu ft · 1.23 cu yd</td><td class="num">56</td><td class="num">62</td><td class="num">82</td><td class="num">123</td></tr>
+<tr><td>10 × 12 ft</td><td class="num">40.0 cu ft · 1.48 cu yd</td><td class="num">67</td><td class="num">74</td><td class="num">98</td><td class="num">147</td></tr>
+<tr><td>12 × 12 ft</td><td class="num">48.0 cu ft · 1.78 cu yd</td><td class="num">80</td><td class="num">89</td><td class="num">118</td><td class="num">177</td></tr>
+<tr><td>12 × 16 ft</td><td class="num">64.0 cu ft · 2.37 cu yd</td><td class="num">107</td><td class="num">118</td><td class="num">157</td><td class="num">235</td></tr>
+<tr><td>16 × 16 ft</td><td class="num">85.3 cu ft · 3.16 cu yd</td><td class="num">143</td><td class="num">157</td><td class="num">209</td><td class="num">313</td></tr>
+<tr><td>20 × 20 ft</td><td class="num">133.3 cu ft · 4.94 cu yd</td><td class="num">223</td><td class="num">245</td><td class="num">326</td><td class="num">489</td></tr>
+</tbody></table></div>
+<p class="small">Past roughly 10 × 10 ft, look at the ready-mix column in the calculator before committing to bags: 245 bags is over 19,000 lb of lifting and mixing.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Buying the exact count.</strong> The exact number assumes a perfectly level, perfectly compacted base. A base that dips half an inch across a 10 × 10 slab eats several extra bags. Running out mid-pour is far worse than returning unopened bags.</li>
+<li><strong>Confusing bag weight with volume.</strong> “80 lb” is dry mix weight. What matters is yield — about 0.60 cu ft. Calculators that divide by weight instead of yield overstate the count; check which method any answer used.</li>
+<li><strong>Forgetting thickness is in inches.</strong> Four inches is a third of a foot, not 4 feet. Every formula here divides inches by 12 first; do the same on paper.</li>
+<li><strong>Skipping the gravel base.</strong> A slab poured straight on soft or uneven soil cracks and settles. A compacted gravel base (plan it with the <a href="/gravel-calculator/">gravel calculator</a>) is part of the job, not an optional extra.</li>
+<li><strong>Ignoring total weight.</strong> Sixty-two 80 lb bags is nearly 5,000 lb. Check your vehicle payload and plan trips or delivery before you are standing at the till.</li>
+<li><strong>Mixing too wet to make it “easier”.</strong> Extra water weakens cured concrete. Follow the water ratio on the bag, and keep the pour covered while it cures as the manufacturer directs.</li>
+<li><strong>Digging before checking for buried services.</strong> Post holes and slab excavation can hit buried utilities. In the US, call 811 before you dig; elsewhere, check your local equivalent.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How many 80 lb bags of concrete do I need for a 10 × 10 slab?</summary><p>At the standard 4-inch thickness: 33.3 cu ft ÷ 0.60 cu ft per bag = 56 bags exactly. Buy 62 to include a 10% allowance for waste and uneven ground. At 6 inches thick the same slab needs 84 bags exactly, 92 with the allowance. If a calculator gives you 62 with no allowance mentioned, it has quietly built the waste in — or used the wrong method.</p></details>
+<details><summary>How many bags of concrete are in a cubic yard?</summary><p>One cubic yard is 27 cu ft. At typical yields that is 45 × 80 lb bags, 60 × 60 lb bags, or 90 × 40 lb bags. That is the comparison to make against a ready-mix quote: price 45 bags plus your mixing time against one yard delivered.</p></details>
+<details><summary>When is ready-mix better than bags?</summary><p>Roughly past 1 cubic yard — around a 10 × 10 ft slab at 4 inches, or 45+ bags. Below that, truck minimums and short-load fees usually make bags cheaper. Above it, ready-mix is typically cheaper per yard and saves hours of lifting and mixing. Get both quotes with the numbers from this calculator.</p></details>
+<details><summary>How thick should a concrete slab be?</summary><p>Four inches (10 cm) is the usual standard for patios, walkways and shed bases on a compacted gravel base. Driveways, garage floors and anything carrying vehicles generally need 6 inches and reinforcement, and local building codes may specify more. This calculator sizes quantity only — it does not design the slab.</p></details>
+<details><summary>How much concrete for fence posts?</summary><p>It depends on hole size. A common 12 in diameter × 24 in deep hole holds about 1.57 cu ft, so roughly 3 × 80 lb bags per post with allowance — six posts need about 18 bags. Use post-hole mode above with your actual hole diameter and depth, and set posts below the frost line where your climate requires it.</p></details>
+<details><summary>Can I return unopened bags?</summary><p>Usually yes, if they are dry, undamaged and you kept the receipt — policies vary by store, so ask before buying the allowance. Store bags off the ground and under cover; a bag that gets wet is ruined and rarely returnable.</p></details>
+<h2>Sources, safety &amp; disclaimer</h2>
+<p>Bag yields are the typical figures published by major manufacturers — QUIKRETE Concrete Mix and Sakrete High-Strength Concrete Mix data sheets state about 0.60 cu ft for an 80 lb bag, 0.45 for 60 lb and 0.30 for 40 lb; metric yields are scaled from those figures by weight and labelled approximate. Always confirm the yield printed on the bag you buy. This calculator gives a <strong>quantity estimate for planning</strong> — it does not design foundations, reinforcement or drainage, and it does not replace local building code. Check permit and frost-depth requirements, call your buried-services line before digging (811 in the US), wear gloves and eye protection when mixing (wet concrete is caustic), and follow the manufacturer's curing instructions.</p>
+<h2>Related calculators</h2>
+<p>Planning the whole project? These use the same honest volume maths and copyable shopping list:</p>
+<div class="grid">
+<a class="card" href="/gravel-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="32" r="8" fill="#8a9a8b"/><circle cx="31" cy="30" r="10" fill="#5d6d62"/><circle cx="24" cy="18" r="7" fill="#b96f35"/></svg></div>
+<h3>Gravel calculator</h3><p>Tons and cubic yards for the compacted base under your slab, or the path beside it.</p><p class="go">Calculate gravel →</p></a>
+<a class="card" href="/mulch-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-10 24-10 32 0-4 4-10 6-16 6S12 38 8 34z" fill="#b96f35"/><path d="M24 28V14M24 14c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<h3>Mulch calculator</h3><p>How many bags for the beds around the new patio?</p><p class="go">Calculate mulch →</p></a>
+<a class="card" href="/paint-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="26" height="10" rx="3" fill="#20573f"/><path d="M32 13h6v9H24v6" stroke="#b96f35" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="12" rx="3" fill="#b96f35"/></svg></div>
+<h3>Paint calculator</h3><p>Gallons and quarts or liters for the fence, shed or garden room.</p><p class="go">Calculate paint →</p></a>
+</div>
+<p>See <a href="/">all yard and home calculators</a> on the homepage.</p>
+<p class="updated">Last updated 29 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/concrete.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel, topsoil, paint and concrete — quantities, your-price cost estimates, and a shopping list you can copy or print in the store aisle.</p><p class="small">Built by DevTech Labs (Muhammad Hamza).</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li><li><a href="/paint-calculator/">Paint calculator</a></li><li><a href="/concrete-calculator/">Concrete calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 29 December 2026.</p>
+</div></footer>
+</body>
+</html>
