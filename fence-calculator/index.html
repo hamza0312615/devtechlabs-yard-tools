@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence Calculator — Posts, Panels, Pickets & Concrete</title>
+<meta name="description" content="Enter fence length, panel or picket style and gates for exact vs buy panels or pickets, posts by type, rails, concrete bags by hole size, and a shopping list.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/fence-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Fence Calculator — Posts, Panels, Pickets & Concrete">
+<meta property="og:description" content="Exact vs buy panels or pickets, line/corner/end/gate posts, rails, and concrete bags worked out from your actual hole diameter and depth — not a magic bags-per-post number.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/fence-calculator/">
+<meta property="og:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Fence Calculator — Posts, Panels, Pickets & Concrete">
+<meta name="twitter:description" content="Posts by type, exact vs buy panels/pickets, rails, concrete from hole dimensions, gate handling and a copyable shopping list.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Fence Calculator", "item": "https://yard.devtechlabs.xyz/fence-calculator/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#b96f35"/><path d="M24 38V22M24 22c0-7-5-11-12-11 0 8 4 12 12 11zm0 0c0-7 5-11 12-11 0 8-4 12-12 11z" stroke="#fff7e8" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/paint-calculator/">Paint</a><a href="/concrete-calculator/">Concrete</a><a href="/paver-calculator/">Pavers</a><a href="/fence-calculator/" aria-current="page">Fence</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Fence calculator</p>
+<h1>Fence calculator: how many posts, panels and bags of concrete?</h1>
+<div class="tip"><p><strong>Quick answer:</strong> a 100 ft fence in 8 ft prebuilt panels with one 4 ft gate needs <strong>12 panels</strong> (96 ft of fence ÷ 8 ft, exact — no spare) and <strong>14 posts</strong>: 2 end posts, 2 gate posts and 10 line posts. Setting every post in a 10 inch diameter × 24 inch deep hole takes about 0.92 cu ft of concrete per post once the post itself is subtracted, which is <strong>22 × 80 lb bags</strong> (29 × 60 lb, or 35 × 50 lb). Most calculators quote a magic “1–2 bags per post”; this one shows the hole math, handles gates and corners visibly, and separates the exact count from what to buy.</p></div>
+<p class="lede">Measure your fence line, pick prebuilt panels or individual pickets, add your gates, and get exact vs buy panels or pickets, posts broken down by type, rails, concrete bags from your real hole size, a labeled hardware estimate, and a shopping list — priced only with prices you enter.</p>
+<p class="small"><strong>Method:</strong> posts = sections + 1 + one per gate (closed loop: sections + gates); concrete = hole volume minus post displacement, divided by bag yield. Prices are never pre-filled — fence prices vary by material and region. Last updated 30 December 2026.</p>
+<section class="calc" aria-label="Fence calculator">
+<h2>Calculate your fence materials</h2>
+<fieldset><legend>Fence line</legend>
+<div class="fields compact">
+<div class="field"><label for="length">Total length (feet)<span class="hint">Whole fence line, including where gates will go</span></label><input id="length" type="number" inputmode="decimal" min="0" step="1" value="100"></div>
+<div class="field"><label for="runs">…or run lengths (feet, comma-separated)<span class="hint">Optional, e.g. 40,30,30 for an L/U shape — overrides total length, sections round up per run</span></label><input id="runs" type="text" inputmode="decimal" placeholder="Optional"></div>
+<div class="field"><label for="layout">Layout<span class="hint">Closed loop = fence joins back on itself, so there are no end posts</span></label>
+<select id="layout">
+<option value="open" selected>Open run (has two ends)</option>
+<option value="closed">Closed loop (perimeter)</option>
+</select></div>
+<div class="field"><label for="height">Fence height (feet)<span class="hint">Above ground — sets the post length to buy</span></label><input id="height" type="number" inputmode="decimal" min="0" step="0.5" value="6"></div>
+<div class="field"><label for="corners">Corners (count)<span class="hint">Direction changes; ignored if run lengths are entered</span></label><input id="corners" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+</div></fieldset>
+<fieldset><legend>Style: panels or pickets</legend>
+<div class="fields compact">
+<div class="field"><label for="style">Fence style<span class="hint">Sets the defaults below — edit any of them afterwards</span></label>
+<select id="style">
+<option value="panel-8" selected>Prebuilt panels, 8 ft</option>
+<option value="panel-6">Prebuilt panels, 6 ft</option>
+<option value="picket-privacy">Privacy pickets (no gap)</option>
+<option value="picket-spaced">Spaced pickets</option>
+</select></div>
+<div class="field"><label for="panel-width">Panel width (feet)<span class="hint">Panel mode: 6 or 8 ft is standard</span></label><input id="panel-width" type="number" inputmode="decimal" min="0" step="0.5" value="8"></div>
+<div class="field"><label for="spacing">Post spacing (feet)<span class="hint">Must match panel/rail length — 8 ft for 8 ft panels</span></label><input id="spacing" type="number" inputmode="decimal" min="0" step="0.5" value="8"></div>
+<div class="field"><label for="picket-width">Picket width (inches)<span class="hint">Picket mode: 5.5 in privacy, 3.5 in spaced is common</span></label><input id="picket-width" type="number" inputmode="decimal" min="0" step="0.25" value="5.5"></div>
+<div class="field"><label for="picket-gap">Gap between pickets (inches)<span class="hint">0 for privacy; about 1.5 in for spaced</span></label><input id="picket-gap" type="number" inputmode="decimal" min="0" step="0.25" value="0"></div>
+<div class="field"><label for="rails-per">Rails per section<span class="hint">Picket mode: 3 for a 6 ft privacy fence, 2 for shorter</span></label><input id="rails-per" type="number" inputmode="numeric" min="0" step="1" value="3"></div>
+<div class="field"><label for="waste">Waste allowance (%)<span class="hint">Panels: 0 = no spare. Pickets: about 10% for warped/split boards</span></label><input id="waste" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+</div></fieldset>
+<fieldset><legend>Gates</legend>
+<div class="fields compact">
+<div class="field"><label for="gates">Gates (count)</label><input id="gates" type="number" inputmode="numeric" min="0" step="1" value="1"></div>
+<div class="field"><label for="gate-width">Width per gate (feet)<span class="hint">Subtracted from the fence length; each gate adds its two gate posts</span></label><input id="gate-width" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
+</div></fieldset>
+<fieldset><legend>Post holes &amp; concrete</legend>
+<div class="fields compact">
+<div class="field"><label for="hole-dia">Hole diameter (inches)<span class="hint">About 3× the post width is a common rule — 10 in for a 4×4 post</span></label><input id="hole-dia" type="number" inputmode="decimal" min="0" step="1" value="10"></div>
+<div class="field"><label for="hole-depth">Hole depth (inches)<span class="hint">At least a third of the post, and below your frost line — check local code</span></label><input id="hole-depth" type="number" inputmode="decimal" min="0" step="1" value="24"></div>
+<div class="field"><label for="post-width">Post width, actual (inches)<span class="hint">A nominal 4×4 post is really 3.5 in square</span></label><input id="post-width" type="number" inputmode="decimal" min="0" step="0.25" value="3.5"></div>
+<div class="field"><label for="bag-size">Concrete bag size</label>
+<select id="bag-size">
+<option value="50">50 lb (≈0.375 cu ft per bag)</option>
+<option value="60">60 lb (≈0.45 cu ft per bag)</option>
+<option value="80" selected>80 lb (≈0.60 cu ft per bag)</option>
+</select></div>
+<div class="field"><label for="concrete-posts">Posts set in concrete<span class="hint">All posts, only the structural end/corner/gate posts, or none (gravel-set)</span></label>
+<select id="concrete-posts">
+<option value="all" selected>All posts</option>
+<option value="structural">End, corner &amp; gate posts only</option>
+<option value="none">None</option>
+</select></div>
+</div></fieldset>
+<fieldset><legend>Cost estimate (your local prices, optional)</legend>
+<div class="fields compact">
+<div class="field"><label for="price-unit">Price per panel / per picket</label><input id="price-unit" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to skip"></div>
+<div class="field"><label for="price-post">Price per post</label><input id="price-post" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="price-rail">Price per rail (picket mode)</label><input id="price-rail" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="price-bag">Price per concrete bag</label><input id="price-bag" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="price-gate">Price per gate (incl. hardware)</label><input id="price-gate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option></select></div>
+</div><p class="small">We never invent prices. Enter only what your supplier quoted; the total includes only the items you priced.</p></fieldset>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">Buy</p>
+<p class="big" id="r-buy">Buy 12 panels, 14 posts and 22 × 80 lb concrete bags</p>
+<p id="r-buy-sub" style="margin:.2em 0">Effective fence length is 96 ft (100 ft total minus 1 × 4 ft gate). Exact need is 12 panels; buy 12 (rounding up per section, no spare — raise the waste % if you want one).</p>
+<div class="result-grid">
+<div class="stat"><b id="r-effective">96 ft</b><span>Effective length (after gates)</span></div>
+<div class="stat"><b id="r-exact">12 panels</b><span>Exact need (no waste)</span></div>
+<div class="stat"><b id="r-buy-units">12 panels</b><span>Panels / pickets to buy</span></div>
+<div class="stat"><b id="r-sections">12 sections</b><span>Sections between posts</span></div>
+<div class="stat"><b id="r-posts">14 posts</b><span>Total posts</span></div>
+<div class="stat"><b id="r-post-break">2 end · 0 corner · 2 gate · 10 line</b><span>Post breakdown</span></div>
+<div class="stat"><b id="r-rails">Included in panels</b><span>Rails</span></div>
+<div class="stat"><b id="r-concrete">22 × 80 lb bags</b><span>Concrete to buy</span></div>
+<div class="stat"><b id="r-perpost">1.53 bags/post · 0.92 cu ft/post</b><span>Concrete per post</span></div>
+<div class="stat"><b id="r-hardware">144 screws est. + 1 gate kit</b><span>Hardware (rough estimate)</span></div>
+<div class="stat"><b id="r-post-length">8 ft posts</b><span>Post length to buy (height + burial)</span></div>
+<div class="stat"><b id="r-actual-spacing">8 ft</b><span>Actual section width</span></div>
+</div>
+<p id="r-assump" class="small">Concrete math: hole 10 in diameter × 24 in deep = 1.09 cu ft, minus the 3.5 in square post displacing 0.17 cu ft, = 0.92 cu ft per post × 14 concreted posts = 12.89 cu ft. At about 0.60 cu ft per 80 lb bag that is 21.48 bags exactly, so buy 22. Post length: 6 ft fence + 24 in buried = 8 ft, so buy 8 ft posts. Assumes every post is set in concrete, gates sit inside a run (not at an end), and post spacing matches your panel/rail length. Hardware is a rough estimate only — round up to the next box.</p>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you talk to the supplier.</p>
+<pre id="shopping-list" aria-live="polite">FENCE SHOPPING LIST — yard.devtechlabs.xyz
+100 ft fence (8 ft prebuilt panels), 1 × 4 ft gate — effective length 96 ft, 12 sections at 8 ft post spacing
+Panels (8 ft): buy 12 (exact need 12, no spare)
+Posts: 14 × 8 ft (2 end, 0 corner, 2 gate, 10 line; 6 ft fence buried 24 in) — gate/corner posts are usually heavier duty; post caps optional × 14
+Concrete: 22 × 80 lb bags for 14 posts (0.92 cu ft per post from a 10 × 24 in hole minus post, 1.53 bags/post, exact total 21.48 bags)
+Hardware (rough estimate): 144 panel screws (12 per panel); 1 gate hinge/latch kit
+Before digging: call 811 (US) for buried utilities, and check permit, HOA and property-line rules.</pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this fence calculator</h2>
+<ol class="steps">
+<li><strong>Measure the whole fence line, gates included.</strong> Walk the line with a tape or measuring wheel and note each straight run. For a straight fence, the total length is enough. For an L- or U-shape, enter the run lengths (for example 40,30,30): sections are then rounded up <em>per run</em>, which is how the fence is actually built — a corner ends one panel and starts the next, so rounding only the total can leave you a panel short.</li>
+<li><strong>Choose panels or pickets, and match the post spacing.</strong> Prebuilt panels come in 6 ft and 8 ft widths and already include their rails; posts must be spaced at the panel width so each panel spans post to post. A picket fence is built board by board on rails, so post spacing follows the rail length (8 ft is common) and you also buy pickets and rails separately.</li>
+<li><strong>Add gates before you count anything else.</strong> Gate width comes off the fence length — you do not panel across a gateway — but each gate adds two gate posts, which carry the swinging weight and are usually heavier duty (a 6×6 or a well-set 4×4) than line posts. This calculator assumes gates sit inside a run; a gate right at the end shares an end post and needs one post fewer.</li>
+<li><strong>Set the hole size honestly.</strong> A common rule is a hole about three times the post width across (10 inches for a 4×4 post, which is really 3.5 inches square) and deep enough to bury at least a third of the post and get below the local frost line. Deeper or wider holes are the single biggest reason concrete estimates disagree — which is why this calculator asks, instead of hiding a bags-per-post guess. The same depth sets your post length (height + burial, rounded up to a standard length), and you can choose to concrete every post, only the structural end/corner/gate posts, or none.</li>
+<li><strong>Decide your waste allowance.</strong> Panels are cut to fit the last section, so rounding up already covers the cuts; the default 0% means no spare panel if one arrives split. Pickets warp, split and vary in width, so about 10% extra is sensible — the exact and buy counts are always shown side by side so you can see what the allowance adds.</li>
+<li><strong>Price it with your numbers only.</strong> Fence material prices vary too much by region and season for any default to be honest. Enter your supplier's prices and the total includes only what you priced, before tax and delivery.</li>
+</ol>
+<h2>The formulas</h2>
+<div class="formula">Effective length (ft) = total length − (gates × gate width)<br>Sections = effective length ÷ post spacing, rounded up (per run, if runs are entered)<br>Posts = sections + 1 + gates (closed loop: sections + gates) &nbsp;·&nbsp; shown as end + corner + gate + line posts<br>Post length to buy = fence height + burial depth, rounded up to a standard length (6/8/9/10/12 ft)<br>Exact panels = effective length ÷ panel width &nbsp;·&nbsp; Buy = at least one per section, plus waste %<br>Exact pickets = effective length × 12 ÷ (picket width + gap, inches) &nbsp;·&nbsp; Buy = exact × (1 + waste %), rounded up<br>Rails (picket fence) = sections × rails per section, plus waste %<br>Concrete per post (cu ft) = [π × (hole diameter ÷ 2)² × hole depth − post width² × hole depth] ÷ 1728<br>Concrete bags = concrete per post × posts ÷ bag yield (50 lb ≈ 0.375, 60 lb ≈ 0.45, 80 lb ≈ 0.60 cu ft), rounded up</div>
+<p>Three ideas do the work. <strong>Sections, not just length:</strong> a fence is built in whole sections between posts, so 100 ft at 8 ft spacing is 13 sections (the last panel is cut), not 12.5. <strong>Gates subtract length but add posts:</strong> a 4 ft gate removes 4 ft of panels yet adds a post, because the run is split in two. <strong>Concrete is a volume, not a slogan:</strong> the hole is a cylinder, the post displaces part of it, and what is left divided by the yield printed on the bag is the bag count — change the hole and the answer changes, as it should.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — 100 ft, 8 ft panels, one 4 ft gate (the default)</h3>
+<p>Effective length = 100 − 4 = 96 ft. Exact panels = 96 ÷ 8 = <strong>12</strong>, and 12 sections at 8 ft spacing, so <strong>buy 12 panels</strong> with no spare. Posts = 12 sections + 1 + 1 gate = <strong>14</strong> (2 end, 2 gate, 10 line). Concrete: a 10 × 24 inch hole is π × 5² × 24 ÷ 1728 = 1.09 cu ft; the 3.5 inch post displaces 3.5² × 24 ÷ 1728 = 0.17 cu ft; net 0.92 cu ft per post × 14 = 12.89 cu ft. At 0.60 cu ft per 80 lb bag that is 21.48 bags, so <strong>buy 22 × 80 lb bags</strong> (or 29 × 60 lb, or 35 × 50 lb). Hardware estimate: about 144 panel screws plus one gate hinge/latch kit. Try it above — it is the calculator's default.</p>
+<h3>Example 2 — same fence as a privacy picket fence</h3>
+<p>Switch the style to privacy pickets: 5.5 inch pickets with no gap, 3 rails per section, 10% waste. Exact pickets = 96 × 12 ÷ 5.5 = 209.5, so <strong>buy 231 pickets</strong>. Sections and posts are unchanged (12 sections, 14 posts), but now rails are separate: 12 × 3 = 36 exact, <strong>buy 40 rails</strong> with waste. Concrete is identical — 22 × 80 lb bags — because the posts and holes did not change. Screws jump to roughly 1,546 (2 per picket per rail, plus 4 per rail), which is why picket fences are usually nailed or screwed with a collated driver rather than by hand.</p>
+<h3>Example 3 — U-shaped yard, runs of 40 + 30 + 30 ft, no gate</h3>
+<p>Enter the runs as 40,30,30 with 8 ft panels. Sections round up per run: 40 ÷ 8 = 5, 30 ÷ 8 = 3.75 → 4, and 4 again, for <strong>13 sections</strong> and <strong>13 panels to buy</strong> — even though the exact need for 100 ft is only 12.5 panels, and a total-only calculation would also say 13 here, the per-run rounding is what protects you when each run lands just past a whole panel. Posts = 13 + 1 = <strong>14</strong> (2 end, 2 corner, 10 line). Concrete at the default hole size is again 22 × 80 lb bags. Note the corner posts: they carry panels in two directions and, like gate posts, are worth setting especially well.</p>
+<h2>How many fence posts and panels for 50, 100 and 200 ft?</h2>
+<p>Generated from the same formula as the calculator: straight fence, no gate, no corners, post spacing equal to panel width. “Buy” is one panel per section (the last is cut to fit); the exact column shows the unrounded need. Add a gate and the panel count falls by the gate width while the post count rises by one — see the gate section below.</p>
+<div class="tablewrap"><table><thead><tr><th>Fence length</th><th class="num">6 ft panels: exact</th><th class="num">6 ft panels: buy</th><th class="num">Posts (6 ft spacing)</th><th class="num">8 ft panels: exact</th><th class="num">8 ft panels: buy</th><th class="num">Posts (8 ft spacing)</th><th class="num">80 lb concrete bags*</th></tr></thead><tbody>
+<tr><td>50 ft</td><td class="num">8.33</td><td class="num">9</td><td class="num">10</td><td class="num">6.25</td><td class="num">7</td><td class="num">8</td><td class="num">13</td></tr>
+<tr><td>100 ft</td><td class="num">16.67</td><td class="num">17</td><td class="num">18</td><td class="num">12.5</td><td class="num">13</td><td class="num">14</td><td class="num">22</td></tr>
+<tr><td>200 ft</td><td class="num">33.33</td><td class="num">34</td><td class="num">35</td><td class="num">25</td><td class="num">25</td><td class="num">26</td><td class="num">40</td></tr>
+</tbody></table></div>
+<p class="small">*Concrete at 8 ft spacing, every post in a 10 × 24 inch hole (0.92 cu ft per post), rounded up on the total. Posts = sections + 1 for a straight run. Each corner keeps the same post count formula (the corner post is shared), but per-run rounding can add a section — enter your run lengths above for the exact figure.</p>
+<h2>Fence material calculator: pickets and rails</h2>
+<p>Building board-by-board instead of using prebuilt panels? The picket count is driven by picket width plus gap: a 5.5 inch privacy picket with no gap covers 5.5 inches of fence, while a 3.5 inch picket with a 1.5 inch gap covers 5 inches. Rails run horizontally between posts — typically 3 per section on a 6 ft privacy fence (top, middle, bottom) and 2 on a shorter spaced fence. The table below uses 10% waste on pickets, no gate, and 8 ft post spacing; the calculator above does the same math for your exact length, gap and gate layout.</p>
+<div class="tablewrap"><table><thead><tr><th>Fence length</th><th class="num">Privacy pickets: exact</th><th class="num">Privacy pickets: buy (+10%)</th><th class="num">Spaced pickets: exact</th><th class="num">Spaced pickets: buy (+10%)</th><th class="num">Sections / posts</th></tr></thead><tbody>
+<tr><td>50 ft</td><td class="num">109.1</td><td class="num">120</td><td class="num">120</td><td class="num">132</td><td class="num">7 / 8</td></tr>
+<tr><td>100 ft</td><td class="num">218.2</td><td class="num">240</td><td class="num">240</td><td class="num">264</td><td class="num">13 / 14</td></tr>
+</tbody></table></div>
+<p>Rails for the 100 ft privacy fence: 13 sections × 3 rails = 39 exact, 43 to buy at 10% waste. For the spaced fence at 2 rails: 26 exact, 29 to buy. Screws are the hidden quantity in a picket fence — budget roughly 2 per picket per rail, and round up to the next box or bucket.</p>
+<h2>How many bags of concrete per fence post?</h2>
+<p>It depends on the hole, which is exactly what the “1–2 bags per post” rule of thumb hides. The honest calculation is the volume of the cylindrical hole minus the part the post itself occupies, divided by the yield of the bag you are buying (about 0.375 cu ft for a 50 lb bag, 0.45 for 60 lb and 0.60 for 80 lb — confirm the yield printed on your bag). The table assumes a 3.5 inch square post (a nominal 4×4) and is generated from the same formula as the calculator.</p>
+<div class="tablewrap"><table><thead><tr><th>Hole (diameter × depth)</th><th class="num">Concrete per post</th><th class="num">50 lb bags/post</th><th class="num">60 lb bags/post</th><th class="num">80 lb bags/post</th></tr></thead><tbody>
+<tr><td>8 × 24 in</td><td class="num">0.53 cu ft</td><td class="num">1.41</td><td class="num">1.17</td><td class="num">0.88</td></tr>
+<tr><td>10 × 24 in</td><td class="num">0.92 cu ft</td><td class="num">2.46</td><td class="num">2.05</td><td class="num">1.53</td></tr>
+<tr><td>12 × 24 in</td><td class="num">1.40 cu ft</td><td class="num">3.74</td><td class="num">3.11</td><td class="num">2.33</td></tr>
+<tr><td>10 × 30 in</td><td class="num">1.15 cu ft</td><td class="num">3.07</td><td class="num">2.56</td><td class="num">1.92</td></tr>
+<tr><td>10 × 36 in</td><td class="num">1.38 cu ft</td><td class="num">3.68</td><td class="num">3.07</td><td class="num">2.30</td></tr>
+<tr><td>12 × 36 in</td><td class="num">2.10 cu ft</td><td class="num">5.60</td><td class="num">4.67</td><td class="num">3.50</td></tr>
+</tbody></table></div>
+<p>So the familiar “about 1½ × 80 lb bags per post” is really “a 10 × 24 inch hole around a 4×4 post”. Dig a 12 inch hole for a gate post, or go 36 inches deep for frost, and the same post needs well over 2 bags. Multiply the per-post figure by your post count and round up once at the end — rounding up per post first overbuys badly on a long fence. For a slab or a single post hole in isolation, the <a href="/concrete-calculator/">concrete calculator</a> does the same yield math.</p>
+<h2>Fence calculator with gate</h2>
+<p>A gate changes two numbers in opposite directions. Its width comes off the fence length, so you buy fewer panels or pickets; but the gate needs two posts of its own, and because it splits a run in two, the total post count goes <em>up</em> by one per gate compared with a gateless fence of the same section count. Example: 100 ft in 6 ft panels with one 4 ft gate — effective length 96 ft, exact and buy panels both 16, sections 16, posts 16 + 1 + 1 = 18 (2 end, 2 gate, 14 line). Without the gate it would be 17 panels and 18 posts: one more panel, the same posts. Gate posts carry a swinging, sagging load, so they are the posts to upsize (6×6), set deeper, and concrete generously; budget one hinge-and-latch kit per gate, and consider a diagonal brace or anti-sag kit on wide gates. If your gate sits at the very end of the fence against a house wall, it shares the end post — subtract one post from the estimate.</p>
+<h2>Privacy fence calculator</h2>
+<p>A privacy fence is usually 6 ft tall pickets (5.5 inches wide) butted together with no gap, on 3 rails per 8 ft section — the “Privacy pickets” style above. For 100 ft with one 4 ft gate that is 231 pickets to buy (209.5 exact, +10% waste), 40 rails, 14 posts and 22 × 80 lb concrete bags at the default hole size. Two privacy-specific warnings: first, pickets shrink as they dry, so a fence built tight in spring can show gaps by autumn — some builders overlap pickets board-on-board, which uses roughly a third more pickets than the butt-jointed count here. Second, many towns cap fence height (6 ft in back yards and 4 ft in front yards is a common pattern) and HOAs often restrict style, colour and which side faces out — check before you buy, not after the posts are in.</p>
+<h2>Before you dig: 811, permits, HOA and the property line</h2>
+<ul class="tight">
+<li><strong>Call 811 before you dig (US).</strong> Post holes are deep enough to hit buried electric, gas, water and telecom lines. The 811 service is free: contact them a few business days before digging, wait for utilities to mark their lines with paint or flags, and hand-dig carefully near marks. Outside the US, use your local buried-services equivalent.</li>
+<li><strong>Find the real property line.</strong> A fence even a few inches over the line can have to move at your cost. Look for survey pins, check your plat/survey, and consider a surveyor for a boundary fence — and talk to the neighbor first; shared fences often mean shared cost and always mean shared goodwill.</li>
+<li><strong>Check permit and height rules.</strong> Many municipalities require a permit for fences over a set height, restrict front-yard fences, and set setbacks from sidewalks, streets and easements. Utility easements usually cannot be built over at all.</li>
+<li><strong>Check HOA / covenant rules.</strong> Height, material, colour, style and “finished side out” requirements are common, and approval can take weeks. Get it in writing before ordering materials.</li>
+<li><strong>Check the frost line and soil.</strong> Post depth should reach below local frost depth so winter heave does not lift the fence; sandy or loose soil argues for wider holes and more concrete, which the hole inputs above let you price honestly.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Forgetting the gate posts.</strong> Subtracting the gate width and then counting posts as if the fence were continuous leaves you one post short per gate — discovered, typically, with the holes already dug.</li>
+<li><strong>Rounding only the total length.</strong> On an L- or U-shaped fence each run rounds up to whole sections. Enter run lengths so the calculator rounds per run, the way you will actually build it.</li>
+<li><strong>Mismatching panel width and post spacing.</strong> An 8 ft panel cannot span 8 ft 6 in post centers, and posts are usually set by panel width minus post width depending on how panels attach. Confirm whether your panels mount between posts or on the face, and space accordingly.</li>
+<li><strong>Using a magic bags-per-post number.</strong> One 80 lb bag fills an 8 × 24 inch hole; a 12 × 36 inch gate-post hole needs 3½. Size the hole first, then let the volume decide the bags.</li>
+<li><strong>Rounding concrete up per post.</strong> 1.53 bags per post × 14 posts is 22 bags, not 2 × 14 = 28. Round up once, on the total — then consider one extra bag as insurance, since an unopened bag is returnable and a half-set post is not.</li>
+<li><strong>Buying pickets with no waste.</strong> Warped, split and short boards are normal in a picket bundle. About 10% extra is cheaper than a second trip and a visibly different batch.</li>
+<li><strong>Skimping on gate and corner posts.</strong> Line posts just stand there; gate posts carry a lever and corner posts carry two directions of pull. Upsize them, dig them deeper, and do not save concrete on the two posts that decide whether the fence still works in five years.</li>
+<li><strong>Digging before checking.</strong> Buried utilities, easements, permits, HOA rules and the actual property line all come before the first hole — see the checklist above.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How many posts and panels do I need for a 100 ft fence?</summary><p>With 8 ft panels and no gate: 13 panels (12.5 exact) and 14 posts. With 6 ft panels: 17 panels (16.67 exact) and 18 posts. Add one 4 ft gate to the 8 ft fence and it becomes 12 panels and still 14 posts, because the gate removes 4 ft of panels but adds a post. The table above covers 50 and 200 ft too.</p></details>
+<details><summary>How many bags of concrete per fence post?</summary><p>For a 10 inch diameter × 24 inch deep hole around a 4×4 post: about 0.92 cu ft, which is 1.53 × 80 lb bags, 2.05 × 60 lb bags or 2.46 × 50 lb bags per post. A wider or deeper hole needs proportionally more — a 12 × 36 inch hole needs 3.5 × 80 lb bags. Multiply by your post count and round up once on the total.</p></details>
+<details><summary>How do I calculate fence materials with a gate?</summary><p>Subtract the gate width from the total length before counting panels or pickets, then add the gate posts: total posts = sections + 1 + number of gates. A 100 ft fence with one 4 ft gate is 96 ft of fence to panel, in 12 sections of 8 ft, on 14 posts (2 end, 2 gate, 10 line).</p></details>
+<details><summary>How many pickets do I need for a privacy fence?</summary><p>Divide the fence length in inches by the picket width plus gap. A 100 ft privacy fence in 5.5 inch pickets with no gap needs 218.2 pickets exactly, so buy 240 with 10% waste. With a 4 ft gate (96 ft to cover) it is 209.5 exact, 231 to buy. Board-on-board privacy uses roughly a third more.</p></details>
+<details><summary>How far apart should fence posts be?</summary><p>Post spacing follows what spans between them: 8 ft for 8 ft prebuilt panels or 8 ft rails, 6 ft for 6 ft panels. Closer spacing (6 ft) makes a stiffer fence in wind and on slopes, at the cost of more posts and concrete. Whatever you choose, panel width, rail length and post spacing must agree — the calculator warns if spacing is wider than the panel.</p></details>
+<details><summary>How deep and wide should a fence post hole be?</summary><p>A common rule is about three times the post width across — roughly 10 inches for a 4×4 post — and deep enough to bury at least a third of the post and reach below the local frost line, often 24–36 inches. Gate and corner posts deserve the deeper, wider end of that range. Local code and soil conditions win over any rule of thumb.</p></details>
+<details><summary>What length fence posts should I buy?</summary><p>Add the fence height above ground to the burial depth, then round up to a standard lumber length. A 6 ft fence buried 24 inches needs 8 ft posts; buried 36 inches for frost, it needs 9 ft posts. The calculator works this out from your height and hole depth and puts the post length on the shopping list.</p></details>
+<details><summary>Do I need a permit or to call 811 for a fence?</summary><p>Call 811 (US) before digging any post hole — it is free and buried utilities are a safety issue, not paperwork. Permits depend on your municipality and fence height; many places require one above 6 ft or in front yards, and HOAs commonly require approval for style and height. Check all three, plus your property line, before ordering.</p></details>
+<h2>Sources, safety &amp; disclaimer</h2>
+<p>Bag yields are the typical figures published by major manufacturers — about 0.60 cu ft for an 80 lb bag, 0.45 for 60 lb and 0.375 for 50 lb, as also used by our <a href="/concrete-calculator/">concrete calculator</a> — always confirm the yield printed on the bag you buy. Hole sizing follows the widely used rule of thumb (diameter about three times post width, depth at least a third of the post and below frost depth); it is a planning starting point, not a structural design, and local building code, soil and frost depth override it. Hardware counts (12 screws per panel; 2 per picket per rail plus 4 per rail) are labeled rough estimates for shopping, not a fastening specification — follow your panel/rail maker's instructions. This calculator gives a <strong>quantity estimate for planning</strong>; it does not design foundations, retaining structures or wind loading, and it does not replace a survey, a permit, or HOA approval. Call your buried-services line before digging (811 in the US), wear gloves and eye protection when mixing concrete (wet concrete is caustic), and lift 80 lb bags with help or a hand truck.</p>
+<h2>Related calculators</h2>
+<p>Planning the whole project? These use the same honest math and copyable shopping list:</p>
+<div class="grid">
+<a class="card" href="/concrete-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="30" width="36" height="8" rx="2" fill="#8a9a8b"/><rect x="10" y="18" width="12" height="10" rx="2" fill="#b96f35"/><rect x="26" y="18" width="12" height="10" rx="2" fill="#20573f"/></svg></div>
+<h3>Concrete calculator</h3><p>Exact bags and bags to buy for slabs and post holes, by bag yield.</p><p class="go">Calculate concrete →</p></a>
+<a class="card" href="/paver-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="16" height="10" rx="2" fill="#b96f35"/><rect x="26" y="8" width="16" height="10" rx="2" fill="#8a9a8b"/><rect x="6" y="22" width="16" height="10" rx="2" fill="#20573f"/><rect x="26" y="22" width="16" height="10" rx="2" fill="#d99a5b"/><rect x="16" y="36" width="16" height="8" rx="2" fill="#5d6d62"/></svg></div>
+<h3>Paver calculator</h3><p>Fencing the patio too? Exact vs buy pavers, pallets, base and sand in tons.</p><p class="go">Calculate pavers →</p></a>
+<a class="card" href="/gravel-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="32" r="8" fill="#8a9a8b"/><circle cx="31" cy="30" r="10" fill="#5d6d62"/><circle cx="24" cy="18" r="7" fill="#b96f35"/></svg></div>
+<h3>Gravel calculator</h3><p>Setting posts in compacted gravel instead of concrete? Tons and cubic yards.</p><p class="go">Calculate gravel →</p></a>
+</div>
+<p>See <a href="/">all yard and home calculators</a> on the homepage.</p>
+<p class="updated">Last updated 30 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+<section><h2>Reference</h2><p>For fence industry guidance and finding a professional installer, see the <a href="https://americanfenceassociation.com/" rel="noopener">American Fence Association</a>. Before digging post holes in the US, contact the free national before-you-dig service at <a href="https://call811.com/" rel="noopener">Call811.com</a> — 811 before you dig, every dig, every time.</p></section>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/fence.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel, topsoil, paint, concrete, pavers and fences — quantities, your-price cost estimates, and a shopping list you can copy or print in the store aisle.</p><p class="small">Built by DevTech Labs (Muhammad Hamza).</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li><li><a href="/paint-calculator/">Paint calculator</a></li><li><a href="/concrete-calculator/">Concrete calculator</a></li><li><a href="/paver-calculator/">Paver calculator</a></li><li><a href="/fence-calculator/">Fence calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>
