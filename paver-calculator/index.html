@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paver Calculator — How Many Pavers, Base & Sand?</title>
+<meta name="description" content="Enter patio size and paver size for exact pavers and pavers to buy by pattern waste, pallets, base gravel and bedding sand in tons, dig depth and a shopping list.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/paver-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Paver Calculator — How Many Pavers, Base & Sand?">
+<meta property="og:description" content="Exact pavers vs pavers to buy, pallet count and leftovers, base gravel and bedding sand in cubic yards and tons, excavation depth and volume, joint sand and edge restraint.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/paver-calculator/">
+<meta property="og:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Paver Calculator — How Many Pavers, Base & Sand?">
+<meta name="twitter:description" content="Exact vs buy count by pattern, pallets, base and sand in tons, dig depth, joint sand, edge restraint and a copyable shopping list.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Paver Calculator", "item": "https://yard.devtechlabs.xyz/paver-calculator/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#b96f35"/><path d="M24 38V22M24 22c0-7-5-11-12-11 0 8 4 12 12 11zm0 0c0-7 5-11 12-11 0 8-4 12-12 11z" stroke="#fff7e8" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/paint-calculator/">Paint</a><a href="/concrete-calculator/">Concrete</a><a href="/paver-calculator/" aria-current="page">Pavers</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Paver calculator</p>
+<h1>Paver calculator: how many pavers do you need?</h1>
+<div class="tip"><p><strong>Quick answer:</strong> a 12 × 12 ft patio (144 sq ft) in standard 4 × 8 inch pavers needs <strong>648 pavers exactly</strong> (4.5 per sq ft) — and you should <strong>buy 713</strong>, because running bond cuts and breakage eat about 10%. Underneath goes 2.67 cu yd (≈3.73 tons) of compacted base gravel and 0.44 cu yd of bedding sand, so you dig about 9.38 inches deep. Most calculators give you one paver count and stop; this one also does pallets, base, sand, excavation, joint sand and edge restraint, so the whole job is on one shopping list.</p></div>
+<p class="lede">Size a patio, walkway or driveway, pick your paver and laying pattern, and get the exact count, the count to actually buy, pallets and leftovers, base gravel and bedding sand in cubic yards <em>and</em> tons, how deep to dig and how much spoil comes out, joint-sand bags, and edge-restraint length.</p>
+<section class="calc" aria-label="Paver calculator">
+<h2>Calculate your pavers and base</h2>
+<fieldset><legend>Patio size</legend>
+<div class="fields compact">
+<div class="field"><label for="project">Project type<span class="hint">Sets the base depth below — 4–6 in for patios/walkways, 8–12 in for driveways</span></label>
+<select id="project">
+<option value="patio" selected>Patio</option>
+<option value="walkway">Walkway</option>
+<option value="driveway">Driveway</option>
+</select></div>
+<div class="field"><label for="length">Length (feet)</label><input id="length" type="number" inputmode="decimal" min="0" step="0.5" value="12"></div>
+<div class="field"><label for="width">Width (feet)</label><input id="width" type="number" inputmode="decimal" min="0" step="0.5" value="12"></div>
+</div></fieldset>
+<fieldset><legend>Pavers &amp; pattern</legend>
+<div class="fields compact">
+<div class="field"><label for="paver-preset">Common paver size<span class="hint">Or type your own size on the right</span></label>
+<select id="paver-preset">
+<option value="4x8" selected>4 × 8 in (standard brick)</option>
+<option value="6x6">6 × 6 in</option>
+<option value="6x9">6 × 9 in</option>
+<option value="8x8">8 × 8 in</option>
+<option value="12x12">12 × 12 in</option>
+<option value="16x16">16 × 16 in</option>
+<option value="24x24">24 × 24 in</option>
+<option value="custom">Custom size…</option>
+</select></div>
+<div class="field"><label for="paver-length">Paver length (inches)</label><input id="paver-length" type="number" inputmode="decimal" min="0" step="0.125" value="4"></div>
+<div class="field"><label for="paver-width">Paver width (inches)</label><input id="paver-width" type="number" inputmode="decimal" min="0" step="0.125" value="8"></div>
+<div class="field"><label for="paver-thickness">Paver thickness (inches)<span class="hint">2.375 in (60 mm) is standard for patios; 3.125 in (80 mm) for driveways</span></label><input id="paver-thickness" type="number" inputmode="decimal" min="0" step="0.125" value="2.375"></div>
+<div class="field"><label for="pattern">Laying pattern<span class="hint">Sets the waste allowance — herringbone and diagonal cut far more pavers</span></label>
+<select id="pattern">
+<option value="running" selected>Running bond (straight)</option>
+<option value="herringbone">Herringbone</option>
+<option value="diagonal">Diagonal</option>
+<option value="custom">Custom waste %…</option>
+</select></div>
+<div class="field"><label for="waste">Waste allowance (%)<span class="hint">Running bond 5–10%; herringbone/diagonal about 15%</span></label><input id="waste" type="number" inputmode="decimal" min="0" step="1" value="10"></div>
+</div></fieldset>
+<fieldset><legend>Base, sand &amp; excavation</legend>
+<div class="fields compact">
+<div class="field"><label for="base-depth">Compacted base depth (inches)<span class="hint">Crushed gravel base, compacted in layers</span></label><input id="base-depth" type="number" inputmode="decimal" min="0" step="0.5" value="6"></div>
+<div class="field"><label for="sand-depth">Bedding sand depth (inches)<span class="hint">1 in screeded bedding sand is the standard</span></label><input id="sand-depth" type="number" inputmode="decimal" min="0" step="0.25" value="1"></div>
+</div></fieldset>
+<fieldset><legend>Pallets &amp; finishing</legend>
+<div class="fields compact">
+<div class="field"><label for="pallet-sqft">Sq ft per pallet<span class="hint">From the supplier's label — 120 sq ft is a common 4 × 8 pallet</span></label><input id="pallet-sqft" type="number" inputmode="decimal" min="0" step="1" value="120"></div>
+<div class="field"><label for="pallet-pavers">…or pavers per pallet<span class="hint">If the label gives a count instead, enter it here and it takes over</span></label><input id="pallet-pavers" type="number" inputmode="numeric" min="0" step="1" placeholder="Optional"></div>
+<div class="field"><label for="joint-coverage">Joint sand coverage (sq ft per bag)<span class="hint">From the bag — makers quote wide ranges by joint width; 50 is a mid estimate</span></label><input id="joint-coverage" type="number" inputmode="decimal" min="0" step="5" value="50"></div>
+<div class="field"><label for="edge-piece">Edge restraint piece length (feet)<span class="hint">8 ft pieces are common; check your product</span></label><input id="edge-piece" type="number" inputmode="decimal" min="0" step="1" value="8"></div>
+</div></fieldset>
+<fieldset><legend>Cost estimate (your local prices, optional)</legend>
+<div class="fields compact">
+<div class="field"><label for="price-paver">Price per paver</label><input id="price-paver" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to skip"></div>
+<div class="field"><label for="price-pallet">…or price per pallet</label><input id="price-pallet" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="price-gravel">Base gravel, price per ton</label><input id="price-gravel" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="price-sand">Bedding sand, price per ton</label><input id="price-sand" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="price-joint">Joint sand, price per bag</label><input id="price-joint" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option></select></div>
+</div><p class="small">We never invent prices. Enter only what your supplier quoted; the total includes only the items you priced.</p></fieldset>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">Buy</p>
+<p class="big" id="r-buy">Buy 713 pavers (4 × 8 in)</p>
+<p id="r-buy-sub" style="margin:.2em 0">Exact need is 648 pavers for 144 sq ft (4.5 per sq ft); 713 includes 10% for running bond cuts and breakage. By the pallet that is 2 pallets, leaving about 367 pavers (≈81.6 sq ft) spare — ask about split pallets or returns before ordering full pallets.</p>
+<div class="result-grid">
+<div class="stat"><b id="r-area">144 sq ft</b><span>Patio area</span></div>
+<div class="stat"><b id="r-exact">648 pavers</b><span>Exact pavers (no waste)</span></div>
+<div class="stat"><b id="r-pallets">2 pallets</b><span>Pallets to order</span></div>
+<div class="stat"><b id="r-leftover">367 pavers</b><span>Leftover from full pallets</span></div>
+<div class="stat"><b id="r-base">2.67 cu yd · 3.73 tons</b><span>Base gravel (compacted)</span></div>
+<div class="stat"><b id="r-bedding">0.44 cu yd · 0.60 tons</b><span>Bedding sand</span></div>
+<div class="stat"><b id="r-joint">3 bags</b><span>Joint / polymeric sand</span></div>
+<div class="stat"><b id="r-dig">9.38 in</b><span>Excavation dig depth</span></div>
+<div class="stat"><b id="r-excavation">4.17 cu yd (5.21 loose)</b><span>Spoil to remove</span></div>
+<div class="stat"><b id="r-edge">48 ft (6 × 8 ft pieces)</b><span>Edge restraint (perimeter)</span></div>
+</div>
+<p id="r-assump" class="small"></p>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you talk to the supplier.</p>
+<pre id="shopping-list" aria-live="polite">PAVER SHOPPING LIST — yard.devtechlabs.xyz
+12 × 12 ft patio = 144 sq ft, 4 × 8 in pavers (4.5 per sq ft)
+Pavers: buy 713 (exact need 648, includes 10% running bond waste) — or 2 pallets at 120 sq ft/pallet, leaving ≈367 pavers spare
+Base gravel (6 in compacted): 2.67 cu yd ≈ 3.73 tons at 1.40 tons/cu yd
+Bedding sand (1 in): 0.44 cu yd ≈ 0.60 tons at 1.35 tons/cu yd
+Joint / polymeric sand: 3 bags at 50 sq ft coverage per bag (check the maker's rate for your joint width)
+Edge restraint: 48 ft of perimeter = 6 × 8 ft pieces (subtract sides against a house/wall)
+Excavation: dig 9.38 in deep (6 base + 1 sand + 2.38 paver) = 4.17 cu yd in the ground, ≈5.21 cu yd loose spoil to haul
+Tip: call 811 (US) before digging, and confirm pallet size and returns with your supplier.</pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this paver calculator</h2>
+<ol class="steps">
+<li><strong>Measure the finished area.</strong> Length × width in feet, at the size the patio will be when laid. For an L-shape or curve, split it into rectangles, run each, and add the areas — or enter one rectangle with the same total area and set the waste a little higher for the extra cuts.</li>
+<li><strong>Pick the paver and the pattern together.</strong> A 4 × 8 inch paver covers 4.5 per sq ft; a 12 × 12 covers 1 per sq ft. The pattern decides the waste: running bond typically wastes 5–10% on edge cuts and breakage, herringbone and diagonal about 15%, because nearly every border paver is cut at an angle. Both counts are shown — exact, and what to buy — so you can see what the allowance is doing.</li>
+<li><strong>Check the pallet maths before ordering.</strong> Suppliers sell by the pallet (often labelled in sq ft per pallet, sometimes pavers per pallet — enter whichever yours uses). Full pallets can leave a lot spare: the default 12 × 12 patio needs 713 pavers but two 120 sq ft pallets hold 1,080. Ask about split pallets, per-piece pricing, or returning unopened layers before you commit.</li>
+<li><strong>Set the base for the load.</strong> Industry guidance (CMHA, formerly ICPI) is a 4–6 inch compacted crushed-gravel base for patios and walkways and 8–12 inches for driveways, with 1 inch of screeded bedding sand on top. Soft or clay soil and freeze–thaw climates push you to the deeper end. The calculator converts base and sand to cubic yards <em>and</em> tons, because bulk suppliers sell both ways.</li>
+<li><strong>Plan the dig and the spoil.</strong> Dig depth is base + sand + paver thickness, so the finished surface lands level with the surrounding grade. The spoil figure includes bulking: soil takes up roughly 25% more room once dug loose, which is what your truck or skip actually has to hold.</li>
+<li><strong>Finish with joint sand and edge restraint.</strong> Polymeric/joint sand bags cover very different areas depending on joint width and paver size — makers quote wide ranges, so enter the coverage from the bag you will buy. Edge restraint holds the border pavers from creeping apart; the calculator gives the full perimeter, so subtract any side that runs against a house wall or existing concrete.</li>
+</ol>
+<h2>The formulas</h2>
+<div class="formula">Pavers per sq ft = 144 ÷ (paver length in × paver width in)<br>Exact pavers = area (sq ft) × pavers per sq ft, rounded up<br>Pavers to buy = exact × (1 + waste %), rounded up &nbsp;·&nbsp; Pallets = buy ÷ pavers per pallet, rounded up<br>Base gravel (cu yd) = area × base depth (in ÷ 12) ÷ 27 &nbsp;·&nbsp; Tons = cu yd × 1.40 (assumed density)<br>Bedding sand (cu yd) = area × sand depth (in ÷ 12) ÷ 27 &nbsp;·&nbsp; Tons = cu yd × 1.35<br>Dig depth (in) = base + sand + paver thickness &nbsp;·&nbsp; Excavation (cu yd) = area × dig depth ÷ 12 ÷ 27, loose spoil ≈ × 1.25<br>Joint sand bags = area ÷ coverage per bag, rounded up &nbsp;·&nbsp; Edge restraint = perimeter = 2 × (length + width)</div>
+<p>Two numbers do most of the work. <strong>Pavers per square foot</strong> comes from the paver's face: a 4 × 8 inch paver is 32 square inches, and 144 ÷ 32 = 4.5 per sq ft. <strong>Density</strong> turns volume into the tons your supplier quotes: compacted crushed base gravel runs about 1.35–1.40 tons per cubic yard and bedding sand about 1.35, so those are the labelled assumptions here — if your supplier quotes a different conversion, their figure wins.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — 12 × 12 ft patio, 4 × 8 in pavers, running bond</h3>
+<p>Area = 144 sq ft. Exact pavers = 144 × 4.5 = <strong>648</strong>. With 10% running-bond waste: 648 × 1.10 = 712.8, so <strong>buy 713</strong>. At 120 sq ft per pallet (540 pavers), that is <strong>2 pallets</strong> with about <strong>367 pavers spare</strong> — a split pallet or per-piece order is worth asking about. Base gravel at 6 inches: 144 × 0.5 ÷ 27 = <strong>2.67 cu yd ≈ 3.73 tons</strong>. Bedding sand at 1 inch: <strong>0.44 cu yd ≈ 0.60 tons</strong>. Dig depth = 6 + 1 + 2.375 = <strong>9.38 in</strong>, which is 4.17 cu yd in the ground and about 5.21 cu yd loose. Joint sand at 50 sq ft per bag: <strong>3 bags</strong>. Edge restraint: 48 ft of perimeter, six 8 ft pieces. This is the calculator's default; try it above.</p>
+<h3>Example 2 — same patio in herringbone</h3>
+<p>The exact count does not change — still 648 pavers in the ground — but herringbone cuts at 45° along every edge, so waste rises to about 15%: 648 × 1.15 = 745.2, so <strong>buy 746</strong>. That is 33 more pavers than running bond for the identical patio, which is why pattern choice belongs in the quantity calculation, not after it. Base, sand, dig depth and edge restraint are unchanged; joint sand can run slightly higher with more, shorter joints, so check the bag's coverage for your joint width. Switch the pattern above to herringbone to see it.</p>
+<h3>Example 3 — 4 × 20 ft walkway, 4-inch base</h3>
+<p>Area = 80 sq ft. Exact pavers = 80 × 4.5 = <strong>360</strong>; buy <strong>396</strong> with 10% waste. A walkway carries feet, not cars, so a 4-inch compacted base is within guidance: 80 × (4 ÷ 12) ÷ 27 = <strong>0.99 cu yd ≈ 1.38 tons</strong> of base gravel, plus 0.25 cu yd (≈0.33 tons) of bedding sand. Dig depth = 4 + 1 + 2.375 = <strong>7.38 in</strong>, about 1.82 cu yd in the ground (2.28 loose). Joint sand: 2 bags at 50 sq ft coverage. Edge restraint: the full 48 ft perimeter — on a narrow walkway the two long sides matter most, and skipping restraint is how borders slowly spread into the lawn.</p>
+<h2>Paver sizes: how many per square foot</h2>
+<p>Generated from the same formula as the calculator. Nominal sizes are used (a “4 × 8” paver is often moulded slightly under, with the joint making up the difference — the supplier's sq-ft-per-pallet figure already accounts for that, which is one more reason to check the pallet maths).</p>
+<div class="tablewrap"><table><thead><tr><th>Paver size</th><th class="num">Face area</th><th class="num">Pavers per sq ft</th><th class="num">Exact pavers for 144 sq ft</th></tr></thead><tbody>
+<tr><td>4 × 8 in</td><td class="num">32 sq in</td><td class="num">4.5</td><td class="num">648</td></tr>
+<tr><td>6 × 6 in</td><td class="num">36 sq in</td><td class="num">4.0</td><td class="num">576</td></tr>
+<tr><td>6 × 9 in</td><td class="num">54 sq in</td><td class="num">2.67</td><td class="num">384</td></tr>
+<tr><td>8 × 8 in</td><td class="num">64 sq in</td><td class="num">2.25</td><td class="num">324</td></tr>
+<tr><td>12 × 12 in</td><td class="num">144 sq in</td><td class="num">1.0</td><td class="num">144</td></tr>
+<tr><td>16 × 16 in</td><td class="num">256 sq in</td><td class="num">0.56</td><td class="num">81</td></tr>
+<tr><td>24 × 24 in</td><td class="num">576 sq in</td><td class="num">0.25</td><td class="num">36</td></tr>
+</tbody></table></div>
+<h2>Quantities for common patio sizes (4 × 8 in pavers, running bond)</h2>
+<p>Generated from the same formula as the calculator: 10% waste, 6-inch compacted base, 1-inch bedding sand, joint sand at 50 sq ft per bag. “Buy” includes the waste allowance; the exact column does not.</p>
+<div class="tablewrap"><table><thead><tr><th>Patio size</th><th class="num">Area</th><th class="num">Exact pavers</th><th class="num">Buy pavers</th><th class="num">Base gravel</th><th class="num">Bedding sand</th><th class="num">Joint sand</th><th class="num">Edge restraint</th><th class="num">Excavation</th></tr></thead><tbody>
+<tr><td>8 × 10 ft</td><td class="num">80 sq ft</td><td class="num">360</td><td class="num">396</td><td class="num">1.48 cu yd · 2.07 t</td><td class="num">0.25 cu yd</td><td class="num">2 bags</td><td class="num">36 ft</td><td class="num">2.31 cu yd</td></tr>
+<tr><td>10 × 10 ft</td><td class="num">100 sq ft</td><td class="num">450</td><td class="num">495</td><td class="num">1.85 cu yd · 2.59 t</td><td class="num">0.31 cu yd</td><td class="num">2 bags</td><td class="num">40 ft</td><td class="num">2.89 cu yd</td></tr>
+<tr><td>12 × 12 ft</td><td class="num">144 sq ft</td><td class="num">648</td><td class="num">713</td><td class="num">2.67 cu yd · 3.73 t</td><td class="num">0.44 cu yd</td><td class="num">3 bags</td><td class="num">48 ft</td><td class="num">4.17 cu yd</td></tr>
+<tr><td>12 × 16 ft</td><td class="num">192 sq ft</td><td class="num">864</td><td class="num">951</td><td class="num">3.56 cu yd · 4.98 t</td><td class="num">0.59 cu yd</td><td class="num">4 bags</td><td class="num">56 ft</td><td class="num">5.56 cu yd</td></tr>
+<tr><td>16 × 20 ft</td><td class="num">320 sq ft</td><td class="num">1,440</td><td class="num">1,584</td><td class="num">5.93 cu yd · 8.30 t</td><td class="num">0.99 cu yd</td><td class="num">7 bags</td><td class="num">72 ft</td><td class="num">9.26 cu yd</td></tr>
+<tr><td>20 × 20 ft</td><td class="num">400 sq ft</td><td class="num">1,800</td><td class="num">1,980</td><td class="num">7.41 cu yd · 10.37 t</td><td class="num">1.23 cu yd</td><td class="num">8 bags</td><td class="num">80 ft</td><td class="num">11.57 cu yd</td></tr>
+</tbody></table></div>
+<p class="small">Excavation is in-ground volume at a 9.38-inch dig; add about 25% for loose spoil when sizing a truck or skip.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Buying the exact count.</strong> Edge cuts, a few broken corners and one paver dropped on concrete are normal. Running short mid-job risks a second delivery and a different production batch with a visible colour shift. Buy the waste allowance, keep spares for future repairs.</li>
+<li><strong>Ignoring the pattern.</strong> Herringbone and diagonal layouts can waste 15% where running bond wastes 5–10%. Ordering running-bond quantities for a herringbone patio is a classic shortfall.</li>
+<li><strong>Ordering full pallets blind.</strong> Two pallets for a job that needs 1.3 pallets leaves hundreds of pavers to store, return or pay for. The leftover figure is shown for a reason — ask about split pallets first.</li>
+<li><strong>Skimping the base.</strong> Pavers themselves rarely fail; the base under them does. Too thin or uncompacted base means sinking, rocking pavers and weeds. Compact in layers, and size the gravel with the <a href="/gravel-calculator/">gravel calculator</a> if you are ordering it separately.</li>
+<li><strong>Using bedding sand to level a bad base.</strong> The 1-inch sand layer is for screeding a flat bed, not for filling dips. Extra sand under one corner settles unevenly and the pavers follow it down.</li>
+<li><strong>Guessing joint-sand coverage.</strong> A bag that covers 75 sq ft of wide pavers with narrow joints may cover only 25 sq ft of small pavers with wide joints. Use the maker's rate for your joint width — it is printed as a range for exactly this reason.</li>
+<li><strong>Skipping edge restraint.</strong> Without it, border pavers creep outward a fraction at a time and joints open up. It is cheap insurance, spiked into the base around every exposed side.</li>
+<li><strong>Digging before checking for buried services.</strong> A 9-inch dig can still hit shallow cables and irrigation. In the US, call 811 before you dig; elsewhere, check your local equivalent.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How many 4 × 8 pavers do I need for a 12 × 12 patio?</summary><p>144 sq ft × 4.5 pavers per sq ft = 648 pavers exactly. Buy 713 for running bond (10% waste) or 746 for herringbone or diagonal (15%). If your supplier sells 120 sq ft pallets, that is 2 pallets either way, with a large leftover — ask about split pallets.</p></details>
+<details><summary>How much waste should I add for pavers?</summary><p>About 5–10% for running bond and other straight patterns, and about 15% for herringbone or diagonal patterns where border pavers are cut at angles. Add more for curves, circles and L-shapes, which force extra cuts. The calculator sets the allowance from the pattern and lets you override it.</p></details>
+<details><summary>How many pavers are on a pallet?</summary><p>It depends on the paver and the maker. A common 4 × 8 in pallet is labelled around 120 sq ft, which is 540 pavers at 4.5 per sq ft, but labels vary — some give sq ft per pallet, others a piece count. Enter whichever your supplier uses and the calculator works out pallets to order and how many will be left over.</p></details>
+<details><summary>How deep should the base be under pavers?</summary><p>CMHA (formerly ICPI) guidance is a 4–6 inch compacted crushed-gravel base for patios and walkways and 8–12 inches for driveways, plus 1 inch of bedding sand. Go deeper on soft or clay soil and in freeze–thaw climates. A 12 × 12 patio on a 6-inch base needs 2.67 cu yd (about 3.73 tons) of base gravel.</p></details>
+<details><summary>How deep do I dig for a paver patio?</summary><p>Add the layers: base + bedding sand + paver thickness. For a typical patio that is 6 + 1 + 2.375 = about 9.38 inches, so the finished surface sits level with the surrounding grade. A 12 × 12 ft dig at that depth is 4.17 cu yd in the ground, roughly 5.21 cu yd once loosened. Call 811 (US) before digging.</p></details>
+<details><summary>How many bags of polymeric sand do I need?</summary><p>Divide your area by the coverage printed on the bag. Coverage varies widely with joint width and paver size — makers quote ranges such as 25–75 sq ft per 50 lb bag — so the calculator asks for your bag's rate instead of pretending one number fits all. At a mid estimate of 50 sq ft per bag, a 144 sq ft patio needs 3 bags.</p></details>
+<details><summary>Do I need edge restraint?</summary><p>Yes, on every exposed side. Edge restraint is what stops border pavers creeping apart and joints opening over time. Measure the perimeter (48 ft for a 12 × 12 patio), subtract sides against a house wall or existing concrete, and buy pieces to cover the rest — six 8 ft pieces for the full perimeter here.</p></details>
+<h2>Sources, safety &amp; disclaimer</h2>
+<p>Base depths follow the widely published CMHA (Concrete Masonry &amp; Hardscapes Association, formerly ICPI) residential guidance: 4–6 inches of compacted aggregate base for patios and walkways, 8–12 inches for driveways, and a 1-inch bedding sand layer, with deeper bases on weak soils. Densities (base gravel 1.40 and bedding sand 1.35 tons per cubic yard, within the typical 1.35–1.40 range), the +25% spoil-bulking factor and joint-sand coverage are labelled planning assumptions, not guarantees — your supplier's pallet label, bag coverage and material conversion win over any table here. This calculator gives a <strong>quantity estimate for planning</strong>; it does not design drainage, retaining edges or structural bases, and it does not replace local building code or permit rules. Call your buried-services line before digging (811 in the US), wear gloves and eye protection when cutting pavers, and use dust control when dry-cutting — concrete dust contains silica.</p>
+<h2>Related calculators</h2>
+<p>Planning the whole project? These use the same honest volume maths and copyable shopping list:</p>
+<div class="grid">
+<a class="card" href="/gravel-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="32" r="8" fill="#8a9a8b"/><circle cx="31" cy="30" r="10" fill="#5d6d62"/><circle cx="24" cy="18" r="7" fill="#b96f35"/></svg></div>
+<h3>Gravel calculator</h3><p>Tons and cubic yards for the compacted base under your pavers, by gravel type.</p><p class="go">Calculate gravel →</p></a>
+<a class="card" href="/concrete-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="30" width="36" height="8" rx="2" fill="#8a9a8b"/><rect x="10" y="18" width="12" height="10" rx="2" fill="#b96f35"/><rect x="26" y="18" width="12" height="10" rx="2" fill="#20573f"/></svg></div>
+<h3>Concrete calculator</h3><p>Comparing pavers with a poured slab? Exact bags, bags to buy and cubic yards.</p><p class="go">Calculate concrete →</p></a>
+<a class="card" href="/mulch-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-10 24-10 32 0-4 4-10 6-16 6S12 38 8 34z" fill="#b96f35"/><path d="M24 28V14M24 14c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<h3>Mulch calculator</h3><p>How many bags for the beds around the new patio?</p><p class="go">Calculate mulch →</p></a>
+</div>
+<p>See <a href="/">all yard and home calculators</a> on the homepage.</p>
+<p class="updated">Last updated 30 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/paver.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel, topsoil, paint, concrete and pavers — quantities, your-price cost estimates, and a shopping list you can copy or print in the store aisle.</p><p class="small">Built by DevTech Labs (Muhammad Hamza).</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li><li><a href="/paint-calculator/">Paint calculator</a></li><li><a href="/concrete-calculator/">Concrete calculator</a></li><li><a href="/paver-calculator/">Paver calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 30 December 2026.</p>
+</div></footer>
+</body>
+</html>
