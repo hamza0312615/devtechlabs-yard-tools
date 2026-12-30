@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sod Calculator — Rolls, Pallets & Square Feet to Buy</title>
+<meta name="description" content="Enter lawn shape and size for exact vs buy sod in square feet and square yards, rolls and pallets at your supplier's coverage, waste allowance and a shopping list.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/sod-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#173d2c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Sod Calculator — Rolls, Pallets & Square Feet to Buy">
+<meta property="og:description" content="Exact vs buy sod: square feet, square yards, rolls and pallets with an honest waste allowance — priced only with prices you enter.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/sod-calculator/">
+<meta property="og:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Sod Calculator — Rolls, Pallets & Square Feet to Buy">
+<meta name="twitter:description" content="How much sod do I need? Rolls, pallets and square yards from your lawn shape, with waste allowance and a copyable shopping list.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Sod Calculator", "item": "https://yard.devtechlabs.xyz/sod-calculator/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/sod-calculator/" aria-current="page">Sod</a><a href="/paint-calculator/">Paint</a><a href="/concrete-calculator/">Concrete</a><a href="/paver-calculator/">Pavers</a><a href="/fence-calculator/">Fence</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Sod calculator</p>
+<h1>Sod calculator: how many rolls and pallets do you need?</h1>
+<div class="tip"><p><strong>Quick answer:</strong> a 40 × 25 ft lawn is 1,000 sq ft exact. With a 5% waste allowance for cuts and edges, order <strong>1,050 sq ft</strong> (116.7 sq yd) — that is <strong>105 rolls</strong> at a typical 10 sq ft per roll, or <strong>3 whole pallets</strong> at a typical 450 sq ft per pallet (2.33 pallets exact, so 2 full pallets plus 15 loose rolls if your supplier sells loose rolls). Roll and pallet coverage vary by supplier, so both are editable below — confirm yours before ordering.</p></div>
+<p class="lede">Pick your lawn shape, subtract anything that will not be turfed, choose a waste allowance, and get exact vs buy sod in square feet and square yards, rolls and pallets at your supplier's coverage, and a shopping list — priced only with prices you enter.</p>
+<p class="small"><strong>Method:</strong> exact area from shape, minus non-turf area, plus waste % = area to buy; rolls and pallets are that area divided by coverage per roll/pallet, rounded up once. Typical coverage (10 sq ft per roll, 450 sq ft per pallet) is labelled and editable — never treated as a universal standard. Prices are never pre-filled. Last updated 30 December 2026.</p>
+<section class="calc" aria-label="Sod calculator">
+<h2>Calculate your sod</h2>
+<fieldset><legend>Lawn area</legend>
+<div class="fields compact">
+<div class="field"><label for="shape">Shape</label>
+<select id="shape">
+<option value="rect" selected>Rectangle</option>
+<option value="circle">Circle</option>
+<option value="triangle">Triangle</option>
+<option value="direct">I know the area (sq ft)</option>
+</select></div>
+</div>
+<div class="fields compact" id="rect-fields">
+<div class="field"><label for="length">Length (feet)</label><input id="length" type="number" inputmode="decimal" min="0" step="1" value="40"></div>
+<div class="field"><label for="width">Width (feet)</label><input id="width" type="number" inputmode="decimal" min="0" step="1" value="25"></div>
+</div>
+<div class="fields compact" id="circle-fields" hidden>
+<div class="field"><label for="diameter">Diameter (feet)<span class="hint">Across the widest point, through the centre</span></label><input id="diameter" type="number" inputmode="decimal" min="0" step="1" value="30"></div>
+</div>
+<div class="fields compact" id="triangle-fields" hidden>
+<div class="field"><label for="base">Base (feet)</label><input id="base" type="number" inputmode="decimal" min="0" step="1" value="40"></div>
+<div class="field"><label for="height">Height (feet)<span class="hint">Perpendicular distance from base to opposite corner</span></label><input id="height" type="number" inputmode="decimal" min="0" step="1" value="30"></div>
+</div>
+<div class="fields compact" id="direct-fields" hidden>
+<div class="field"><label for="area">Area (sq ft)</label><input id="area" type="number" inputmode="decimal" min="0" step="1" value="1000"></div>
+</div>
+<div class="fields compact">
+<div class="field"><label for="subtract">Subtract area (sq ft)<span class="hint">House, driveway, patio, beds, paths — anything not turfed</span></label><input id="subtract" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+<div class="field"><label for="waste">Waste allowance (%)<span class="hint">About 5% for a plain rectangle; about 10% for curves and many cuts</span></label><input id="waste" type="number" inputmode="decimal" min="0" step="1" value="5"></div>
+</div></fieldset>
+<fieldset><legend>Roll &amp; pallet coverage (confirm with your supplier)</legend>
+<div class="fields compact">
+<div class="field"><label for="roll-coverage">Coverage per roll (sq ft)<span class="hint">Typical: 10 sq ft (e.g. 24 in × 5 ft); some farms cut 9 sq ft rolls (18 in × 6 ft)</span></label><input id="roll-coverage" type="number" inputmode="decimal" min="0" step="0.5" value="10"></div>
+<div class="field"><label for="pallet-coverage">Coverage per pallet (sq ft)<span class="hint">Typical: about 450 sq ft (50 sq yd); published ranges run 450–500 sq ft and beyond</span></label><input id="pallet-coverage" type="number" inputmode="decimal" min="0" step="10" value="450"></div>
+</div><p class="small">There is no single standard roll or pallet size — coverage depends on the farm's cutting equipment and the grass. The defaults above are typical published figures; replace them with the coverage on your quote.</p></fieldset>
+<fieldset><legend>Cost estimate (your local prices, optional)</legend>
+<div class="fields compact">
+<div class="field"><label for="price-roll">Price per roll</label><input id="price-roll" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to skip"></div>
+<div class="field"><label for="price-pallet">Price per pallet</label><input id="price-pallet" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="delivery">Delivery fee</label><input id="delivery" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option></select></div>
+</div><p class="small">We never invent prices. Enter only what your supplier quoted; roll, pallet and mixed totals are shown as separate ways to buy the same sod, before tax.</p></fieldset>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">Buy</p>
+<p class="big" id="r-buy">Buy 1,050 sq ft of sod — 105 rolls or 3 whole pallets</p>
+<p id="r-buy-sub" style="margin:.2em 0">Exact lawn area is 1,000 sq ft; with 5% waste allowance, order 1,050 sq ft (116.7 sq yd). Rolls and pallets below are two ways to buy the same sod — not both.</p>
+<div class="result-grid">
+<div class="stat"><b id="r-exact">1,000 sq ft</b><span>Exact area (no waste)</span></div>
+<div class="stat"><b id="r-buy-area">1,050 sq ft</b><span>Area to buy (with waste)</span></div>
+<div class="stat"><b id="r-sqyd">111.1 exact · 116.7 to buy</b><span>Square yards</span></div>
+<div class="stat"><b id="r-rolls">105 rolls</b><span>Rolls to buy</span></div>
+<div class="stat"><b id="r-rolls-exact">105.00 rolls exact</b><span>Rolls before rounding</span></div>
+<div class="stat"><b id="r-pallets">3 pallets</b><span>Whole pallets to buy</span></div>
+<div class="stat"><b id="r-pallets-exact">2.33 pallets exact</b><span>Pallets before rounding</span></div>
+<div class="stat"><b id="r-mixed">2 pallets + 15 loose rolls</b><span>Full pallets + loose rolls</span></div>
+<div class="stat"><b id="r-leftover">0.0 sq ft spare (rolls)</b><span>Leftover after rounding</span></div>
+</div>
+<p id="r-assump" class="small">Assumes 10 sq ft per roll and 450 sq ft per pallet — typical figures (rolls are commonly 9–10 sq ft; pallets commonly about 450 sq ft), but both vary by supplier and grass type, so confirm the coverage on your quote and edit the fields above if yours differ. Exact counts are shown before rounding up; buy counts round up once, at the end.</p>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you talk to the supplier.</p>
+<pre id="shopping-list" aria-live="polite">SOD SHOPPING LIST — yard.devtechlabs.xyz
+Lawn: 40 × 25 ft rectangle = 1,000 sq ft exact (111.1 sq yd)
+Order with 5% waste: 1,050 sq ft (116.7 sq yd)
+Option A (rolls): 105 rolls at 10 sq ft each (exact 105.00)
+Option B (pallets): 3 whole pallets at 450 sq ft each (exact 2.33) — or 2 full pallets + 15 loose rolls if your supplier sells loose rolls
+Confirm roll/pallet coverage, grass type, delivery timing and pallet deposit with your supplier. Prep and grade the soil before delivery day — sod should be laid promptly, not left sitting on the pallet.</pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this sod calculator</h2>
+<ol class="steps">
+<li><strong>Break the lawn into simple shapes.</strong> University extension guidance measures a lawn the same way: divide it into squares, rectangles and circles, work out each area, and add them together. For an L- or U-shaped yard, run the calculator once per rectangle and add the exact areas (or use “I know the area” with your total). A triangle covers a corner wedge; a circle covers a round lawn or island.</li>
+<li><strong>Subtract what will not be turfed.</strong> House footprint, driveway, patio, paths, planting beds and the ground under a shed all come off before you order. The subtract field does this in one step; if the non-turf pieces are large, measure them as their own rectangles and add them up first.</li>
+<li><strong>Add a waste allowance for cuts.</strong> Sod is laid in straight rolls, so every curve, tree, sprinkler head and angled edge means trimming — and offcuts do not always fit somewhere else. About 5% extra suits a plain rectangle with straight edges; about 10% is the safer allowance for curved or cut-up lawns. The exact and buy areas are always shown side by side so you can see what the allowance adds.</li>
+<li><strong>Confirm roll and pallet coverage with your supplier.</strong> This is the step most calculators hide. Rolls are commonly 9 sq ft (18 in × 6 ft) or 10 sq ft (24 in × 5 ft); a pallet is commonly about 450 sq ft (50 sq yd), with published ranges of 450–500 sq ft and some suppliers stacking more. Type your supplier's figures into the coverage fields and every count updates.</li>
+<li><strong>Choose how you will actually buy.</strong> Whole pallets are usually the cheapest way to cover a large lawn, but a 450 sq ft pallet is heavy — plan delivery and placement rather than assuming you will move it by hand. If your supplier sells loose rolls, “full pallets + loose rolls” often beats rounding up to another whole pallet; if they only sell whole pallets, the whole-pallet count is your order.</li>
+<li><strong>Price it with your numbers only.</strong> Sod prices vary by grass type, region and season, so no default price would be honest. Enter your quoted price per roll and/or per pallet plus delivery, and compare the routes before tax. Ask about pallet deposits and delivery minimums — they are commonly extra.</li>
+</ol>
+<h2>The formulas</h2>
+<div class="formula">Rectangle area (sq ft) = length × width &nbsp;·&nbsp; Circle = π × (diameter ÷ 2)² &nbsp;·&nbsp; Triangle = ½ × base × height<br>Exact area = shape area − subtracted non-turf area<br>Area to buy (sq ft) = exact area × (1 + waste % ÷ 100)<br>Square yards = square feet ÷ 9<br>Rolls to buy = area to buy ÷ coverage per roll, rounded up<br>Pallets to buy = area to buy ÷ coverage per pallet, rounded up<br>Full pallets + loose rolls = whole pallets in the area to buy, remainder ÷ coverage per roll, rounded up</div>
+<p>Three ideas do the work. <strong>Exact vs buy:</strong> the lawn's true area and the amount to order are different numbers, and confusing them is how people end up a few rolls short with a half-laid lawn. <strong>Coverage is the supplier's, not a constant:</strong> 105 rolls at 10 sq ft and 117 rolls at 9 sq ft cover the same 1,050 sq ft lawn — the roll count only means something once coverage is stated. <strong>Round up once:</strong> divide the whole area to buy by the coverage and round up at the end; rounding per section or per pallet first overbuys.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — 40 × 25 ft lawn, 5% waste (the default)</h3>
+<p>Exact area = 40 × 25 = <strong>1,000 sq ft</strong> (111.1 sq yd). With 5% waste, order 1,000 × 1.05 = <strong>1,050 sq ft</strong> (116.7 sq yd). At a typical 10 sq ft per roll that is 105.00 rolls exactly, so <strong>buy 105 rolls</strong>. At a typical 450 sq ft per pallet it is 2.33 pallets exact, so <strong>buy 3 whole pallets</strong> — or 2 full pallets (900 sq ft) plus 150 sq ft of loose rolls, which is <strong>15 loose rolls</strong>, if loose rolls are sold. Try it above — it is the calculator's default.</p>
+<h3>Example 2 — 50 × 30 ft yard with 300 sq ft not turfed</h3>
+<p>Gross area = 50 × 30 = 1,500 sq ft. Subtract a patio and beds totalling 300 sq ft and the exact turf area is <strong>1,200 sq ft</strong>. With 5% waste, order <strong>1,260 sq ft</strong>: 126 rolls at 10 sq ft, or 2.80 pallets exact at 450 sq ft, so 3 whole pallets — or 2 full pallets plus 36 loose rolls. Notice the subtraction mattered more than the waste allowance: forgetting it would have ordered 315 sq ft of sod for ground that was never going to be lawn.</p>
+<h3>Example 3 — round lawn, 30 ft diameter, 10% waste</h3>
+<p>Exact area = π × 15² = <strong>706.9 sq ft</strong>. A circle means curved edges and more trimming, so use 10% waste: order 706.9 × 1.10 = <strong>777.5 sq ft</strong>. That is 77.75 rolls exact at 10 sq ft, so <strong>buy 78 rolls</strong>; or 1.73 pallets exact, so 2 whole pallets — or 1 full pallet plus 33 loose rolls. If your supplier's rolls are 9 sq ft instead, the same lawn needs 87 rolls (777.5 ÷ 9 = 86.4, rounded up) — which is why the coverage field exists.</p>
+<h2>How many rolls and pallets per 1,000 sq ft?</h2>
+<p>Generated from the same formula as the calculator. “Buy” counts round up once; exact counts are shown so you can see the rounding. Pallet figures assume a typical 450 sq ft pallet — confirm yours.</p>
+<div class="tablewrap"><table><thead><tr><th>1,000 sq ft lawn</th><th class="num">Area to buy</th><th class="num">Square yards to buy</th><th class="num">Rolls at 10 sq ft: buy</th><th class="num">Rolls at 9 sq ft: buy</th><th class="num">Pallets at 450 sq ft: exact</th><th class="num">Whole pallets: buy</th></tr></thead><tbody>
+<tr><td>No waste allowance</td><td class="num">1,000 sq ft</td><td class="num">111.1</td><td class="num">100</td><td class="num">112</td><td class="num">2.22</td><td class="num">3</td></tr>
+<tr><td>+5% waste (plain rectangle)</td><td class="num">1,050 sq ft</td><td class="num">116.7</td><td class="num">105</td><td class="num">117</td><td class="num">2.33</td><td class="num">3</td></tr>
+<tr><td>+10% waste (curves / many cuts)</td><td class="num">1,100 sq ft</td><td class="num">122.2</td><td class="num">110</td><td class="num">123</td><td class="num">2.44</td><td class="num">3</td></tr>
+</tbody></table></div>
+<h2>Rolls and pallets by lawn size (5% waste)</h2>
+<div class="tablewrap"><table><thead><tr><th>Lawn size</th><th class="num">Area to buy (+5%)</th><th class="num">Rolls at 10 sq ft: buy</th><th class="num">Pallets at 450 sq ft: exact</th><th class="num">Whole pallets: buy</th><th class="num">Or full pallets + loose rolls</th></tr></thead><tbody>
+<tr><td>500 sq ft</td><td class="num">525 sq ft</td><td class="num">53</td><td class="num">1.17</td><td class="num">2</td><td class="num">1 + 8 rolls</td></tr>
+<tr><td>1,000 sq ft</td><td class="num">1,050 sq ft</td><td class="num">105</td><td class="num">2.33</td><td class="num">3</td><td class="num">2 + 15 rolls</td></tr>
+<tr><td>2,000 sq ft</td><td class="num">2,100 sq ft</td><td class="num">210</td><td class="num">4.67</td><td class="num">5</td><td class="num">4 + 30 rolls</td></tr>
+<tr><td>5,000 sq ft</td><td class="num">5,250 sq ft</td><td class="num">525</td><td class="num">11.67</td><td class="num">12</td><td class="num">11 + 30 rolls</td></tr>
+</tbody></table></div>
+<p class="small">Loose-roll figures only help if your supplier sells individual rolls alongside pallets — many sod farms do, many garden centres sell rolls only. Ask before you plan around the mixed option, and ask where the delivery truck can place pallets: a full pallet is far too heavy to carry across a yard by hand.</p>
+<h2>Topsoil under sod: the layer underneath</h2>
+<p>Sod is only as good as the soil it roots into. Extension guidance stresses soil preparation, grading and watering as integral to installation — not optional extras: test the soil, grade so water drains away from the house and does not stand in low spots, and replace or add topsoil where the existing soil is poor. How much topsoil that takes is a volume question, and it adds up fast:</p>
+<div class="tablewrap"><table><thead><tr><th>Topsoil depth over 1,000 sq ft</th><th class="num">Cubic feet</th><th class="num">Cubic yards</th></tr></thead><tbody>
+<tr><td>2 inches</td><td class="num">166.7</td><td class="num">6.17</td></tr>
+<tr><td>4 inches</td><td class="num">333.3</td><td class="num">12.35</td></tr>
+<tr><td>6 inches</td><td class="num">500.0</td><td class="num">18.52</td></tr>
+</tbody></table></div>
+<p>So a 6 inch topsoil layer over 1,000 sq ft is about 18.5 cubic yards — Purdue Extension rounds the same figure to approximately 19 cubic yards. You may not need anything like that depth if your existing soil is already decent; the point is to decide from a soil test and your site, not from a bag count. Work out your own depth and area with the <a href="/topsoil-calculator/">topsoil calculator</a> (bags vs bulk, with a settling allowance), and finish grading and firming <em>before</em> delivery day: fresh sod should be laid promptly and watered in, not left rolled up on a pallet while you prepare the ground. Edges against paths and patios are where the <a href="/gravel-calculator/">gravel calculator</a> (path base, in tons) and <a href="/mulch-calculator/">mulch calculator</a> (beds bordering the new lawn) come in.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Ordering the exact area with no waste.</strong> Cuts around curves, trees and edges consume real sod. A plain rectangle still wants about 5%; a curved lawn about 10%. Running short mid-installation is worse than a few leftover rolls, which can patch thin spots.</li>
+<li><strong>Assuming a standard roll or pallet size.</strong> A “roll” might cover 9 or 10 sq ft and a pallet 450, 500 or more sq ft depending on the farm. Ordering 100 rolls for 1,000 sq ft only works if each roll really covers 10 sq ft — confirm coverage, then set the fields above.</li>
+<li><strong>Forgetting to subtract non-turf area.</strong> The house, driveway, patio and beds are not lawn. On a small yard they can be a quarter of the gross area — sod ordered for them is money composting on the driveway.</li>
+<li><strong>Buying whole pallets when loose rolls would do — or the reverse.</strong> Rounding 2.33 pallets up to 3 whole pallets buys 300 sq ft you may not need; 2 pallets plus 15 loose rolls covers the same lawn if loose rolls are sold. Equally, planning on loose rolls from a pallet-only supplier leaves you short.</li>
+<li><strong>Preparing the soil after delivery.</strong> Sod is a living, perishable product cut from the field. Grading, topsoil and firming come first; the delivery should be the last step before laying and watering, not the first.</li>
+<li><strong>Ignoring delivery logistics.</strong> A full pallet is very heavy, delivery may have a minimum order and a placement limit (driveway or kerbside), and pallet deposits are commonly charged. Confirm all three when you confirm coverage and price.</li>
+<li><strong>Comparing prices per roll against prices per pallet directly.</strong> Compare cost for the whole lawn at each route — rolls, whole pallets, and pallets plus loose rolls — including delivery. That is what the cost section above does with your prices.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How many rolls of sod do I need for 1,000 sq ft?</summary><p>With a 5% waste allowance you order 1,050 sq ft. At a typical 10 sq ft per roll that is 105 rolls; at 9 sq ft per roll it is 117 rolls. With no waste allowance it would be 100 or 112 rolls respectively — but ordering exact area leaves nothing for cuts, so the waste allowance is recommended.</p></details>
+<details><summary>How many square feet does a pallet of sod cover?</summary><p>Typically about 450 sq ft (50 sq yd), with published ranges of 450–500 sq ft and some suppliers stacking more. There is no universal standard, so confirm the coverage on your quote and enter it in the pallet coverage field — every pallet count on this page updates from your figure.</p></details>
+<details><summary>How much extra sod should I order for waste?</summary><p>About 5% for a plain rectangular lawn with straight edges and few cuts, and about 10% where the lawn curves or wraps around beds, trees and sprinkler heads. Extension guidance lands in the same range. The calculator defaults to 5% and shows exact vs buy area so the allowance is visible, not hidden.</p></details>
+<details><summary>How do I convert square feet of sod to square yards?</summary><p>Divide by 9. A 1,000 sq ft lawn is 111.1 sq yd exact, or 116.7 sq yd to buy with 5% waste. Some suppliers quote by the square yard and others by the square foot — the calculator shows both so you can match your quote.</p></details>
+<details><summary>Should I buy sod by the roll or by the pallet?</summary><p>For a small patch, rolls are simpler. For a whole lawn, whole pallets are usually the cheapest coverage, and full pallets plus loose rolls for the remainder often beats rounding up to another pallet — if your supplier sells loose rolls. Enter both prices above and compare the whole-lawn totals including delivery.</p></details>
+<details><summary>How much topsoil do I need under new sod?</summary><p>It depends on your existing soil — a soil test tells you more than any default depth. For scale: 2 inches over 1,000 sq ft is 6.17 cubic yards, 4 inches is 12.35, and 6 inches is about 18.5 cubic yards. Use the <a href="/topsoil-calculator/">topsoil calculator</a> for your area and depth, and finish grading before the sod arrives.</p></details>
+<details><summary>When should sod be delivered and laid?</summary><p>After the soil is prepared, graded and firmed — and then laid promptly and watered in. Sod is perishable once cut; leaving it rolled on a pallet while you finish groundwork risks it drying or heating up. Schedule delivery for when you can lay it, and confirm placement and pallet-deposit terms in advance.</p></details>
+<details><summary>What does sod cost?</summary><p>This page will not invent a price: sod cost varies by grass type, region, season and delivery distance. Enter your supplier's price per roll and/or per pallet plus the delivery fee, and the calculator totals each buying route at your prices, before tax.</p></details>
+<h2>Sources, safety &amp; disclaimer</h2>
+<p>Typical coverage figures follow university extension guidance: Purdue Extension's <em>Establishing a Lawn from Sod</em> (AY-28-W) describes rolls typically 18 in × 6 ft (9 sq ft) or 24 in × 5 ft (10 sq ft) and a pallet typically containing about 50 sq yd (450 sq ft), measures lawns by dividing them into squares, rectangles and circles, and treats soil testing, grading, topsoil replacement and watering as integral installation steps — including approximately 19 cubic yards of topsoil for a 6 inch layer over 1,000 sq ft, which matches the 18.52 cubic yards calculated above. Other extension services publish pallet ranges of 450–500 sq ft, which is why coverage here is an editable, labelled assumption rather than a claimed standard. This calculator gives a <strong>quantity estimate for planning</strong>; it does not choose a grass type for your climate, diagnose soil, or replace your supplier's coverage figures and installation instructions. Confirm grass suitability, coverage, delivery timing and placement before ordering, and lift rolls with your legs — even a single roll is heavy, and a pallet needs machinery or delivery placement.</p>
+<h2>Related calculators</h2>
+<p>Planning the whole project? These use the same honest math and copyable shopping list:</p>
+<div class="grid">
+<a class="card" href="/topsoil-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="36" height="12" rx="2" fill="#8a5a33"/><path d="M24 26V12M24 12c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<h3>Topsoil calculator</h3><p>The layer under the sod: cubic feet, cubic yards, bags vs bulk with settling allowance.</p><p class="go">Calculate topsoil →</p></a>
+<a class="card" href="/mulch-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-10 24-10 32 0-4 4-10 6-16 6S12 38 8 34z" fill="#b96f35"/><path d="M24 28V14M24 14c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<h3>Mulch calculator</h3><p>Beds bordering the new lawn: bags vs bulk cubic yards at any depth.</p><p class="go">Calculate mulch →</p></a>
+<a class="card" href="/gravel-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="32" r="8" fill="#8a9a8b"/><circle cx="31" cy="30" r="10" fill="#5d6d62"/><circle cx="24" cy="18" r="7" fill="#b96f35"/></svg></div>
+<h3>Gravel calculator</h3><p>Paths and edges beside the lawn: tons and cubic yards by gravel type.</p><p class="go">Calculate gravel →</p></a>
+</div>
+<p>See <a href="/">all yard and home calculators</a> on the homepage.</p>
+<p class="updated">Last updated 30 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+<section><h2>Reference</h2><p>For authoritative turf guidance on selecting sod, preparing the site, installing and maintaining it, see Purdue Extension, <a href="https://www.extension.purdue.edu/extmedia/ay/ay-28-w.pdf" rel="noopener"><em>Establishing a Lawn from Sod</em> (AY-28-W)</a> — the source for the typical roll and pallet coverage and soil-preparation steps summarised above. Your local extension service can advise on grass types suited to your climate.</p></section>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/sod.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel, topsoil, sod, paint, concrete, pavers and fences — quantities, your-price cost estimates, and a shopping list you can copy or print in the store aisle.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li><li><a href="/sod-calculator/">Sod calculator</a></li><li><a href="/paint-calculator/">Paint calculator</a></li><li><a href="/concrete-calculator/">Concrete calculator</a></li><li><a href="/paver-calculator/">Paver calculator</a></li><li><a href="/fence-calculator/">Fence calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>
