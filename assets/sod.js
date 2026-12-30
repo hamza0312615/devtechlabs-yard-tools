@@ -78,7 +78,7 @@
       "Order with " + waste + "% waste: " + Y.fmt(buyArea, 0) + " sq ft (" + Y.fmt(sqYdBuy, 1) + " sq yd)",
       "Option A (rolls): " + rollsBuy + " rolls at " + rollCov + " sq ft each (exact " + Y.fmt(rollsExact, 2) + ")" + (priceRoll > 0 ? " ≈ " + money(rollCost) + (delivery > 0 ? " incl. delivery" : "") : ""),
       "Option B (pallets): " + palletsBuy + " whole pallets at " + palletCov + " sq ft each (exact " + Y.fmt(palletsExact, 2) + ")" + (pricePallet > 0 ? " ≈ " + money(palletCost) + (delivery > 0 ? " incl. delivery" : "") : "") +
-        (looseRolls > 0 ?  — or " + fullPallets + " full pallet" + (fullPallets === 1 ? "" : "s") + " + " + looseRolls + " loose rolls if your supplier sells loose rolls" : ""),
+        (looseRolls > 0 ? " — or " + fullPallets + " full pallet" + (fullPallets === 1 ? "" : "s") + " + " + looseRolls + " loose rolls if your supplier sells loose rolls" : ""),
       "Confirm roll/pallet coverage, grass type, delivery timing and pallet deposit with your supplier. Prep and grade the soil before delivery day — sod should be laid promptly, not left sitting on the pallet."
     ];
     document.getElementById("shopping-list").textContent = lines.join("\n");
