@@ -66,3 +66,5 @@ footer h3{color:#fff;margin-top:0}footer ul{list-style:none;padding:0;margin:0}f
 .check{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;padding:16px;border:2px solid #e3dccb;border-radius:14px;background:#fff;cursor:pointer;font-weight:700;color:var(--green)}
 .check input[type=checkbox]{width:24px;height:24px;min-height:0;flex:0 0 auto;margin:2px 0 0;accent-color:var(--green2);cursor:pointer}
 .check .hint{font-weight:400;color:var(--muted);font-size:.88rem;display:block}
+
+.logo-mark{width:38px;height:38px;border-radius:10px;flex:none;display:block}
