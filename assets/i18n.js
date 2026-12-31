@@ -19,3 +19,6 @@ var st=document.createElement('style');st.textContent='.dtl-lang-wrap{display:in
 function init(){build();apply();var mo=new MutationObserver(function(ms){if(cur==='en')return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)walk(n);else if(n.nodeType===3&&n.parentNode)walk(n.parentNode);});});});
 mo.observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+/* UX pass 2: centre the active nav pill so it is never clipped at the edge. */
+(function(){function centre(){var a=document.querySelector('header nav a[aria-current]');if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'});}catch(e){a.scrollIntoView();}}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',centre);else centre();})();
