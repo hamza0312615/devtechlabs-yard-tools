@@ -177,3 +177,63 @@ header.site a:focus-visible,header.site select:focus-visible{outline:3px solid r
  header.site .nav nav,header.site nav.main,header.site .dtl-lang-wrap{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media print{header.site{display:none!important}}
+
+/* Premium micro-interactions 2026-12-31 (Shah Fahid reel, adapted):
+   tab/seg pill glide, toggle squash, magnetic CTA (desktop), copy/download
+   progress-to-done, origin-aware language menu, skeleton handoff.
+   Transform/opacity only, no layout shift, no libraries. */
+header.site .nav nav,header.site nav.main{position:relative}
+header.site .nav nav a,header.site nav.main a{position:relative;z-index:1;transition:color .25s ease,transform .15s ease}
+header.site .nav nav a:active,header.site nav.main a:active{transform:scale(.96)}
+.dtl-glider{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.22);transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),height .38s cubic-bezier(.22,1,.36,1),opacity .2s ease;will-change:transform,width}
+header.site .nav nav.dtl-glide-on a[aria-current],header.site nav.main.dtl-glide-on a[aria-current],header.site .nav nav.dtl-glide-on a:hover,header.site nav.main.dtl-glide-on a:hover{background:transparent!important;box-shadow:none!important}
+.seg{position:relative}
+.seg label{position:relative;z-index:1}
+.seg span{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.seg label:active span{transform:scale(.97,.94)}
+.seg .dtl-glider{border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.seg.dtl-glide-on input:checked+span{background:transparent!important;border-color:transparent!important}
+.chip{transition:transform .15s ease,background-color .2s ease,border-color .2s ease}
+.chip:active{transform:scale(.95)}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background-color .2s ease}
+.btn:active{transform:scale(.975)}
+@keyframes dtl-squash{0%{transform:scale(1,1)}35%{transform:scale(1.05,.92)}65%{transform:scale(.98,1.03)}100%{transform:scale(1,1)}}
+.dtl-squash{animation:dtl-squash .34s cubic-bezier(.22,1,.36,1)}
+label.check{transition:transform .15s ease,border-color .2s ease}
+label.check:active{transform:scale(.99)}
+input[type=checkbox],input[type=radio]{transition:transform .15s ease}
+.dtl-magnetic{transition:transform .18s ease-out;will-change:transform}
+.dtl-progress{position:relative;overflow:hidden}
+.dtl-progress::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-100%);animation:dtl-fill .6s ease forwards}
+.dtl-progress::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;background:currentColor;opacity:.55;transform-origin:left;transform:scaleX(0);animation:dtl-bar .6s cubic-bezier(.22,1,.36,1) forwards;z-index:1}
+@keyframes dtl-fill{to{transform:translateX(100%)}}
+@keyframes dtl-bar{to{transform:scaleX(1)}}
+.dtl-done{animation:dtl-done-pop .34s cubic-bezier(.22,1,.36,1)}
+.dtl-done::before{transform:scaleX(1);animation:none;opacity:.8}
+@keyframes dtl-done-pop{35%{transform:scale(1.035)}100%{transform:scale(1)}}
+.dtl-lang-wrap{position:relative}
+.dtl-lang-enhanced select{display:none!important}
+.dtl-lang-btn{display:inline-flex;align-items:center;gap:.35rem;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;min-height:38px;padding:2px 6px;border-radius:999px}
+.dtl-lang-btn .dtl-chev{transition:transform .22s cubic-bezier(.22,1,.36,1);font-size:.72em;line-height:1}
+.dtl-lang-btn[aria-expanded=true] .dtl-chev{transform:rotate(180deg)}
+.dtl-lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:90;min-width:196px;max-height:min(70vh,380px);overflow:auto;margin:0;padding:6px;list-style:none;border-radius:16px;background:rgba(18,22,30,.94);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 42px rgba(0,0,0,.32);transform-origin:top right;animation:dtl-menu-in .22s cubic-bezier(.22,1,.36,1)}
+[dir=rtl] .dtl-lang-menu{transform-origin:top left}
+.dtl-lang-menu.dtl-closing{animation:dtl-menu-out .14s ease forwards}
+@keyframes dtl-menu-in{from{opacity:0;transform:scale(.9) translateY(-5px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes dtl-menu-out{to{opacity:0;transform:scale(.94) translateY(-3px)}}
+.dtl-lang-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem;background:transparent;border:0;color:#fff;font:inherit;font-weight:600;text-align:start;cursor:pointer;min-height:44px;padding:8px 12px;border-radius:11px}
+.dtl-lang-menu button:hover,.dtl-lang-menu button:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.dtl-lang-menu button[aria-selected=true]{background:rgba(255,255,255,.2)}
+.dtl-lang-menu button[aria-selected=true]::after{content:"✓";font-weight:800}
+.dtl-skel-host{position:relative}
+.dtl-skel{position:absolute;inset:0;z-index:5;border-radius:inherit;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:18px;display:flex;flex-direction:column;gap:12px;animation:dtl-skel-in .16s ease}
+.dtl-skel i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,rgba(0,0,0,.09) 25%,rgba(0,0,0,.18) 50%,rgba(0,0,0,.09) 75%);background-size:200% 100%;animation:dtl-shimmer .9s linear infinite}
+.dtl-skel i:nth-child(1){width:42%}.dtl-skel i:nth-child(2){width:88%;height:26px}.dtl-skel i:nth-child(3){width:64%}
+@keyframes dtl-shimmer{to{background-position:-200% 0}}
+@keyframes dtl-skel-in{from{opacity:0}to{opacity:1}}
+.dtl-skel.dtl-closing{opacity:0;transition:opacity .16s ease}
+@media(prefers-reduced-motion:reduce){
+ .dtl-glider,.dtl-lang-menu,.dtl-skel i,.dtl-squash,.dtl-done,.dtl-progress::after,.dtl-progress::before{animation:none!important;transition:none!important}
+ .btn:active,.chip:active,.seg label:active span,header.site .nav nav a:active{transform:none!important}
+}
+@media print{.dtl-lang-menu,.dtl-skel{display:none!important}}
