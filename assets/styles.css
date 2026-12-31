@@ -154,3 +154,26 @@ header.site{--glass:rgba(255,255,255,.14);--glass-line:rgba(255,255,255,.30);--g
  .seg span{min-height:48px;font-size:.92rem;padding:8px 6px}
  footer.site{padding:32px 0 26px!important}
 }
+
+/* Crystal floating glass header 2026-12-31 (his 20:52 order, sew screenshot):
+   detached iOS-style crystal bar, translucent + blur + sheen, active pill
+   never clipped by edge fade (end padding > fade width). */
+header.site{background:transparent!important;box-shadow:none!important;border:0!important;padding:10px 12px 4px}
+header.site .nav{background:linear-gradient(135deg,rgba(23,61,44,.80),rgba(23,61,44,.66) 55%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.38);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.50),inset 0 -1px 0 rgba(255,255,255,.14),0 18px 42px rgba(0,0,0,.26),0 4px 14px rgba(0,0,0,.16);padding:10px 14px!important;max-width:1120px;margin-inline:auto;width:100%}
+header.site .nav nav,header.site nav.main{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 16px!important;scroll-padding-inline:20px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+header.site .dtl-lang-wrap{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.24);border-radius:999px;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+header.site a:focus-visible,header.site select:focus-visible{outline:3px solid rgba(255,255,255,.9);outline-offset:2px}
+@media(min-width:761px){header.site{position:sticky;top:0;z-index:50}}
+@media(max-width:760px){
+ header.site{position:static!important;padding:8px 8px 2px}
+ header.site .nav{border-radius:22px;padding:10px 12px!important;row-gap:8px!important}
+ header.site .nav nav,header.site nav.main{padding:4px 16px!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header.site .nav{background:rgba(23,61,44,.97)}
+}
+@media(prefers-reduced-transparency:reduce){
+ header.site .nav{background:rgba(23,61,44,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+ header.site .nav nav,header.site nav.main,header.site .dtl-lang-wrap{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media print{header.site{display:none!important}}
