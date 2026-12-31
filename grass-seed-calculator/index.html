@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grass Seed Calculator — Pounds & Bags by Grass Type</title>
+<meta name="description" content="Grass seed calculator: pounds by grass type for new lawns and overseeding, bags to buy and leftover, label-rate override and a shopping list.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/grass-seed-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#173d2c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Grass Seed Calculator — Pounds & Bags by Grass Type">
+<meta property="og:description" content="Exact pounds of grass seed as a low–high range, bags to buy and leftover — for new lawns and overseeding, priced only with prices you enter.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/grass-seed-calculator/">
+<meta property="og:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Grass Seed Calculator — Pounds & Bags by Grass Type">
+<meta name="twitter:description" content="How much grass seed do I need? Pounds by grass type, overseeding at 75% or 50%, bags to buy, leftover and a copyable shopping list.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Grass Seed Calculator", "item": "https://yard.devtechlabs.xyz/grass-seed-calculator/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/sod-calculator/">Sod</a><a href="/grass-seed-calculator/" aria-current="page">Seed</a><a href="/paint-calculator/">Paint</a><a href="/concrete-calculator/">Concrete</a><a href="/paver-calculator/">Pavers</a><a href="/fence-calculator/">Fence</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Grass seed calculator</p>
+<h1>Grass seed calculator: how many pounds and bags do you need?</h1>
+<div class="tip"><p><strong>Quick answer:</strong> a 100 × 50 ft lawn is 5,000 sq ft. A new tall fescue lawn at the extension rate of 6–8 lb per 1,000 sq ft needs <strong>30–40 lb of seed</strong> exact — a planning target of 35 lb, the middle of the range. In 10 lb bags that is <strong>buy 4 bags</strong> (40 lb), with about <strong>5 lb leftover</strong> for bare spots. Overseeding the same lawn in fair condition takes half the rate: 15–20 lb. If the bag you buy prints its own rate, that label rate wins over any generic range — enter it below and the calculator uses it instead.</p></div>
+<p class="lede">Enter your lawn size, pick the grass and whether it is a new lawn or overseeding, and get the exact seed needed as an honest low–high range in pounds, the bags to buy at your bag size, the leftover, and a shopping list — priced only with a price you enter.</p>
+<p class="small"><strong>Method:</strong> pounds = area ÷ 1,000 × seeding rate, shown as the full extension range rather than one pretend-exact number; overseeding uses 75% (thin lawn) or 50% (fair lawn) of the new-lawn rate; bags cover the middle of the range, rounded up once, with the bags needed to cover the top of the range shown beside them. A bag-label rate and a germination adjustment are optional overrides. Prices are never pre-filled, and your inputs stay in your browser — nothing is uploaded. Last updated 31 December 2026.</p>
+<section class="calc" aria-label="Grass seed calculator">
+<h2>Calculate your grass seed</h2>
+<fieldset><legend>Lawn area</legend>
+<div class="fields compact">
+<div class="field"><label for="area-mode">How will you enter the area?</label>
+<select id="area-mode">
+<option value="rect" selected>Length × width (feet)</option>
+<option value="direct">I know the area (sq ft)</option>
+</select></div>
+</div>
+<div class="fields compact" id="rect-fields">
+<div class="field"><label for="length">Length (feet)</label><input id="length" type="number" inputmode="decimal" min="0" step="1" value="100"></div>
+<div class="field"><label for="width">Width (feet)</label><input id="width" type="number" inputmode="decimal" min="0" step="1" value="50"></div>
+</div>
+<div class="fields compact" id="direct-fields" hidden>
+<div class="field"><label for="area">Area (sq ft)</label><input id="area" type="number" inputmode="decimal" min="0" step="1" value="5000"></div>
+</div>
+<div class="fields compact">
+<div class="field"><label for="subtract">Subtract area (sq ft)<span class="hint">House, driveway, patio, beds, paths — anything not seeded</span></label><input id="subtract" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+</div></fieldset>
+<fieldset><legend>Grass and job</legend>
+<div class="fields compact">
+<div class="field"><label for="grass">Grass type<span class="hint">St. Augustine is planted from sod or plugs, not seed</span></label>
+<select id="grass">
+<option value="tall-fescue" selected>Tall fescue</option>
+<option value="kentucky-bluegrass">Kentucky bluegrass</option>
+<option value="perennial-ryegrass">Perennial ryegrass</option>
+<option value="fine-fescue">Fine fescue</option>
+<option value="hulled-bermuda">Hulled bermuda</option>
+<option value="zoysia">Zoysia</option>
+<option value="centipede">Centipede</option>
+<option value="bahia">Bahia</option>
+</select></div>
+<div class="field"><label for="job">New lawn or overseeding?</label>
+<select id="job">
+<option value="new" selected>New lawn (100% of rate)</option>
+<option value="overseed-thin">Overseed a thin lawn (75% of rate)</option>
+<option value="overseed-fair">Overseed a fair lawn (50% of rate)</option>
+</select></div>
+</div>
+<div class="fields compact">
+<div class="field"><label for="custom-rate">Bag-label rate (lb per 1,000 sq ft, optional)<span class="hint">Leave blank to use the extension range; the rate printed on your bag always wins</span></label><input id="custom-rate" type="number" inputmode="decimal" min="0" step="0.25" placeholder="Optional"></div>
+<div class="field"><label for="germination">Germination on tag (%, optional)<span class="hint">Leave blank for no adjustment; if entered, pounds are divided by this percentage</span></label><input id="germination" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="Optional"></div>
+</div><p class="small">The label rate replaces the generic range before the overseeding percentage is applied — so if your bag prints an overseeding rate, enter that rate and choose “New lawn (100% of rate)” to avoid counting the reduction twice. Coated seed is heavier per seed because of the coating, so a coated bag's own rate and coverage figures matter more, not less.</p></fieldset>
+<fieldset><legend>Bags &amp; cost estimate (your local price, optional)</legend>
+<div class="fields compact">
+<div class="field"><label for="bag-size">Bag size (lb)<span class="hint">The weight printed on the bag you will buy</span></label><input id="bag-size" type="number" inputmode="decimal" min="0" step="1" value="10"></div>
+<div class="field"><label for="price-bag">Price per bag</label><input id="price-bag" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to skip"></div>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option></select></div>
+</div><p class="small">We never invent prices. Enter only what your store charges for the bag size above; the total is shown before tax.</p></fieldset>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">Buy</p>
+<p class="big" id="r-buy">Buy 4 × 10 lb bags (40 lb) of tall fescue seed</p>
+<p id="r-buy-sub" style="margin:.2em 0">Exact need for 5,000 sq ft, new lawn, is 30–40 lb at 6–8 lb per 1,000 sq ft. Bags above cover the planning target of 35 lb (the middle of the range), leaving about 5 lb over.</p>
+<div class="result-grid">
+<div class="stat"><b id="r-area">5,000 sq ft</b><span>Lawn area</span></div>
+<div class="stat"><b id="r-range">30–40 lb</b><span>Exact seed needed (low–high)</span></div>
+<div class="stat"><b id="r-target">35 lb</b><span>Planning target (middle of range)</span></div>
+<div class="stat"><b id="r-bags">4 bags</b><span>Bags to buy</span></div>
+<div class="stat"><b id="r-leftover">5 lb</b><span>Leftover seed</span></div>
+<div class="stat"><b id="r-bags-high">4 bags</b><span>Bags to cover top of range</span></div>
+<div class="stat"><b id="r-rate">6–8 lb / 1,000 sq ft</b><span>Rate used</span></div>
+<div class="stat"><b id="r-germ">Not applied</b><span>Germination adjustment</span></div>
+</div>
+<p id="r-assump" class="small">Using the extension range for tall fescue (6–8 lb per 1,000 sq ft for a new lawn). If your bag prints a different rate, enter it above and it replaces this range. Overseeding uses 100% of the new-lawn rate. Germination adjustment is off; add the tag percentage above only if you want a pure-live-seed adjustment. Coated seed weighs more per seed, so follow the coated bag's own rate and coverage.</p>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you talk to the supplier.</p>
+<pre id="shopping-list" aria-live="polite">GRASS SEED SHOPPING LIST — yard.devtechlabs.xyz
+Lawn: 100 × 50 ft rectangle = 5,000 sq ft
+Grass: Tall fescue — new lawn
+Rate: 6–8 lb per 1,000 sq ft (extension range)
+Exact seed needed: 30–40 lb; planning target 35 lb
+Buy: 4 × 10 lb bags (40 lb total, about 5 lb leftover)
+Check the bag label rate, germination % and test date before buying — the label wins over any generic rate. St. Augustine is planted from sod or plugs, not seed.</pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this grass seed calculator</h2>
+<ol class="steps">
+<li><strong>Measure the area you will actually seed.</strong> Length × width for a rectangle, or enter the square feet directly if you already know them. For an L- or U-shaped yard, split it into rectangles, add them up, and use the direct-area option. Subtract the house, driveway, patio, paths and beds — seed ordered for ground that will never be lawn is money in a bag in the garage.</li>
+<li><strong>Pick the grass you are really buying.</strong> Seeding rates differ by a factor of ten because seed size does: a pound of Kentucky bluegrass holds far more seeds than a pound of tall fescue, which is why bluegrass goes on at 2–3 lb per 1,000 sq ft and tall fescue at 6–8 lb. A mix or blend follows the rate on its own bag, not the rate of any single species in it.</li>
+<li><strong>Choose new lawn or overseeding honestly.</strong> Bare soil needs the full rate. Seeding into an existing lawn needs less because living grass already covers part of the ground: about 75% of the new-lawn rate for a thin lawn, about 50% for a lawn in fair condition that just needs thickening. Extension guidance puts overseeding at 25–50% below the new-lawn rate, which is exactly the range those two options cover.</li>
+<li><strong>Let the bag label overrule the table.</strong> The generic ranges here are a planning starting point. The seed you actually buy — a specific blend, coated or uncoated, hulled or unhulled — prints its own rate and coverage on the bag, and that printed rate wins. Type it into the bag-label field and every number updates from your bag instead of the table.</li>
+<li><strong>Read the germination percentage on the tag.</strong> Every seed tag lists purity and germination. If germination is low, more bulk seed is needed to deliver the same amount of live seed — the optional germination field divides the pounds by the tag percentage for you. Leave it blank if your label rate already accounts for the tag, so the adjustment is not applied twice.</li>
+<li><strong>Buy bags for the target, and know the top of the range.</strong> Bags are rounded up once, at the end, to cover the middle of the exact range, and the leftover is shown so you know what will remain for patching. The “bags to cover top of range” figure tells you what seeding at the heavy end would take — useful on a poor seedbed or a late seeding, wasteful on a good one.</li>
+<li><strong>Price it with your numbers only.</strong> Seed prices vary by species, blend, coating and season, so no default price would be honest. Enter your store's price for the bag size you selected and the total is worked out at your price, before tax.</li>
+</ol>
+<h2>The formulas</h2>
+<div class="formula">Area (sq ft) = length × width − subtracted non-seeded area<br>Exact seed, low (lb) = area ÷ 1,000 × low rate × job factor<br>Exact seed, high (lb) = area ÷ 1,000 × high rate × job factor<br>Job factor = 1.00 new lawn · 0.75 overseed thin · 0.50 overseed fair<br>Planning target (lb) = (low + high) ÷ 2<br>Bags to buy = planning target ÷ bag size, rounded up<br>Leftover (lb) = bags × bag size − planning target<br>With germination adjustment: pounds ÷ (germination % ÷ 100)</div>
+<p>Three ideas do the work. <strong>The answer is a range, not a point:</strong> extension services publish seeding rates as ranges because the right end depends on your seedbed, season and watering — so this calculator keeps both ends visible instead of hiding them inside one number. <strong>Exact vs buy:</strong> the pounds your lawn needs and the bags you carry home are different numbers, and the leftover between them is shown, not pocketed. <strong>The label beats the table:</strong> a custom label rate replaces the generic range completely, because the bag in your hand knows its own blend and coating.</p>
+<h2>Seeding rates by grass type</h2>
+<p>New-lawn rates in pounds per 1,000 sq ft. Overseeding columns apply the 75% (thin) and 50% (fair) factors to the same range. Rates are planning ranges from university extension guidance — the rate printed on your bag always wins.</p>
+<div class="tablewrap"><table><thead><tr><th>Grass</th><th class="num">New lawn (lb / 1,000 sq ft)</th><th class="num">Overseed thin, 75%</th><th class="num">Overseed fair, 50%</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Tall fescue</td><td class="num">6–8</td><td class="num">4.5–6</td><td class="num">3–4</td><td>Cool-season; some extension guidance runs to 9 lb</td></tr>
+<tr><td>Kentucky bluegrass</td><td class="num">2–3</td><td class="num">1.5–2.25</td><td class="num">1–1.5</td><td>Cool-season; small seed, so fewer pounds</td></tr>
+<tr><td>Perennial ryegrass</td><td class="num">4–5</td><td class="num">3–3.75</td><td class="num">2–2.5</td><td>Cool-season; fast to germinate</td></tr>
+<tr><td>Fine fescue</td><td class="num">4–5</td><td class="num">3–3.75</td><td class="num">2–2.5</td><td>Cool-season; shade-tolerant types</td></tr>
+<tr><td>Hulled bermuda</td><td class="num">0.5–2</td><td class="num">0.38–1.5</td><td class="num">0.25–1</td><td>Warm-season; hulled and coated seed differ — label wins</td></tr>
+<tr><td>Zoysia</td><td class="num">1–2</td><td class="num">0.75–1.5</td><td class="num">0.5–1</td><td>Warm-season; only some cultivars are sold as seed</td></tr>
+<tr><td>Centipede</td><td class="num">0.25–0.5</td><td class="num">0.19–0.38</td><td class="num">0.13–0.25</td><td>Warm-season; very small seed, very low rate</td></tr>
+<tr><td>Bahia</td><td class="num">about 5</td><td class="num">about 3.75</td><td class="num">about 2.5</td><td>Warm-season; tough, coarse lawns</td></tr>
+</tbody></table></div>
+<p class="small">Cool-season rates follow Penn State Extension (tall fescue 6–8, Kentucky bluegrass 2–3, perennial ryegrass and fine fescue 4–5 lb per 1,000 sq ft; Purdue Extension gives tall fescue at 6–9). Warm-season rates summarise extension ranges for hulled bermuda, zoysia, centipede and bahia. Overseeding at 25–50% below the new-lawn rate follows NC State Extension guidance for seeding into an existing lawn. St. Augustine is not in the table because it is established from sod or plugs, not seed — see the <a href="/sod-calculator/">sod calculator</a> if that is your grass.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — 5,000 sq ft new tall fescue lawn (the default)</h3>
+<p>Area = 100 × 50 = <strong>5,000 sq ft</strong>, which is 5 units of 1,000 sq ft. At 6–8 lb per unit, exact seed = 5 × 6 to 5 × 8 = <strong>30–40 lb</strong>. The planning target is the middle, <strong>35 lb</strong>. In 10 lb bags: 35 ÷ 10 = 3.5, rounded up to <strong>4 bags</strong> (40 lb), leaving about <strong>5 lb leftover</strong> for bare spots and next season's patching. Seeding at the very top of the range would also take 4 bags, so this bag size covers the whole range. Try it above — it is the calculator's default.</p>
+<h3>Example 2 — overseeding the same lawn, fair condition</h3>
+<p>Same 5,000 sq ft, but the lawn already has living grass and only needs thickening, so the job factor is 50%: exact seed = 30–40 × 0.5 = <strong>15–20 lb</strong>, target 17.5 lb. In 10 lb bags that is <strong>2 bags</strong> (20 lb), about 2.5 lb leftover. If the lawn were thin rather than fair, the 75% factor gives 22.5–30 lb and 3 bags. The overseeding choice changes the order by whole bags, which is why it is a separate control and not a footnote.</p>
+<h3>Example 3 — 4,000 sq ft Kentucky bluegrass with a germination adjustment</h3>
+<p>Bluegrass seed is small, so the rate is low: 4 × 2 to 4 × 3 = <strong>8–12 lb</strong> exact, target 10 lb — exactly two 5 lb bags with nothing left over. Now suppose the tag shows 80% germination and you want the same live seed the target assumes: 10 ÷ 0.80 = <strong>12.5 lb</strong> adjusted (range 10–15 lb), which takes <strong>3 × 5 lb bags</strong> with 2.5 lb leftover. Enter 80 in the germination field above to see the range, target and bags move together.</p>
+<h2>Overseeding guide: thin vs fair</h2>
+<p>Overseeding means sowing into a lawn that is still mostly living grass. The existing turf already occupies part of the ground, so the full new-lawn rate would crowd seedlings into space that is already taken. Extension guidance puts the overseeding rate 25–50% below the new-lawn rate, and this calculator turns that into two honest choices:</p>
+<ul class="tight">
+<li><strong>Thin lawn — 75% of the new-lawn rate.</strong> Bare and sparse patches are easy to see, but good grass still covers most of the area. For tall fescue that is 4.5–6 lb per 1,000 sq ft instead of 6–8.</li>
+<li><strong>Fair lawn — 50% of the new-lawn rate.</strong> The lawn looks decent and you are thickening it, filling small gaps, or adding a newer variety. For tall fescue that is 3–4 lb per 1,000 sq ft.</li>
+<li><strong>Mostly bare ground is not overseeding.</strong> If more than about half the area is bare soil, treat those areas at the full new-lawn rate — or run the calculator twice, once for the bare part at 100% and once for the rest at 50–75%, and add the pounds.</li>
+</ul>
+<p>Rate is only half the job; seed that never touches soil never germinates. Mow shorter than usual, rake or aerate so seed can fall through the existing grass to the soil surface, spread in two half-rate passes at right angles for even coverage, and keep the seedbed consistently moist until the new grass is established. A thin top-dressing of soil or compost can help seed-to-soil contact on bare patches — the <a href="/topsoil-calculator/">topsoil calculator</a> works out how much that layer takes, and the <a href="/mulch-calculator/">mulch calculator</a> covers beds bordering the lawn while you are at it.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Seeding far above the rate “for a thicker lawn”.</strong> It does the opposite: crowded seedlings compete for light, water and nutrients, and come up weak, thin and disease-prone. More seed than the range is not insurance; it is the problem. Stay inside the range and spend the effort on seedbed preparation and watering instead.</li>
+<li><strong>Treating coated seed like bare seed.</strong> Coating adds weight, so a pound of coated seed contains fewer actual seeds than a pound of bare seed. Coated products print their own rate and coverage for exactly this reason — use the bag-label field, and do not apply a bare-seed rate to a coated bag or the reverse.</li>
+<li><strong>Sowing in the wrong season.</strong> Cool-season grasses (fescue, bluegrass, ryegrass) establish best in early fall, with spring a distant second; warm-season grasses (bermuda, zoysia, centipede, bahia) need warm soil and are sown from late spring into summer. The right pounds at the wrong time of year still fail.</li>
+<li><strong>Ignoring the label and the tag.</strong> Blends, coatings and hulled versus unhulled seed all change the correct rate, and the germination percentage and test date on the tag tell you how much of the bag is live seed. The generic table gets you to the store; the label on the bag in your hand decides the order.</li>
+<li><strong>Looking for St. Augustine seed.</strong> St. Augustine is planted vegetatively — sod or plugs — not from seed. Any “St. Augustine seed” listing deserves deep suspicion; plan that lawn with the <a href="/sod-calculator/">sod calculator</a> instead.</li>
+<li><strong>Measuring the whole lot instead of the lawn.</strong> The house, driveway, patio, paths and beds do not need seed. On a small yard they can be a quarter of the gross area, and every extra 1,000 sq ft of tall fescue is another 6–8 lb bought for nothing.</li>
+<li><strong>Rounding bags before working out the pounds.</strong> Work out the exact range for the whole lawn first, then round up to whole bags once, at the end. Rounding per section or per pass overbuys — and the leftover figure only means something if the exact need was calculated first.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How much grass seed do I need for 5,000 sq ft?</summary><p>It depends on the grass, because seed size sets the rate. A new tall fescue lawn at 6–8 lb per 1,000 sq ft needs 30–40 lb for 5,000 sq ft; Kentucky bluegrass at 2–3 lb needs only 10–15 lb; perennial ryegrass or fine fescue at 4–5 lb needs 20–25 lb. Overseeding takes 50–75% of those amounts. The calculator shows the full low–high range for your grass and area, plus the bags to buy.</p></details>
+<details><summary>How much seed do I need to overseed?</summary><p>About 25–50% less than a new lawn, because existing grass already covers part of the ground. This calculator uses 75% of the new-lawn rate for a thin lawn and 50% for a lawn in fair condition. For 5,000 sq ft of tall fescue that is 22.5–30 lb (thin) or 15–20 lb (fair), against 30–40 lb for bare soil.</p></details>
+<details><summary>Can I use too much grass seed?</summary><p>Yes. Seeding well above the recommended range crowds seedlings so they compete for light and water; the result is weak, thin grass that is more prone to disease, not a thicker lawn. If conditions are poor — a dry slope, a late seeding, a rough seedbed — seed at the top of the range rather than beyond it, and put the remaining effort into preparation and watering.</p></details>
+<details><summary>Why does the bag label rate differ from this calculator?</summary><p>Because the bag knows what is inside it: the exact species and varieties, the blend proportions, whether the seed is coated or hulled, and its tested germination. Generic extension ranges cannot know any of that. When the two differ, follow the bag — enter its printed rate in the bag-label field and this calculator will use your bag's rate instead of the table.</p></details>
+<details><summary>What does the germination percentage on the tag mean?</summary><p>It is the share of the seed that germinated in testing — the live fraction of the bag. At 80% germination, delivering 10 lb of live seed takes 10 ÷ 0.80 = 12.5 lb of bulk seed. The optional germination field applies that pure-live-seed adjustment for you; leave it blank if your label rate already accounts for the tag, so the correction is not applied twice.</p></details>
+<details><summary>Is coated grass seed worth it, and how much do I need?</summary><p>Coating can help seed hold moisture and spread more evenly, but it adds weight, so a pound of coated seed holds fewer seeds than a pound of bare seed. That is why coated bags print their own seeding rate and coverage — enter that rate in the bag-label field rather than using a bare-seed range, and compare cost by the area covered, not by the pound.</p></details>
+<details><summary>Can I grow St. Augustine from seed?</summary><p>No — St. Augustine is established from sod or plugs, not seed, which is why it is not in the grass list above. The same is true of many hybrid bermuda and premium zoysia lawns. If St. Augustine is your grass, plan rolls or pallets with the <a href="/sod-calculator/">sod calculator</a>.</p></details>
+<details><summary>What does grass seed cost?</summary><p>This page will not invent a price: seed cost varies by species, blend, coating, bag size and season. Enter your store's price for the bag size you selected and the calculator totals the bags at your price, before tax. Comparing two products, compare cost for the whole lawn at each product's own label rate — not cost per pound.</p></details>
+<h2>Sources, safety &amp; disclaimer</h2>
+<p>Cool-season seeding rates follow Penn State Extension: turf-type tall fescue 6–8 lb, Kentucky bluegrass 2–3 lb, and perennial ryegrass and fine fescues 4–5 lb per 1,000 sq ft for a new lawn, with all rates in pounds per 1,000 sq ft and seed-tag purity and germination treated as part of judging a seed lot; Purdue Extension gives tall fescue at 6–9 lb, which is why the table notes the range can run higher. Warm-season ranges summarise extension guidance for hulled bermuda (about 0.5–2 lb depending on hulled/coated product), zoysia (1–2 lb), centipede (0.25–0.5 lb) and bahia (about 5 lb). Overseeding at 25–50% below the new-lawn rate follows NC State Extension guidance for seeding into an existing lawn. This calculator gives a <strong>quantity estimate for planning</strong>; it does not choose a grass for your climate or soil, and it does not replace the rate, coverage and sowing instructions printed on your seed bag — where they differ, the bag wins. Confirm species suitability and sowing season for your region before buying, store leftover seed cool and dry, and check the germination test date on the tag. Your inputs are calculated in your browser and are not uploaded or stored by this site.</p>
+<h2>Related calculators</h2>
+<p>Planning the whole project? These use the same honest math and copyable shopping list:</p>
+<div class="grid">
+<a class="card" href="/sod-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="30" width="36" height="8" rx="2" fill="#8a5a33"/><path d="M10 30V18M18 30V14M26 30V18M34 30V14M42 30V20" stroke="#20573f" stroke-width="3" stroke-linecap="round"/></svg></div>
+<h3>Sod calculator</h3><p>Instant lawn instead of seed — and the only route for St. Augustine: rolls, pallets and waste allowance.</p><p class="go">Calculate sod →</p></a>
+<a class="card" href="/topsoil-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="36" height="12" rx="2" fill="#8a5a33"/><path d="M24 26V12M24 12c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<h3>Topsoil calculator</h3><p>Seedbed and top-dressing layers: cubic feet, cubic yards, bags vs bulk with settling allowance.</p><p class="go">Calculate topsoil →</p></a>
+<a class="card" href="/mulch-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-10 24-10 32 0-4 4-10 6-16 6S12 38 8 34z" fill="#b96f35"/><path d="M24 28V14M24 14c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<h3>Mulch calculator</h3><p>Beds bordering the new lawn: bags vs bulk cubic yards at any depth.</p><p class="go">Calculate mulch →</p></a>
+</div>
+<p>See <a href="/">all yard and home calculators</a> on the homepage.</p>
+<p class="updated">Last updated 31 December 2026 · <a href="/about/">About DevTech Labs</a></p>
+<section><h2>Reference</h2><p>For authoritative guidance on seed labels, purity and germination standards, pure live seed and seeding rates by species and site, see Penn State Extension, <a href="https://extension.psu.edu/turfgrass-seed-and-seed-mixtures" rel="noopener"><em>Turfgrass Seed and Seed Mixtures</em></a> — the source for the cool-season rates and tag guidance summarised above. Your local extension service can advise on grasses and sowing dates suited to your climate.</p></section>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/seed.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel, topsoil, sod, grass seed, paint, concrete, pavers and fences — quantities, your-price cost estimates, and a shopping list you can copy or print in the store aisle.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li><li><a href="/sod-calculator/">Sod calculator</a></li><li><a href="/grass-seed-calculator/">Grass seed calculator</a></li><li><a href="/paint-calculator/">Paint calculator</a></li><li><a href="/concrete-calculator/">Concrete calculator</a></li><li><a href="/paver-calculator/">Paver calculator</a></li><li><a href="/fence-calculator/">Fence calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 31 December 2026.</p>
+</div></footer>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>
