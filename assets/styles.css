@@ -98,3 +98,26 @@ label{font-size:.95rem}
 }
 
 label small,.hint{display:block;font-size:.8rem;font-weight:400;opacity:.75;margin-top:2px}
+
+/* UX pass 2026-12-31: header must never cover the tool while scrolling (phone complaint).
+   Mobile: header is static and scrolls away; brand+language row, nav scrolls sideways below.
+   Desktop: slim single-row sticky header. */
+body{overflow-x:clip}
+@media(max-width:760px){
+ header.site{position:static!important;top:auto!important}
+ .nav{flex-wrap:wrap!important;row-gap:2px!important;padding-top:8px!important;padding-bottom:8px!important;min-height:0!important}
+ .brand,.logo{order:1;flex:1 1 auto!important;min-width:0}
+ .brand small,.logo small{display:none!important}
+ .dtl-lang-wrap{order:2;flex:0 0 auto!important;margin-inline-start:auto!important}
+ #dtl-lang-note{display:none!important}
+ .nav nav,nav.main{order:3;flex:1 1 100%!important;width:100%;margin-left:0!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+ .nav nav a,nav.main a{min-height:44px!important}
+ .dtl-lang-wrap select{min-height:44px!important;max-width:6.8rem!important}
+}
+@media(min-width:761px){
+ header.site{position:sticky;top:0}
+ .nav{flex-wrap:nowrap!important}
+ .dtl-lang-wrap{order:3;flex:0 0 auto}
+ #dtl-lang-note{display:none!important}
+ .brand small,.logo small{display:none!important}
+}

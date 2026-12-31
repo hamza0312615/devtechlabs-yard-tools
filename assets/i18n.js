@@ -10,9 +10,9 @@ document.querySelectorAll('[placeholder]').forEach(function(el){if(el.__enph===u
 document.querySelectorAll('[aria-label]').forEach(function(el){if(el.__enal===undefined)el.__enal=el.getAttribute('aria-label');el.setAttribute('aria-label',t(el.__enal.trim()));});}
 function apply(){document.documentElement.lang=cur;document.documentElement.dir=(cur==='ur')?'rtl':'ltr';walk(document.body);
 var sel=document.getElementById('dtl-lang');if(sel)sel.value=cur;var note=document.getElementById('dtl-lang-note');if(note)note.textContent=t('Guides stay in English');}
-function build(){var nav=document.querySelector('header nav')||document.querySelector('header');if(!nav||document.getElementById('dtl-lang'))return;
+function build(){var nav=document.querySelector('header .nav')||document.querySelector('header nav')||document.querySelector('header');if(!nav||document.getElementById('dtl-lang'))return;
 var wrap=document.createElement('span');wrap.className='dtl-lang-wrap';
-wrap.innerHTML='<label class="dtl-lang-label" for="dtl-lang">🌐</label><select id="dtl-lang" aria-label="Tool language">'+LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('')+'</select><small id="dtl-lang-note"></small>';
+wrap.innerHTML='<label class="dtl-lang-label" for="dtl-lang">🌐</label><select id="dtl-lang" aria-label="Tool language">'+LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('')+'</select>';
 nav.appendChild(wrap);
 wrap.querySelector('select').addEventListener('change',function(e){cur=e.target.value;try{localStorage.setItem('dtl-lang',cur)}catch(err){}apply();});
 var st=document.createElement('style');st.textContent='.dtl-lang-wrap{display:inline-flex;align-items:center;gap:.3rem}.dtl-lang-wrap select{font:inherit;padding:.25rem .4rem;border-radius:.5rem;max-width:7.5rem;min-height:40px}';document.head.appendChild(st);}
