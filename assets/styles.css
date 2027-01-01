@@ -237,3 +237,31 @@ input[type=checkbox],input[type=radio]{transition:transform .15s ease}
  .btn:active,.chip:active,.seg label:active span,header.site .nav nav a:active{transform:none!important}
 }
 @media print{.dtl-lang-menu,.dtl-skel{display:none!important}}
+
+/* Navfix 2027-01-01 (his 19:01 screenshot): even rich brand colour, no pale
+   wash, high-contrast pills, cheap blur, instant taps. Crystal feel kept via
+   floating radius + border + highlight + shadow, not translucency. */
+header.site .nav nav,header.site nav.main{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;scroll-snap-type:none!important;padding:4px 20px!important;scroll-padding-inline:24px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%)}
+header.site .nav nav a,header.site nav.main a{scroll-snap-align:none;transition:background-color .12s ease,color .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+header.site a,header.site button,header.site select,.seg label,.chip,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dtl-glider{transition:transform .12s ease-out,opacity .1s ease;will-change:transform}
+.dtl-lang-menu{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation-duration:.12s}
+@media(max-width:760px){
+ header.site .nav,header.site .dtl-lang-wrap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(min-width:761px){
+ header.site .nav{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+ header.site .dtl-lang-wrap{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+header.site .nav{background:linear-gradient(180deg,rgba(23,61,44,.98),rgba(23,61,44,.95));border:1px solid rgba(255,255,255,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px rgba(0,0,0,.24),0 3px 10px rgba(0,0,0,.14);color:#fff}
+header.site .brand,header.site .logo,header.site .brand span,header.site .logo span{color:#fff!important}
+header.site .nav nav,header.site nav.main{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+header.site .nav nav a,header.site nav.main a{color:#fff!important;font-weight:650}
+header.site .nav nav a:hover,header.site nav.main a:hover{background:rgba(255,255,255,.18)!important;color:#fff!important}
+header.site .nav nav a:active,header.site nav.main a:active{background:rgba(255,255,255,.30)!important;transform:none}
+header.site .nav nav a[aria-current],header.site nav.main a[aria-current]{background:#fff!important;color:rgb(23,61,44)!important;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+header.site .nav nav.dtl-glide-on a[aria-current],header.site nav.main.dtl-glide-on a[aria-current]{color:rgb(23,61,44)!important}
+header.site .dtl-lang-wrap{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 3px rgba(0,0,0,.30)}
+header.site .dtl-lang-wrap select,header.site .dtl-lang-btn{color:#fff!important}
+@media(prefers-reduced-transparency:reduce){header.site .nav{background:rgb(23,61,44)}}

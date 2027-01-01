@@ -36,7 +36,7 @@ function squash(el){if(reduced||!el)return;el.classList.remove("dtl-squash");voi
 setTimeout(function(){el.classList.remove("dtl-squash");},380);}
 /* 1. Pill glide (nav + segmented controls) */
 function glider(container,targetOf,activeEl,items,bg){
- if(reduced||!container||!activeEl)return null;
+ if(reduced||!fine||!container||!activeEl)return null; /* navfix: no glider on touch, instant tap */
  var g=document.createElement("span");g.className="dtl-glider";g.setAttribute("aria-hidden","true");
  if(bg)g.style.background=bg;
  container.appendChild(g);container.classList.add("dtl-glide-on");
