@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fertilizer Calculator — Lb per 1,000 Sq Ft &amp; Bags</title>
+<meta name="description" content="Fertilizer calculator: pounds per 1,000 sq ft from the N-P-K on your bag, bags to buy, spreader calibration check and a year split plan.">
+<link rel="canonical" href="https://yard.devtechlabs.xyz/fertilizer-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#173d2c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yard Calculators by DevTech Labs">
+<meta property="og:title" content="Fertilizer Calculator — Lb per 1,000 Sq Ft &amp; Bags">
+<meta property="og:description" content="Exact pounds to spread from the three numbers on your bag, bags to buy and leftover, plus a spreader calibration check most calculators skip.">
+<meta property="og:url" content="https://yard.devtechlabs.xyz/fertilizer-calculator/">
+<meta property="og:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yard.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Fertilizer Calculator — Lb per 1,000 Sq Ft &amp; Bags">
+<meta name="twitter:description" content="How much fertilizer do I need? Pounds per 1,000 sq ft from your bag's N-P-K, bags to buy, calibration check and year plan.">
+<link rel="stylesheet" href="/assets/styles.css?v=20261231motion">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yard.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Fertilizer Calculator", "item": "https://yard.devtechlabs.xyz/fertilizer-calculator/"}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Yard Calculators<small>by DevTech Labs</small></span></a>
+<nav aria-label="Main">
+<a href="/mulch-calculator/">Mulch</a><a href="/gravel-calculator/">Gravel</a><a href="/topsoil-calculator/">Topsoil</a><a href="/sod-calculator/">Sod</a><a href="/grass-seed-calculator/">Seed</a><a href="/fertilizer-calculator/" aria-current="page">Fertilizer</a><a href="/paint-calculator/">Paint</a><a href="/concrete-calculator/">Concrete</a><a href="/paver-calculator/">Pavers</a><a href="/fence-calculator/">Fence</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+</nav></div></header>
+<main><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › Fertilizer calculator</p>
+<h1>Fertilizer calculator: how many pounds and bags do you need?</h1>
+<div class="tip"><p><strong>Quick answer:</strong> a 100 × 50 ft lawn is 5,000 sq ft. With a 24-0-6 bag at the usual feeding rate of 1 lb of nitrogen per 1,000 sq ft, you spread 1 ÷ 0.24 = <strong>4.17 lb of product per 1,000 sq ft</strong>, which is <strong>20.8 lb for the whole lawn</strong> — so <strong>buy one 25 lb bag</strong>, with about 4.2 lb left over. Spread it in two half-rate passes of about 10.4 lb, the second at right angles to the first, so a missed strip never gets a double dose or none at all.</p></div>
+<p class="lede">Enter your lawn size and the three numbers printed on your fertilizer bag, and get the exact pounds to spread, the bags to buy, what else the product puts down, a spreader calibration check, and a shopping list — priced only with a price you enter.</p>
+<p class="small"><strong>Method:</strong> lawn feeding is planned around nitrogen, the first number on the bag. Pounds of product per 1,000 sq ft = target pounds of nitrogen ÷ (N% ÷ 100), the method Purdue Extension teaches; the usual single feeding is 0.5–1 lb of nitrogen per 1,000 sq ft. The calculator also checks your rate against the single-application ceiling, shows the phosphate and potash that ride along, and can tell you what your spreader really applied from a weighed test pass. Prices are never pre-filled, and your inputs stay in your browser — nothing is uploaded. Last updated 1 January 2027.</p>
+<section class="calc" aria-label="Fertilizer calculator">
+<h2>Calculate your fertilizer</h2>
+<fieldset><legend>Lawn area</legend>
+<div class="fields compact">
+<div class="field"><label for="area-mode">How will you enter the area?</label>
+<select id="area-mode">
+<option value="rect" selected>Length × width (feet)</option>
+<option value="direct">I know the area (sq ft)</option>
+</select></div>
+</div>
+<div class="fields compact" id="rect-fields">
+<div class="field"><label for="length">Length (feet)</label><input id="length" type="number" inputmode="decimal" min="0" step="1" value="100"></div>
+<div class="field"><label for="width">Width (feet)</label><input id="width" type="number" inputmode="decimal" min="0" step="1" value="50"></div>
+</div>
+<div class="fields compact" id="direct-fields" hidden>
+<div class="field"><label for="area">Area (sq ft)</label><input id="area" type="number" inputmode="decimal" min="0" step="1" value="5000"></div>
+</div>
+<div class="fields compact">
+<div class="field"><label for="subtract">Subtract area (sq ft)<span class="hint">House, driveway, patio, beds, paths — anything not fertilized</span></label><input id="subtract" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+</div></fieldset>
+<fieldset><legend>The bag and the feeding</legend>
+<div class="fields compact">
+<div class="field"><label for="npk-n">N — first number (%)<span class="hint">Nitrogen, percent by weight</span></label><input id="npk-n" type="number" inputmode="decimal" min="0" max="100" step="1" value="24"></div>
+<div class="field"><label for="npk-p">P — second number (%)<span class="hint">Phosphate (P₂O₅), percent by weight</span></label><input id="npk-p" type="number" inputmode="decimal" min="0" max="100" step="1" value="0"></div>
+<div class="field"><label for="npk-k">K — third number (%)<span class="hint">Potash (K₂O), percent by weight</span></label><input id="npk-k" type="number" inputmode="decimal" min="0" max="100" step="1" value="6"></div>
+</div>
+<div class="fields compact">
+<div class="field"><label for="target-n">Nitrogen per feeding (lb per 1,000 sq ft)<span class="hint">Usual range 0.5–1; 0.5 is a light feeding, 1 is a full one</span></label><input id="target-n" type="number" inputmode="decimal" min="0" step="0.25" value="1"></div>
+<div class="field"><label for="slow-release">Slow-release nitrogen (% of the N)<span class="hint">From the bag's guaranteed analysis; 0 if it does not say</span></label><input id="slow-release" type="number" inputmode="decimal" min="0" max="100" step="5" value="50"></div>
+<div class="field"><label for="applications">Feedings per year<span class="hint">Split the year into 0.5–1 lb feedings, weeks apart</span></label><input id="applications" type="number" inputmode="numeric" min="1" max="12" step="1" value="3"></div>
+</div><p class="small">The three numbers are percentages by weight, in N-P-K order: a 24-0-6 bag is 24% nitrogen, no phosphate and 6% potash, so 100 lb of it carries 24 lb of actual nitrogen. If your bag prints a coverage claim (“covers 5,000 sq ft”), that claim assumes one specific rate — this calculator lets you choose the rate instead of inheriting the marketing department's.</p></fieldset>
+<fieldset><legend>Bags &amp; cost estimate (your local price, optional)</legend>
+<div class="fields compact">
+<div class="field"><label for="bag-size">Bag size (lb)<span class="hint">The weight printed on the bag you will buy</span></label><input id="bag-size" type="number" inputmode="decimal" min="0" step="1" value="25"></div>
+<div class="field"><label for="price-bag">Price per bag</label><input id="price-bag" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to skip"></div>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option></select></div>
+</div><p class="small">We never invent prices. Comparing two bags, compare cost per pound of actual nitrogen — a cheap bag with a low first number is often the expensive one.</p></fieldset>
+<fieldset><legend>Spreader calibration check (optional, recommended)</legend>
+<div class="fields compact">
+<div class="field"><label for="test-area">Test area spread (sq ft)<span class="hint">Measure a strip, e.g. 20 × 50 ft = 1,000 sq ft</span></label><input id="test-area" type="number" inputmode="decimal" min="0" step="10" value="1000"></div>
+<div class="field"><label for="test-used">Product used on the test (lb)<span class="hint">Weigh the spreader or bag before and after</span></label><input id="test-used" type="number" inputmode="decimal" min="0" step="0.1" value="5"></div>
+</div><p class="small">Dial numbers differ between spreader brands and drift as parts wear, so the only setting that matters is the one you have weighed. The default above shows the check working: 5 lb over 1,000 sq ft of 24-0-6 really applied 1.2 lb of nitrogen per 1,000 sq ft — 20% over a 1 lb target.</p></fieldset>
+<div class="results" aria-live="polite">
+<p class="small" style="margin:0">Spread</p>
+<p class="big" id="r-buy">Spread 20.8 lb of 24-0-6 — buy 1 × 25 lb bag</p>
+<p id="r-buy-sub" style="margin:.2em 0">That is 4.17 lb of product per 1,000 sq ft to deliver 1 lb of nitrogen per 1,000 sq ft on 5,000 sq ft, leaving about 4.2 lb in the bag. For even coverage, spread half (10.4 lb) in one direction and half at right angles to it.</p>
+<div class="result-grid">
+<div class="stat"><b id="r-area">5,000 sq ft</b><span>Lawn area</span></div>
+<div class="stat"><b id="r-per1000">4.17 lb / 1,000 sq ft</b><span>Product to spread</span></div>
+<div class="stat"><b id="r-exact">20.8 lb</b><span>Exact product for this feeding</span></div>
+<div class="stat"><b id="r-bags">1 bag</b><span>Bags to buy</span></div>
+<div class="stat"><b id="r-leftover">4.2 lb</b><span>Leftover in the bag</span></div>
+<div class="stat"><b id="r-coverage">6,000 sq ft</b><span>One bag covers at this rate</span></div>
+<div class="stat"><b id="r-pk">0 lb P₂O₅ · 1.25 lb K₂O</b><span>Also applied in this feeding</span></div>
+<div class="stat"><b id="r-metric">20.3 g/m²</b><span>Product rate, metric</span></div>
+<div class="stat"><b id="r-annual">62.5 lb (3 bags)</b><span>Whole year at your feeding count</span></div>
+</div>
+<p id="r-warn" class="small">Rate check: 1 lb of nitrogen per 1,000 sq ft is inside the usual 0.5–1 lb single-feeding range.</p>
+<p id="r-calib" class="small">Calibration check: your test pass really applied 5 lb of product per 1,000 sq ft = 1.2 lb of nitrogen per 1,000 sq ft, which is 20% over your target. Multiply your spreader setting by about 0.83 (settings are not perfectly linear, so re-weigh after adjusting).</p>
+<p id="r-cost"></p>
+</div>
+<div class="shop"><h3>Your shopping list</h3>
+<p class="small">Copy it into your notes app, text it to yourself, or print it before you talk to the supplier.</p>
+<pre id="shopping-list" aria-live="polite">FERTILIZER SHOPPING LIST — yard.devtechlabs.xyz
+Lawn: 100 × 50 ft rectangle = 5,000 sq ft
+Product: 24-0-6 at 1 lb nitrogen per 1,000 sq ft (50% slow-release)
+Spread: 4.17 lb per 1,000 sq ft = 20.8 lb total, in two half-rate passes of 10.4 lb
+Buy: 1 × 25 lb bags (25 lb total, about 4.2 lb leftover; one bag covers about 6,000 sq ft at this rate)
+Also applied: 0 lb phosphate (P₂O₅) and 1.25 lb potash (K₂O) in this feeding
+Year plan: 3 feedings = 62.5 lb of product (3 bags) and 3 lb nitrogen per 1,000 sq ft for the year
+Follow the bag label and local fertilizer rules — they win over any calculator. Sweep granules off paths and driveways back onto the lawn.</pre>
+<div class="btnrow"><button class="btn" id="copy-list" type="button">Copy shopping list</button><button class="btn secondary" id="print-list" type="button">Print list</button></div></div>
+</section>
+<h2>How to use this fertilizer calculator</h2>
+<ol class="steps">
+<li><strong>Measure the lawn you will actually fertilize.</strong> Length × width for a rectangle, or enter the square feet directly. Subtract the house, driveway, patio, paths and beds — fertilizer bought for concrete is wasted, and granules left on hard surfaces wash into drains instead of feeding grass.</li>
+<li><strong>Copy the three numbers off the bag.</strong> They are percentages by weight in N-P-K order: nitrogen, phosphate, potash. The first number does the planning, because lawn rates are written in pounds of nitrogen; the other two are shown so you know what else you are applying.</li>
+<li><strong>Choose the nitrogen rate for one feeding.</strong> The usual single application is 0.5–1 lb of nitrogen per 1,000 sq ft: half a pound for a light feeding or hot weather, a full pound for the main spring or fall feeding. Never put a whole season's nitrogen down in one pass — quick-release nitrogen above about 1 lb per 1,000 sq ft can burn leaf tissue and much of it washes away unused.</li>
+<li><strong>Check the slow-release share.</strong> If more than half the nitrogen is slow-release, extension guidance allows up to 2 lb of total nitrogen in one application, because only part of it is available at once. Enter the share from the bag's guaranteed analysis and the rate check above applies the right ceiling.</li>
+<li><strong>Read exact vs buy.</strong> The exact pounds your lawn needs and the whole bags you carry home are different numbers; the leftover is shown so you know what stays in the garage. One bag's coverage at your chosen rate is shown too, so a bag claiming to cover more is simply assuming a lighter rate.</li>
+<li><strong>Calibrate the spreader by weight.</strong> Spread a measured strip, weigh what left the hopper, and enter both numbers. The check tells you the nitrogen rate you really applied and how to adjust the dial — the step that turns a correct calculation into a correct lawn.</li>
+<li><strong>Plan the year as split feedings.</strong> Set the feedings-per-year count to see the annual product, bags and nitrogen total. Most established lawns do well on roughly 1–4 lb of nitrogen per 1,000 sq ft a year depending on grass, shade and how much care you give it, always split into 0.5–1 lb applications weeks apart.</li>
+</ol>
+<h2>The formulas</h2>
+<div class="formula">Product per 1,000 sq ft (lb) = target nitrogen (lb) ÷ (N% ÷ 100)<br>Exact product (lb) = product per 1,000 sq ft × lawn area ÷ 1,000<br>Bags to buy = exact product ÷ bag size, rounded up<br>Coverage of one bag (sq ft) = bag size ÷ product per 1,000 sq ft × 1,000<br>Phosphate applied (lb) = exact product × P% ÷ 100 (same shape for potash)<br>Metric rate: 1 lb per 1,000 sq ft = 4.88 g/m²<br>Calibration: actual nitrogen = product used ÷ (test area ÷ 1,000) × N% ÷ 100</div>
+<p>One shortcut covers most bags: for a full 1 lb nitrogen feeding, pounds of product per 1,000 sq ft is simply <strong>100 ÷ the first number</strong> — 100 ÷ 24 = 4.17 lb of 24-0-6, 100 ÷ 10 = 10 lb of 10-10-10, 100 ÷ 46 = 2.17 lb of urea. Halve it for a 0.5 lb feeding. Three ideas do the rest of the work: <strong>plan by nitrogen, not by bag weight</strong>, because bags differ; <strong>exact vs buy</strong>, with the leftover shown rather than hidden; and <strong>verify by weighing</strong>, because a spreader dial is a suggestion, not a measurement.</p>
+<h2>Fertilizer per 1,000 sq ft by bag number</h2>
+<p>Pounds of product to spread per 1,000 sq ft at three feeding rates, worked out with the formula above. Find the first number on your bag and read across.</p>
+<div class="tablewrap"><table><thead><tr><th>First number (N%)</th><th class="num">0.5 lb N feeding</th><th class="num">0.75 lb N feeding</th><th class="num">1 lb N feeding</th><th>Typical product</th></tr></thead><tbody>
+<tr><td>6%</td><td class="num">8.33 lb</td><td class="num">12.5 lb</td><td class="num">16.67 lb</td><td>Organic / biosolids type (e.g. 6-4-0)</td></tr>
+<tr><td>10%</td><td class="num">5 lb</td><td class="num">7.5 lb</td><td class="num">10 lb</td><td>10-10-10 general purpose</td></tr>
+<tr><td>16%</td><td class="num">3.13 lb</td><td class="num">4.69 lb</td><td class="num">6.25 lb</td><td>16-4-8 lawn food</td></tr>
+<tr><td>18%</td><td class="num">2.78 lb</td><td class="num">4.17 lb</td><td class="num">5.56 lb</td><td>18-0-10 (Purdue's worked example)</td></tr>
+<tr><td>20%</td><td class="num">2.5 lb</td><td class="num">3.75 lb</td><td class="num">5 lb</td><td>20-0-10</td></tr>
+<tr><td>24%</td><td class="num">2.08 lb</td><td class="num">3.13 lb</td><td class="num">4.17 lb</td><td>24-0-6</td></tr>
+<tr><td>29%</td><td class="num">1.72 lb</td><td class="num">2.59 lb</td><td class="num">3.45 lb</td><td>29-0-4</td></tr>
+<tr><td>32%</td><td class="num">1.56 lb</td><td class="num">2.34 lb</td><td class="num">3.13 lb</td><td>32-0-4</td></tr>
+<tr><td>46%</td><td class="num">1.09 lb</td><td class="num">1.63 lb</td><td class="num">2.17 lb</td><td>Urea, 46-0-0 — all quick-release, go easy</td></tr>
+</tbody></table></div>
+<p class="small">Low-analysis products need far more weight for the same nitrogen: a 6% organic needs 16.67 lb per 1,000 sq ft for a full feeding, four times the weight of a 24% product. That is not a flaw — it is arithmetic — but it decides how many bags you carry and how evenly a spreader can throw them.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — 5,000 sq ft, 24-0-6, full feeding (the default)</h3>
+<p>Area = 100 × 50 = <strong>5,000 sq ft</strong>, five units of 1,000. Product per unit = 1 ÷ 0.24 = <strong>4.17 lb</strong>, so the lawn takes 5 × 4.17 = <strong>20.8 lb</strong> exact. One 25 lb bag covers it with about <strong>4.2 lb leftover</strong>, and at this rate a full bag would cover 25 ÷ 4.17 × 1,000 = <strong>6,000 sq ft</strong>. The feeding also puts down 20.8 × 6% = <strong>1.25 lb of potash</strong> and no phosphate. Three such feedings a year total 62.5 lb of product and 3 lb of nitrogen per 1,000 sq ft.</p>
+<h3>Example 2 — Purdue's own example: 5,500 sq ft, 18-0-10, light feeding</h3>
+<p>Purdue Extension works this one in print: at 0.5 lb of nitrogen per 1,000 sq ft with an 18-0-10 product, product per unit = 0.5 ÷ 0.18 = <strong>2.78 lb</strong>, and the 5,500 sq ft lawn takes 5.5 × 2.78 = <strong>15.3 lb</strong>. Enter 5,500 sq ft, 18-0-10 and a 0.5 target above and you get the same numbers — a good check that the calculator and the extension service agree.</p>
+<h3>Example 3 — the calibration catch</h3>
+<p>You set the spreader by the bag's dial chart and spread a measured 1,000 sq ft strip. Weighing shows <strong>5 lb</strong> of 24-0-6 left the hopper, not the 4.17 lb your 1 lb nitrogen target needed. You really applied 5 × 0.24 = <strong>1.2 lb of nitrogen per 1,000 sq ft</strong> — 20% over, every pass, all season. Multiply the setting by about 0.83, spread another strip, and weigh again. Two minutes with a scale is the difference between the rate you planned and the rate the lawn got.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Putting a season down in one pass.</strong> The most common fertilizer mistake is not underfeeding — it is one heavy application. Quick-release nitrogen much above 1 lb per 1,000 sq ft risks leaf burn and runoff; split the year into 0.5–1 lb feedings instead.</li>
+<li><strong>Trusting the coverage claim instead of a rate.</strong> “Covers 15,000 sq ft” only means the bag can be stretched that far at a light rate. Decide the nitrogen rate first, then let the pounds follow.</li>
+<li><strong>Comparing bags by price instead of price per pound of nitrogen.</strong> A low-analysis bag can cost less and deliver far less nitrogen. Enter both prices above and compare the cost-per-pound-of-nitrogen line.</li>
+<li><strong>Applying phosphate the lawn does not need.</strong> Most established lawns need little or no phosphorus unless a soil test shows a deficiency, and several states and cities restrict it on lawns. A middle number above zero deserves a soil test, not a habit.</li>
+<li><strong>Never calibrating the spreader.</strong> Dial charts assume a specific spreader in good condition. Worn parts, damp product and a different walking pace all move the real rate — weigh a test strip once a season.</li>
+<li><strong>Leaving granules on paths and driveways.</strong> They feed nothing there and wash into drains. Sweep or blow them back onto the lawn straight after spreading.</li>
+<li><strong>Fertilizing dormant, drought-stressed or frozen turf.</strong> Grass that is not actively growing cannot use the nitrogen; it sits on the surface waiting for the next rain to move it somewhere useless.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How much fertilizer do I need for 5,000 sq ft?</summary><p>It depends on the first number on the bag. At a full 1 lb nitrogen feeding, 5,000 sq ft takes 20.8 lb of 24-0-6, 31.3 lb of a 16% product, 50 lb of 10-10-10, or 10.9 lb of 46-0-0 urea. Halve those for a light 0.5 lb feeding. The calculator works it out for your exact bag and area, with bags to buy and leftover.</p></details>
+<details><summary>How much nitrogen should one feeding be?</summary><p>Usually 0.5–1 lb of actual nitrogen per 1,000 sq ft. Purdue Extension advises no more than 1 lb of water-soluble (quick-release) nitrogen in a single application, and up to 2 lb total only when more than half the nitrogen is slow-release. A whole year is commonly 1–4 lb per 1,000 sq ft for established lawns, split into separate feedings.</p></details>
+<details><summary>What do the three numbers on the bag mean?</summary><p>Percentages by weight, in order: nitrogen (N), phosphate (P₂O₅) and potash (K₂O). A 24-0-6 bag is 24% nitrogen, contains no phosphate, and is 6% potash — so every 100 lb of product carries 24 lb of nitrogen and 6 lb of potash. Lawn rates are planned around the nitrogen number.</p></details>
+<details><summary>How do I calibrate my spreader?</summary><p>Measure a test area (1,000 sq ft is convenient, e.g. 20 × 50 ft), weigh the product before and after spreading it at your normal walking pace, and enter both numbers in the calibration check above. It reports the nitrogen rate you really applied and the factor to adjust your dial by. Re-weigh after adjusting, because dial settings are not perfectly linear.</p></details>
+<details><summary>Should I use a fertilizer with phosphorus?</summary><p>Only if a soil test shows your lawn needs it. Most established lawns already have enough phosphorus, extra phosphate does the grass no good, and some states and cities restrict phosphorus on lawns. That is why so many lawn products now have a zero in the middle, like 24-0-6 or 32-0-4.</p></details>
+<details><summary>What is the metric rate?</summary><p>Multiply pounds per 1,000 sq ft by 4.88 to get grams per square metre: a 1 lb nitrogen feeding is 4.88 g/m² of nitrogen, and the default 4.17 lb of product per 1,000 sq ft is 20.3 g/m² of product. The metric product rate for your inputs is shown in the results.</p></details>
+<details><summary>What does fertilizer cost?</summary><p>This page will not invent a price: cost varies by product, bag size, season and store. Enter your store's price for the bag size you selected and the calculator totals the bags at your price, before tax, and shows the cost per pound of actual nitrogen so two bags can be compared honestly.</p></details>
+<h2>Sources, safety &amp; disclaimer</h2>
+<p>Method and ceilings follow Purdue Extension AY-22, <em>Fertilizing Established Cool-season Lawns</em>: product per 1,000 sq ft = target nitrogen ÷ (N% ÷ 100), with their worked example of 0.5 lb of nitrogen from 18-0-10 on a 5,500 sq ft lawn; no more than 1 lb of water-soluble nitrogen per 1,000 sq ft in one application, up to 2 lb total when more than half the nitrogen is slow-release; lower rates more often (such as 0.5 lb every few weeks) as an alternative pattern; and no fertilizer on dormant or severely drought-stressed turf. This calculator gives a <strong>quantity estimate for planning</strong>; it does not replace a soil test, the directions and guaranteed analysis printed on your bag, or state and local fertilizer rules on rates, phosphorus, timing and setbacks from water — where they differ, the label and the law win. Store fertilizer dry, sealed and away from children and pets, and sweep stray granules off hard surfaces. Your inputs are calculated in your browser and are not uploaded or stored by this site.</p>
+<h2>Related calculators</h2>
+<p>Planning the whole project? These use the same honest math and copyable shopping list:</p>
+<div class="grid">
+<a class="card" href="/grass-seed-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 42c0-10 2-18 8-26M24 42c0-12 1-22 6-30M34 42c0-9-1-16-5-22" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="12" cy="38" r="3" fill="#b96f35"/><circle cx="38" cy="36" r="3" fill="#b96f35"/></svg></div>
+<h3>Grass seed calculator</h3><p>Feeding a new lawn starts with seeding it: pounds by grass type, overseeding, bags and leftover.</p><p class="go">Calculate grass seed →</p></a>
+<a class="card" href="/sod-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="30" width="36" height="8" rx="2" fill="#8a5a33"/><path d="M10 30V18M18 30V14M26 30V18M34 30V14M42 30V20" stroke="#20573f" stroke-width="3" stroke-linecap="round"/></svg></div>
+<h3>Sod calculator</h3><p>Instant lawn instead of seed: rolls, pallets and waste allowance.</p><p class="go">Calculate sod →</p></a>
+<a class="card" href="/topsoil-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="36" height="12" rx="2" fill="#8a5a33"/><path d="M24 26V12M24 12c0-5-4-8-9-8 0 6 3 9 9 8zm0 0c0-5 4-8 9-8 0 6-3 9-9 8z" stroke="#20573f" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<h3>Topsoil calculator</h3><p>Top-dressing and seedbed layers: cubic feet, cubic yards, bags vs bulk.</p><p class="go">Calculate topsoil →</p></a>
+</div>
+<p>See <a href="/">all yard and home calculators</a> on the homepage.</p>
+<p class="updated">Last updated 1 January 2027 · <a href="/about/">About DevTech Labs</a></p>
+<section><h2>Reference</h2><p>For authoritative guidance on nitrogen rates, timing, slow-release sources and phosphorus on lawns, see Purdue Extension, <a href="https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ay-22-w.html" rel="noopener"><em>AY-22: Fertilizing Established Cool-season Lawns</em></a> — the source for the method and ceilings summarised above. A soil test from your local extension service beats any generic rate.</p></section>
+</div></main>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/fertilizer.js" defer></script>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Yard Calculators</h3><p>Free material calculators for mulch, gravel, topsoil, sod, grass seed, fertilizer, paint, concrete, pavers and fences — quantities, your-price cost estimates, and a shopping list you can copy or print in the store aisle.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/mulch-calculator/">Mulch calculator</a></li><li><a href="/gravel-calculator/">Gravel calculator (tons)</a></li><li><a href="/topsoil-calculator/">Topsoil calculator</a></li><li><a href="/sod-calculator/">Sod calculator</a></li><li><a href="/grass-seed-calculator/">Grass seed calculator</a></li><li><a href="/fertilizer-calculator/">Fertilizer calculator</a></li><li><a href="/paint-calculator/">Paint calculator</a></li><li><a href="/concrete-calculator/">Concrete calculator</a></li><li><a href="/paver-calculator/">Paver calculator</a></li><li><a href="/fence-calculator/">Fence calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: confirm quantities and prices with your supplier before ordering. Prices on this site are always entered by you — we never show invented “live” prices. Last updated 1 January 2027.</p>
+</div></footer>
+<script src="/assets/i18n.js?v=20270101fert" defer></script>
+</body>
+</html>
