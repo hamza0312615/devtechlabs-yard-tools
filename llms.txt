@@ -1,0 +1,21 @@
+# Yard Calculators by DevTech Labs
+
+> Free calculators by DevTech Labs (founder: Muhammad Hamza). No sign-up; calculations run in the browser.
+
+## Pages
+- https://yard.devtechlabs.xyz/
+- https://yard.devtechlabs.xyz/mulch-calculator/
+- https://yard.devtechlabs.xyz/gravel-calculator/
+- https://yard.devtechlabs.xyz/topsoil-calculator/
+- https://yard.devtechlabs.xyz/sod-calculator/
+- https://yard.devtechlabs.xyz/grass-seed-calculator/
+- https://yard.devtechlabs.xyz/fertilizer-calculator/
+- https://yard.devtechlabs.xyz/paint-calculator/
+- https://yard.devtechlabs.xyz/concrete-calculator/
+- https://yard.devtechlabs.xyz/paver-calculator/
+- https://yard.devtechlabs.xyz/fence-calculator/
+- https://yard.devtechlabs.xyz/about/
+- https://yard.devtechlabs.xyz/contact/
+- https://yard.devtechlabs.xyz/privacy-policy/
+- https://yard.devtechlabs.xyz/terms/
+- https://yard.devtechlabs.xyz/cookie-policy/
