@@ -20,7 +20,7 @@ function init(){build();apply();var mo=new MutationObserver(function(ms){if(cur=
 mo.observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 /* UX pass 2: centre the active nav pill so it is never clipped at the edge. */
-(function(){function centre(){var a=document.querySelector('header nav a[aria-current]');if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'});}catch(e){a.scrollIntoView();}}}
+(function(){function centre(){var a=document.querySelector('header nav a[aria-current]');if(!a)return;var nav=a.closest('nav');if(!nav)return;var target=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;nav.scrollLeft=Math.max(0,target);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',centre);else centre();})();
 
 /* dtl-motion: premium micro-interactions 2026-12-31. Light, no libraries.

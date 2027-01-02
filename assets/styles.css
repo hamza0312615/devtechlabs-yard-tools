@@ -265,3 +265,16 @@ header.site .nav nav.dtl-glide-on a[aria-current],header.site nav.main.dtl-glide
 header.site .dtl-lang-wrap{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 3px rgba(0,0,0,.30)}
 header.site .dtl-lang-wrap select,header.site .dtl-lang-btn{color:#fff!important}
 @media(prefers-reduced-transparency:reduce){header.site .nav{background:rgb(23,61,44)}}
+
+/* Instant nav fix 2027-01-02 (his phone video: old page ghosted over new,
+   active pill grey mid-transition, nav scroll jumpy). No crossfade, no
+   smooth-scroll animation, no expensive blur/mask repaint on navigation. */
+@view-transition{navigation:none}
+::view-transition-old(root),::view-transition-new(root){animation:none!important}
+html{scroll-behavior:auto!important}
+header.site .nav nav,header.site nav.main{-webkit-mask-image:none!important;mask-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.site .nav,header.site .dtl-lang-wrap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.site .nav nav a,header.site nav.main a{transition:none!important}
+header.site .nav nav a:active,header.site nav.main a:active{transform:none!important}
+.dtl-glider{display:none!important}
+@media(max-width:760px){header.site .nav{box-shadow:0 4px 14px rgba(0,0,0,.18)}}
